@@ -1,0 +1,1817 @@
+/* =====================================================================
+ * بسته پایلوت داشبورد انباریار — dashboard.css
+ * ---------------------------------------------------------------------
+ * این فایل گزیده‌ای از css/anbaryar-shell.css (شاخه p1/installer، سرشاخه
+ * 07fd7fed) به‌همراه سبک‌های درون‌خطی تابع anbaryar_credit_styles() در
+ * credit/_credit_head.php است؛ فقط بلوک‌هایی که قاب پوسته (نوبار، سایدبار)
+ * و بدنه پیشخوان را استایل می‌دهند. روی هر بلوک، مبدأ دقیقش نوشته شده.
+ * فایل کامل پوسته ۶٬۸۶۳ خط است؛ بازه‌های نامرتبط (صفحه‌های دیگر ماژول و
+ * هسته دولیبار) در این گزیده نیامده‌اند — فهرست کامل در SPEC.md است.
+ * ===================================================================== */
+
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 9–102 — بخش ۱ — توکن‌های روشن ویکسی (Vuexy theme-default) ===== */
+/* ---------- ۱. توکن‌های روشن ویکسی (Vuexy theme-default) ---------- */
+:root {
+    /* توکن‌های طرح رنگی پوسته (--anb-*): پیش‌فرض = پالت ویکسی فعلی */
+    --anb-primary: #7367f0;
+    --anb-primary-dark: #5a50c4;
+    --anb-accent: #00cfe8;
+    --anb-menu-active-bg: linear-gradient(270deg, #5a50c4 0%, #7367f0 100%);
+    --anb-menu-active-text: #ffffff;
+    --anb-hero-bg:
+        radial-gradient(circle at 12% 18%, rgba(115, 103, 240, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(0, 207, 232, 0.08) 0%, transparent 42%),
+        linear-gradient(135deg, #f4f2fc 0%, #f5f4f8 55%, #efedf7 100%);
+    --anb-chart-1: #7367f0;
+    --anb-chart-2: #00b8d4;
+    --anb-chart-3: #ff9f43;
+    --anb-btn-bg: #685dd8;
+    --anb-btn-hover: #5a50c4;
+    --anb-btn-text: #ffffff;
+    --anb-primary-deep: #2e2960;
+    --anb-primary-light: #eae8fd;
+    --anb-primary-soft: #f4f3fe;
+    --anb-primary-border: #c7c2f9;
+    --anb-primary-shadow: rgba(115, 103, 240, 0.35);
+    --anb-menu-active-shadow: 0 2px 6px rgba(115, 103, 240, 0.48);
+    --anb-row-hover: #f4f3fe;
+
+    --anbaryar-primary: var(--anb-primary);
+    --anbaryar-primary-dark: var(--anb-btn-bg);
+    --anbaryar-primary-deep: var(--anb-primary-deep);
+    --anbaryar-primary-light: var(--anb-primary-light);
+    --anbaryar-primary-soft: var(--anb-primary-soft);
+    --anbaryar-primary-border: var(--anb-primary-border);
+    --anbaryar-sidebar-bg: #ffffff;
+    --anbaryar-sidebar-text: #6f6b7d;
+    --anbaryar-sidebar-text-dim: #93909e;
+    --anbaryar-sidebar-hover: rgba(75, 70, 92, 0.04);
+    --anbaryar-navbar-bg: rgba(255, 255, 255, 0.95);
+    --anbaryar-body-bg: #f8f7fa;
+    --anbaryar-surface-subtle: #f3f2f7;
+    --anbaryar-card-bg: #ffffff;
+    --anbaryar-input-bg: #ffffff;
+    --anbaryar-border: #dbdade;
+    --anbaryar-border-soft: #ebe9f1;
+    --anbaryar-text: #6f6b7d;
+    --anbaryar-text-secondary: #5d596c;
+    --anbaryar-text-muted: #6f6b7d;
+    --anbaryar-text-strong: #4b465c;
+    --anbaryar-danger: #ea5455;
+    --anbaryar-danger-aa: #c62828;
+    --anbaryar-danger-bg: #fbdddd;
+    --anbaryar-danger-border: #f7bbbb;
+    --anbaryar-danger-text: #5e2222;
+    --anbaryar-success: #28c76f;
+    --anbaryar-success-bg: #d4f4e2;
+    --anbaryar-success-border: #a9e9c5;
+    --anbaryar-success-text: #10502c;
+    --anbaryar-warning: #ff9f43;
+    --anbaryar-warning-bg: #ffecd9;
+    --anbaryar-warning-border: #ffd9b4;
+    --anbaryar-warning-text: #66401b;
+    --anbaryar-info: var(--anb-accent);
+    --anbaryar-info-bg: #ccf5fa;
+    --anbaryar-info-border: #99ecf6;
+    --anbaryar-info-text: #00535d;
+    --anbaryar-menu-w: 260px;
+    --anbaryar-menu-collapsed-w: 78px;
+    --anbaryar-navbar-h: 62px;
+    --anbaryar-radius-sm: 0.25rem;
+    --anbaryar-radius: 0.375rem;
+    --anbaryar-radius-lg: 0.5rem;
+    --anbaryar-shadow-xs: 0 0.125rem 0.25rem rgba(165, 163, 174, 0.3);
+    --anbaryar-shadow: 0 0.25rem 1.125rem rgba(75, 70, 92, 0.1);
+    --anbaryar-shadow-lg: 0 0.625rem 1.25rem rgba(165, 163, 174, 0.4);
+    --anbaryar-menu-shadow: 0 0.125rem 0.25rem rgba(165, 163, 174, 0.3);
+    --anbaryar-menu-active-shadow: var(--anb-menu-active-shadow);
+    --anbaryar-transition: 180ms cubic-bezier(0.2, 0, 0, 1);
+    /* بازنویسی متغیرهای قالب eldy دولیبار */
+    --colorbackbody: #f8f7fa;
+    --colorbackvmenu1: #ffffff;
+    --colortextbackvmenu: #6f6b7d;
+    --colorbackhmenu1: #ffffff;
+    --colortextbackhmenu: #5d596c;
+    --colorbacktitle1: #f3f2f7;
+    --colortexttitle: #4b465c;
+    --colorbacktabcard1: #ffffff;
+    --colorbacklineimpair1: #ffffff;
+    --colorbacklineimpair2: #ffffff;
+    --colorbacklinepair1: #faf9fc;
+    --colorbacklinepair2: #faf9fc;
+    --colorbacklinepairhover: var(--anb-row-hover);
+    --colortext: #5d596c;
+    --colortextlink: var(--anb-primary-dark);
+}
+
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 103–183 — بخش ۲ — توکن‌های دارک‌مود (پالت تیره یزدینا، YZD-DARK-1) ===== */
+/* ---------- ۲. توکن‌های دارک‌مود پوسته (YZD-DARK-1 — پالت تیره یزدینا) ---------- */
+html[data-anbaryar-theme="dark"] {
+    color-scheme: dark;
+    --anb-primary: #0dcaf0;
+    --anb-primary-dark: #5ed4f3;
+    --anb-accent: #0dcaf0;
+    --anb-menu-active-bg: #0060ff;
+    --anb-menu-active-text: #ffffff;
+    --anb-hero-bg:
+        radial-gradient(circle at 12% 18%, rgba(13, 202, 240, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(0, 96, 255, 0.16) 0%, transparent 42%),
+        linear-gradient(135deg, #4f4d54 0%, #484752 50%, #414150 100%);
+    --anb-chart-1: #5080f0;
+    --anb-chart-2: #0dcaf0;
+    --anb-chart-3: #ff9f43;
+    --anb-btn-bg: #0060ff;
+    --anb-btn-hover: #0050d6;
+    --anb-btn-text: #ffffff;
+    --anb-primary-deep: #cff4fc;
+    --anb-primary-light: rgba(13, 202, 240, 0.2);
+    --anb-primary-soft: rgba(13, 202, 240, 0.14);
+    --anb-primary-border: rgba(13, 202, 240, 0.42);
+    --anb-primary-shadow: rgba(0, 96, 255, 0.34);
+    --anb-menu-active-shadow: 0 2px 8px rgba(0, 96, 255, 0.42);
+    --anb-row-hover: rgba(13, 202, 240, 0.1);
+
+    --anbaryar-primary: var(--anb-primary);
+    --anbaryar-primary-dark: var(--anb-btn-bg);
+    --anbaryar-primary-deep: var(--anb-primary-deep);
+    --anbaryar-primary-light: var(--anb-primary-light);
+    --anbaryar-primary-soft: var(--anb-primary-soft);
+    --anbaryar-primary-border: var(--anb-primary-border);
+    --anbaryar-sidebar-bg: #353542;
+    --anbaryar-sidebar-text: #e4e4ea;
+    --anbaryar-sidebar-text-dim: #b8b8c4;
+    --anbaryar-sidebar-hover: rgba(255, 255, 255, 0.06);
+    --anbaryar-navbar-bg: rgba(53, 53, 66, 0.95);
+    --anbaryar-body-bg: #262631;
+    --anbaryar-surface-subtle: #414150;
+    --anbaryar-card-bg: #353542;
+    --anbaryar-input-bg: #2b2b37;
+    --anbaryar-border: rgba(255, 255, 255, 0.14);
+    --anbaryar-border-soft: rgba(255, 255, 255, 0.06);
+    --anbaryar-text: #e4e4ea;
+    --anbaryar-text-secondary: #d7d7df;
+    --anbaryar-text-muted: #c9c9d1;
+    --anbaryar-text-strong: #ffffff;
+    --anbaryar-danger-bg: rgba(234, 84, 85, 0.18);
+    --anbaryar-danger-border: rgba(234, 84, 85, 0.42);
+    --anbaryar-danger-text: #ff9c9d;
+    --anbaryar-success-bg: rgba(40, 199, 111, 0.18);
+    --anbaryar-success-border: rgba(40, 199, 111, 0.42);
+    --anbaryar-success-text: #74e8a8;
+    --anbaryar-warning-bg: rgba(255, 159, 67, 0.18);
+    --anbaryar-warning-border: rgba(255, 159, 67, 0.42);
+    --anbaryar-warning-text: #ffc58f;
+    --anbaryar-info-bg: rgba(13, 202, 240, 0.18);
+    --anbaryar-info-border: rgba(13, 202, 240, 0.42);
+    --anbaryar-info-text: #7de9f7;
+    --anbaryar-shadow-xs: 0 0.125rem 0.25rem rgba(10, 10, 18, 0.42);
+    --anbaryar-shadow: 0 0.25rem 1.125rem rgba(10, 10, 18, 0.45);
+    --anbaryar-shadow-lg: 0 0.625rem 1.25rem rgba(10, 10, 18, 0.58);
+    --anbaryar-menu-shadow: 0 0.125rem 0.5rem rgba(10, 10, 18, 0.5);
+    /* بازنویسی متغیرهای eldy برای دارک‌مود یکدست */
+    --colorbackbody: #262631;
+    --colorbackvmenu1: #353542;
+    --colortextbackvmenu: #e4e4ea;
+    --colorbackhmenu1: #353542;
+    --colortextbackhmenu: #d7d7df;
+    --colorbacktitle1: #414150;
+    --colortexttitle: #ffffff;
+    --colorbacktabcard1: #353542;
+    --colorbacklineimpair1: #353542;
+    --colorbacklineimpair2: #353542;
+    --colorbacklinepair1: #30303c;
+    --colorbacklinepair2: #30303c;
+    --colorbacklinepairhover: var(--anb-row-hover);
+    --colortext: #e4e4ea;
+    --colortextlink: var(--anb-primary-dark);
+}
+
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 184–228 — بخش ۳ — پایه، بدنه و اسکلت چیدمان (vertical-menu-template) ===== */
+/* ---------- ۳. پایه، بدنه و چیدمان اسکلت vertical-menu-template ---------- */
+html,
+body#mainbody {
+    background: var(--anbaryar-body-bg) !important;
+    color: var(--anbaryar-text);
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body#mainbody {
+    padding-right: var(--anbaryar-menu-w);
+    transition: padding-right var(--anbaryar-transition), background-color var(--anbaryar-transition);
+}
+
+html.anbaryar-menu-collapsed body#mainbody {
+    padding-right: var(--anbaryar-menu-collapsed-w);
+}
+
+#id-container {
+    display: block !important;
+    width: 100%;
+    background: transparent !important;
+}
+
+#id-right {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100%;
+    background: var(--anbaryar-body-bg) !important;
+    padding: 1.25rem 1.5rem 2.75rem !important;
+    box-sizing: border-box;
+    min-height: calc(100vh - var(--anbaryar-navbar-h) - 1rem);
+}
+
+#id-right .fiche {
+    max-width: 100%;
+    margin: 0 !important;
+}
+
+a {
+    color: var(--colortextlink);
+}
+
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 229–376 — بخش ۴ — نوبار شناور ویکسی (layout-navbar) + ابزارک‌های تزریق‌شده (سوئیچر دارک‌مود و دکمه موبایل) ===== */
+/* ---------- ۴. نوبار شناور ویکسی (layout-navbar detached) ---------- */
+header#id-top {
+    position: sticky;
+    top: 1rem;
+    z-index: 1040;
+    min-height: var(--anbaryar-navbar-h);
+    margin: 1rem 1.5rem 0;
+    padding: 0 1rem;
+    background: var(--anbaryar-navbar-bg) !important;
+    color: var(--anbaryar-text);
+    border: 1px solid var(--anbaryar-border-soft);
+    border-radius: var(--anbaryar-radius);
+    box-shadow: var(--anbaryar-shadow-xs);
+    backdrop-filter: saturate(200%) blur(6px);
+    -webkit-backdrop-filter: saturate(200%) blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    transition: background-color var(--anbaryar-transition), border-color var(--anbaryar-transition);
+}
+
+header#id-top .tmenu_tooltip,
+header#id-top .tmenudiv {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+header#id-top ul.tmenu {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0;
+    padding: 0.25rem 0;
+}
+
+header#id-top ul.tmenu::-webkit-scrollbar {
+    display: none;
+}
+
+header#id-top ul.tmenu li.tmenu {
+    border-radius: var(--anbaryar-radius);
+    transition: background-color var(--anbaryar-transition);
+}
+
+header#id-top ul.tmenu a.tmenuimage,
+header#id-top ul.tmenu a.tmenulabel {
+    color: var(--anbaryar-text) !important;
+    border-radius: var(--anbaryar-radius);
+    transition: color var(--anbaryar-transition), background-color var(--anbaryar-transition);
+}
+
+header#id-top ul.tmenu li.tmenusel {
+    background: var(--anbaryar-primary-soft) !important;
+}
+
+header#id-top ul.tmenu li.tmenusel a.tmenuimage,
+header#id-top ul.tmenu li.tmenusel a.tmenulabel {
+    color: var(--anbaryar-primary) !important;
+    font-weight: 700;
+}
+
+header#id-top ul.tmenu li.tmenu:hover {
+    background: var(--anbaryar-sidebar-hover);
+}
+
+header#id-top .button-top-menu-dropdown,
+header#id-top .atoploginusername {
+    color: var(--anbaryar-text-strong) !important;
+    font-weight: 600;
+}
+
+/* ابزارک‌های ویکسی تزریق‌شده در نوبار (دکمه موبایل و سوئیچر دارک‌مود) — وصله ۱٫۲: همپوشانی با .login_block */
+header#id-top .tmenudiv {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+header#id-top .tmenudiv::-webkit-scrollbar {
+    display: none;
+}
+
+header#id-top .login_block {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    float: none !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.375rem;
+    flex-shrink: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+}
+
+.anbaryar-vx-nav-tools {
+    position: relative;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-shrink: 0;
+    margin: 0 0.25rem;
+}
+
+.anbaryar-vx-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--anbaryar-text-strong);
+    cursor: pointer;
+    transition: background-color var(--anbaryar-transition), color var(--anbaryar-transition), border-color var(--anbaryar-transition);
+}
+
+.anbaryar-vx-icon-btn:hover {
+    background: var(--anbaryar-primary-soft);
+    color: var(--anbaryar-primary);
+}
+
+.anbaryar-vx-icon-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.anbaryar-vx-mobile-btn {
+    display: none;
+}
+
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 377–604 — بخش ۵ — سایدبار عمودی ویکسی (برند، گروه‌ها، آیتم فعال، حالت جمع‌شده) ===== */
+/* ---------- ۵. سایدبار عمودی دقیق ویکسی (vertical-menu-template) ---------- */
+.side-nav,
+#id-left {
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto !important;
+    width: var(--anbaryar-menu-w) !important;
+    max-width: 85vw;
+    z-index: 1080;
+    background: var(--anbaryar-sidebar-bg) !important;
+    color: var(--anbaryar-sidebar-text) !important;
+    border-left: 1px solid var(--anbaryar-border-soft);
+    box-shadow: var(--anbaryar-menu-shadow);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 0 1.5rem !important;
+    box-sizing: border-box;
+    transition: width var(--anbaryar-transition), transform var(--anbaryar-transition), background-color var(--anbaryar-transition);
+}
+
+/* سرلوگوی برند ویکسی در بالای سایدبار */
+.anbaryar-vx-brand {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+    height: 64px;
+    padding: 0 1.125rem;
+    background: var(--anbaryar-sidebar-bg);
+    border-bottom: 1px solid var(--anbaryar-border-soft);
+    margin-bottom: 0.5rem;
+}
+
+.anbaryar-vx-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none !important;
+    color: var(--anbaryar-text-strong) !important;
+    font-weight: 800;
+    font-size: 1.125rem;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.anbaryar-vx-logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 0.5rem;
+    background: var(--anb-logo-bg, linear-gradient(135deg, #5a50c4 0%, #7367f0 100%));
+    color: var(--anb-btn-text, #ffffff);
+    font-size: 1rem;
+    font-weight: 800;
+    box-shadow: 0 2px 6px var(--anb-primary-shadow, rgba(115, 103, 240, 0.38));
+}
+
+.anbaryar-vx-pin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--anbaryar-sidebar-text);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color var(--anbaryar-transition), color var(--anbaryar-transition);
+}
+
+.anbaryar-vx-pin:hover {
+    background: var(--anbaryar-sidebar-hover);
+    color: var(--anbaryar-primary);
+}
+
+/* گروه‌ها و آکاردئون منوی چپ */
+#id-left .vmenu {
+    padding: 0 0.75rem;
+}
+
+#id-left .blockvmenu {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    margin: 0.25rem 0 0.5rem !important;
+    padding: 0 !important;
+}
+
+#id-left .menu_titre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--anbaryar-radius);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--anbaryar-sidebar-text);
+    cursor: pointer;
+    transition: background-color var(--anbaryar-transition), color var(--anbaryar-transition);
+}
+
+#id-left .menu_titre:hover {
+    background: var(--anbaryar-sidebar-hover);
+    color: var(--anbaryar-text-strong);
+}
+
+#id-left .menu_contenu {
+    padding: 0.125rem 0;
+}
+
+#id-left .blockvmenu.anbaryar-vx-collapsed .menu_contenu {
+    display: none;
+}
+
+#id-left a.vmenu,
+#id-left a.vsmenu {
+    display: flex !important;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 40px;
+    padding: 0.5rem 0.875rem !important;
+    margin: 0.125rem 0;
+    border-radius: var(--anbaryar-radius);
+    color: var(--anbaryar-sidebar-text) !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none !important;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color var(--anbaryar-transition), color var(--anbaryar-transition), box-shadow var(--anbaryar-transition);
+}
+
+#id-left a.vsmenu {
+    padding-right: 1.75rem !important;
+    font-size: 0.875rem;
+}
+
+#id-left a.vsmenu::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    min-width: 6px;
+    border-radius: 50%;
+    border: 1.5px solid var(--anbaryar-sidebar-text-dim);
+    display: inline-block;
+    transition: border-color var(--anbaryar-transition), background-color var(--anbaryar-transition);
+}
+
+#id-left a.vmenu:hover,
+#id-left a.vsmenu:hover {
+    background: var(--anbaryar-sidebar-hover) !important;
+    color: var(--anbaryar-text-strong) !important;
+}
+
+/* آیتم فعال ویکسی: pill گرادیانی بنفش با سایه نرم */
+#id-left a.vmenu.anbaryar-current,
+#id-left a.vsmenu.anbaryar-current {
+    background: var(--anb-menu-active-bg, linear-gradient(270deg, #5a50c4 0%, #7367f0 100%)) !important;
+    color: var(--anb-menu-active-text, #ffffff) !important;
+    font-weight: 700;
+    box-shadow: var(--anbaryar-menu-active-shadow);
+}
+
+#id-left a.vsmenu.anbaryar-current::before {
+    border-color: var(--anb-menu-active-text, #ffffff);
+    background: var(--anb-menu-active-text, #ffffff);
+}
+
+#id-left a.vmenu.anbaryar-current i,
+#id-left a.vsmenu.anbaryar-current i,
+#id-left a.vmenu.anbaryar-current span,
+#id-left a.vsmenu.anbaryar-current span {
+    color: var(--anb-menu-active-text, #ffffff) !important;
+}
+
+/* حالت جمع‌شده سایدبار در دسکتاپ (78px + بازشدن نرم هنگام هاور) */
+@media (min-width: 992px) {
+    html.anbaryar-menu-collapsed #id-left:not(:hover) {
+        width: var(--anbaryar-menu-collapsed-w) !important;
+    }
+
+    html.anbaryar-menu-collapsed #id-left:not(:hover) .anbaryar-vx-brand-text,
+    html.anbaryar-menu-collapsed #id-left:not(:hover) .anbaryar-vx-pin,
+    html.anbaryar-menu-collapsed #id-left:not(:hover) .menu_contenu,
+    html.anbaryar-menu-collapsed #id-left:not(:hover) .anbaryar-vx-chevron {
+        display: none !important;
+    }
+
+    html.anbaryar-menu-collapsed #id-left:not(:hover) .anbaryar-vx-brand {
+        justify-content: center;
+        padding: 0;
+    }
+
+    html.anbaryar-menu-collapsed #id-left:not(:hover) a.vmenu {
+        justify-content: center;
+        padding: 0.5rem !important;
+        font-size: 0;
+    }
+
+    html.anbaryar-menu-collapsed #id-left:not(:hover) a.vmenu i,
+    html.anbaryar-menu-collapsed #id-left:not(:hover) a.vmenu .fas,
+    html.anbaryar-menu-collapsed #id-left:not(:hover) a.vmenu .far {
+        font-size: 1.125rem;
+        margin: 0 !important;
+    }
+}
+
+.anbaryar-vx-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1070;
+    background: rgba(15, 20, 34, 0.52);
+    backdrop-filter: blur(2px);
+}
+
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 605–752 — بخش ۶ — کارت‌ها، جدول‌ها، فرم‌ها، تب‌ها و دکمه‌های عمومی ===== */
+/* ---------- ۶. کارت‌ها، جدول‌ها، فرم‌ها، تب‌ها و دکمه‌ها (روشن و تیره) ---------- */
+.fiche,
+.box,
+.boxtable,
+.anbaryar-card,
+.tabBar {
+    background: var(--anbaryar-card-bg) !important;
+    color: var(--anbaryar-text);
+    border: 1px solid var(--anbaryar-border-soft) !important;
+    border-radius: var(--anbaryar-radius-lg) !important;
+    box-shadow: var(--anbaryar-shadow);
+}
+
+.anbaryar-card {
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.box {
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+}
+
+.box .liste_titre,
+.box .boxtitre,
+table.liste tr.liste_titre th,
+table.liste tr.liste_titre td,
+table.noborder tr.liste_titre th,
+table.noborder tr.liste_titre td {
+    background: var(--anbaryar-surface-subtle) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border-bottom: 1px solid var(--anbaryar-border) !important;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.75rem 0.875rem;
+}
+
+table.liste,
+table.noborder {
+    background: var(--anbaryar-card-bg) !important;
+    color: var(--anbaryar-text) !important;
+    border-color: var(--anbaryar-border-soft) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+table.liste tr.oddeven td,
+table.noborder tr.oddeven td {
+    border-bottom: 1px solid var(--anbaryar-border-soft) !important;
+    color: var(--anbaryar-text);
+    padding: 0.7rem 0.875rem;
+}
+
+table.liste tr.oddeven:hover td,
+table.noborder tr.oddeven:hover td {
+    background: var(--colorbacklinepairhover) !important;
+}
+
+/* دکمه‌ها و ورودی‌های فرم ویکسی */
+.button,
+.butAction,
+input[type="submit"].button,
+button.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.5rem 1.125rem !important;
+    border-radius: var(--anbaryar-radius) !important;
+    border: 1px solid var(--anbaryar-primary-dark) !important;
+    background: var(--anbaryar-primary-dark) !important;
+    color: var(--anb-btn-text, #ffffff) !important;
+    font-family: inherit;
+    font-weight: 600;
+    box-shadow: 0 2px 4px var(--anb-primary-shadow, rgba(115, 103, 240, 0.35));
+    transition: background-color var(--anbaryar-transition), transform var(--anbaryar-transition), box-shadow var(--anbaryar-transition);
+}
+
+.button:hover,
+.butAction:hover {
+    background: var(--anb-btn-hover, #5a50c4) !important;
+    border-color: var(--anb-btn-hover, #5a50c4) !important;
+    color: var(--anb-btn-text, #ffffff) !important;
+}
+
+.butActionDelete {
+    background: var(--anbaryar-danger-aa) !important;
+    border-color: var(--anbaryar-danger-aa) !important;
+    color: #ffffff !important;
+    border-radius: var(--anbaryar-radius) !important;
+}
+
+.button-cancel,
+.butActionRefused {
+    background: var(--anbaryar-surface-subtle) !important;
+    border-color: var(--anbaryar-border) !important;
+    color: var(--anbaryar-text-strong) !important;
+    box-shadow: none !important;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea,
+.select2-container--default .select2-selection--single {
+    background: var(--anbaryar-input-bg) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border: 1px solid var(--anbaryar-border) !important;
+    border-radius: var(--anbaryar-radius) !important;
+    min-height: 38px;
+    padding: 0.4rem 0.75rem;
+    font-family: inherit;
+    transition: border-color var(--anbaryar-transition), box-shadow var(--anbaryar-transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--anbaryar-primary) !important;
+    box-shadow: 0 0 0 3px var(--anbaryar-primary-light) !important;
+    outline: none;
+}
+
+/* تب‌های ویکسی */
+div.tabs {
+    border-bottom: 1px solid var(--anbaryar-border) !important;
+    margin-bottom: 1rem;
+}
+
+div.tab a.tab,
+div.tab a.tabactive {
+    border-radius: var(--anbaryar-radius) var(--anbaryar-radius) 0 0 !important;
+    padding: 0.55rem 1rem !important;
+    color: var(--anbaryar-text) !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+div.tab a.tabactive {
+    color: var(--anbaryar-primary) !important;
+    border-bottom: 2px solid var(--anbaryar-primary) !important;
+    font-weight: 700;
+}
+
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 753–833 — بخش ۷ — نشانگرهای وضعیت و هشدارها ===== */
+/* ---------- ۷. نشانگرهای وضعیت و هشدارهای ویکسی ---------- */
+.badge-status0,
+.badge-status1,
+.badge-status2,
+.badge-status4,
+.badge-status6,
+.badge-status8,
+.badge-status9,
+.anbaryar-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--anbaryar-radius-sm);
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.badge-status0 {
+    background: var(--anbaryar-surface-subtle);
+    border-color: var(--anbaryar-border);
+    color: var(--anbaryar-text-strong);
+}
+
+.badge-status4,
+.badge-status6,
+.anbaryar-pill-ok {
+    background: var(--anbaryar-success-bg);
+    border-color: var(--anbaryar-success-border);
+    color: var(--anbaryar-success-text);
+}
+
+.badge-status1,
+.badge-status2,
+.anbaryar-pill-warn {
+    background: var(--anbaryar-warning-bg);
+    border-color: var(--anbaryar-warning-border);
+    color: var(--anbaryar-warning-text);
+}
+
+.badge-status8,
+.badge-status9,
+.anbaryar-pill-bad {
+    background: var(--anbaryar-danger-bg);
+    border-color: var(--anbaryar-danger-border);
+    color: var(--anbaryar-danger-text);
+}
+
+.anbaryar-pill-info {
+    background: var(--anbaryar-info-bg);
+    border-color: var(--anbaryar-info-border);
+    color: var(--anbaryar-info-text);
+}
+
+.anbaryar-alert {
+    padding: 0.875rem 1rem;
+    border-radius: var(--anbaryar-radius);
+    border: 1px solid var(--anbaryar-border);
+    margin: 0.75rem 0;
+    font-size: 0.925rem;
+    line-height: 1.6;
+}
+
+.anbaryar-alert-success {
+    background: var(--anbaryar-success-bg);
+    border-color: var(--anbaryar-success-border);
+    color: var(--anbaryar-success-text);
+}
+
+.anbaryar-alert-warning {
+    background: var(--anbaryar-warning-bg);
+    border-color: var(--anbaryar-warning-border);
+    color: var(--anbaryar-warning-text);
+}
+
+.anbaryar-alert-danger {
+    background: var(--anbaryar-danger-bg);
+    border-color: var(--anbaryar-danger-border);
+    color: var(--anbaryar-danger-text);
+}
+
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 1603–1742 — بخش ۱۰ — دسترس‌پذیری، فوکوس و موبایل ۳۹۰px (صفر اسکرول افقی) ===== */
+/* ---------- ۱۰. دسترس‌پذیری، فوکوس و موبایل ۳۹۰px (صفر اسکرول افقی) ---------- */
+:focus-visible {
+    outline: 2px solid var(--anbaryar-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 991.98px) {
+    body#mainbody,
+    html.anbaryar-menu-collapsed body#mainbody {
+        padding-right: 0 !important;
+    }
+
+    header#id-top {
+        width: auto !important;
+        max-width: calc(100vw - 1rem) !important;
+        margin: 0.75rem 0.5rem 0 !important;
+        padding: 0 0.5rem !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        flex-wrap: nowrap !important;
+        gap: 0.35rem !important;
+    }
+
+    header#id-top > .tmenudiv,
+    header#id-top > .tmenu_tooltip,
+    header#id-top > div:not(.login_block):not(.anbaryar-vx-nav-tools) {
+        flex: 1 1 0% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+    }
+
+    #id-right {
+        padding: 0.875rem 0.75rem 2.25rem !important;
+    }
+
+    .anbaryar-vx-mobile-btn {
+        display: inline-flex;
+        flex-shrink: 0;
+    }
+
+    .anbaryar-vx-nav-tools {
+        flex-shrink: 0 !important;
+        margin: 0 !important;
+    }
+
+    .anbaryar-vx-pin {
+        display: none;
+    }
+
+    /* بازنویسی display:none هسته دولیبار روی DIV.side-nav در موبایل ۳۹۰px */
+    .side-nav {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: auto !important;
+        width: 260px !important;
+        max-width: 85vw;
+        z-index: 1080 !important;
+        transform: translateX(105%) !important;
+    }
+
+    .side-nav #id-left {
+        display: block !important;
+        visibility: visible !important;
+        position: static !important;
+        width: 100% !important;
+        height: 100%;
+        transform: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+
+    html.anbaryar-menu-open .side-nav {
+        transform: translateX(0) !important;
+    }
+
+    html.anbaryar-menu-open .anbaryar-vx-backdrop {
+        display: block;
+    }
+}
+
+@media (max-width: 575.98px) {
+    header#id-top {
+        margin: 0.5rem 0.5rem 0 !important;
+        min-height: 54px;
+    }
+
+    header#id-top .login_block .atoploginusername {
+        max-width: 84px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    #id-right {
+        padding: 0.75rem 0.5rem 2rem !important;
+    }
+
+    .div-table-responsive,
+    .div-table-responsive-no-min {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    .side-nav,
+    #id-left,
+    header#id-top,
+    .anbaryar-vx-backdrop,
+    #anbaryar-offline-banner,
+    #anbaryar-install-bar,
+    #anbaryar-toast {
+        display: none !important;
+    }
+
+    body#mainbody {
+        padding-right: 0 !important;
+        background: #ffffff !important;
+        color: #111111 !important;
+    }
+}
+
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 2344–2412 — بخش ۱۱ (گزیده) — بی‌کروم‌کردن .fiche برای صفحه‌های ماژول + تراز تیتر صفحه + چاپ ===== */
+/* بی‌کروم کردن .fiche سطح صفحه فقط وقتی کارت داخلی انباریار وجود دارد (صفحات هسته دولیبار دست نمی‌خورند) */
+#id-right > .fiche:has(.anbaryar-card, .anbaryar-vx-dash, .anbaryar-cards-table),
+html[data-anbaryar-theme="dark"] #id-right > .fiche:has(.anbaryar-card, .anbaryar-vx-dash, .anbaryar-cards-table) {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* تراز تمیز تیتر اصلی صفحه روی بوم بدون قاب در روشن و دارک‌مود */
+#id-right > .fiche:has(.anbaryar-card, .anbaryar-vx-dash, .anbaryar-cards-table) > h2 {
+    margin: 0 0 0.75rem !important;
+    color: var(--anbaryar-text-strong);
+    font-weight: 700;
+}
+
+/* تضمین حفظ کروم کارت‌های داخلی در هر دو تم روشن و دارک‌مود */
+#id-right > .fiche:has(.anbaryar-card, .anbaryar-vx-dash, .anbaryar-cards-table) .anbaryar-card {
+    background: var(--anbaryar-card-bg);
+    border: 1px solid var(--anbaryar-border-soft);
+    border-radius: var(--anbaryar-radius-lg);
+    box-shadow: var(--anbaryar-shadow);
+}
+
+#id-right > .fiche:has(.anbaryar-card, .anbaryar-vx-dash, .anbaryar-cards-table) .anbaryar-card.anbaryar-card-soft {
+    background: var(--anbaryar-primary-soft);
+    border-color: var(--anbaryar-primary-border);
+}
+
+/* چاپ تمیز: حفظ رفتار بدون سایه روی کارت‌های داخلی */
+@media print {
+    #id-right > .fiche:has(.anbaryar-card, .anbaryar-vx-dash, .anbaryar-cards-table) {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   13. Dark Mode - Setup Section Cards (Home page)
+   -------------------------------------------------------------------------- */
+html[data-anbaryar-theme="dark"] section.setupsection {
+    background-color: var(--anbaryar-card-bg);
+    border: 1px solid var(--anbaryar-border-soft);
+    box-shadow: var(--anbaryar-shadow);
+    color: var(--anbaryar-text-secondary);
+}
+
+html[data-anbaryar-theme="dark"] section.setupsection:hover {
+    border-color: var(--anbaryar-border);
+    box-shadow: var(--anbaryar-shadow);
+}
+
+/* --------------------------------------------------------------------------
+   14. Dark Mode - Column Selector Icon (multiselectpicto in core lists)
+   -------------------------------------------------------------------------- */
+html[data-anbaryar-theme="dark"] a.multiselectpicto,
+html[data-anbaryar-theme="dark"] a.multiselectpicto .fas,
+html[data-anbaryar-theme="dark"] a.multiselectpicto span {
+    color: var(--anbaryar-text);
+}
+
+html[data-anbaryar-theme="dark"] a.multiselectpicto:hover,
+html[data-anbaryar-theme="dark"] a.multiselectpicto:hover .fas,
+html[data-anbaryar-theme="dark"] a.multiselectpicto:hover span {
+    color: var(--anbaryar-text-strong);
+}
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 5554–6244 — کارت YZD-UI-1 — بدنه پیشخوان (هیرو، چیپ‌های توجه، کارت‌های KPI، نمودار، جداول) ===== */
+/* ======================================================================
+ * کارت YZD-UI-1 — پیشخوان ماژول انباریار با ساختار یزدینا و توکن‌های ویکسی
+ * ====================================================================== */
+.yzd-dash {
+    display: flex;
+    flex-direction: column;
+    gap: 1.375rem;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.yzd-dash > * {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* ۱) نوار هیروی خوشآمد نرم با بافت CSS ملایم و چیپ‌های نیازمند اقدام */
+.yzd-dash-hero {
+    position: relative;
+    padding: 1.5rem;
+    border-radius: 0.875rem;
+    border: 1px solid var(--anbaryar-border-soft, #ebe9f1);
+    background: var(--anb-hero-bg,
+        radial-gradient(circle at 12% 18%, rgba(115, 103, 240, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(0, 207, 232, 0.08) 0%, transparent 42%),
+        linear-gradient(135deg, #f4f2fc 0%, #f5f4f8 55%, #efedf7 100%));
+    box-shadow: 0 2px 12px rgba(75, 70, 92, 0.04);
+}
+
+.yzd-dash-hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    flex-wrap: wrap;
+}
+
+.yzd-dash-hero-welcome {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+    flex: 1 1 320px;
+}
+
+.yzd-dash-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: var(--anbaryar-primary-light, #eae8fd);
+    color: var(--anbaryar-primary-deep, #2e2960);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.yzd-dash-hero-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.yzd-dash-hero-title-row h2 {
+    margin: 0 !important;
+    font-size: 1.35rem !important;
+    font-weight: 700 !important;
+    line-height: 1.4;
+    color: var(--anbaryar-text-strong, #4b465c);
+}
+
+.yzd-dash-date {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--anbaryar-text-muted, #6f6b7d);
+}
+
+.yzd-dash-hero-sub {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--anbaryar-text-secondary, #5d596c);
+}
+
+.yzd-dash-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+}
+
+.yzd-dash .yzd-dash-btn-primary {
+    background: var(--anb-dash-btn-bg, var(--anbaryar-primary, #7367f0)) !important;
+    border: 1px solid var(--anb-dash-btn-bg, var(--anbaryar-primary, #7367f0)) !important;
+    color: var(--anb-btn-text, #ffffff) !important;
+    border-radius: 0.5rem !important;
+    min-height: 44px;
+    padding: 0.5rem 1.125rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px var(--anb-primary-shadow, rgba(115, 103, 240, 0.28)) !important;
+}
+
+.yzd-dash .yzd-dash-btn-primary:hover {
+    background: var(--anb-dash-btn-hover, var(--anbaryar-primary-dark, #685dd8)) !important;
+    border-color: var(--anb-dash-btn-hover, var(--anbaryar-primary-dark, #685dd8)) !important;
+}
+
+.yzd-dash .yzd-dash-btn-secondary {
+    background: var(--anbaryar-card-bg, #ffffff) !important;
+    border: 1px solid var(--anbaryar-border, #dbdade) !important;
+    color: var(--anbaryar-text-strong, #4b465c) !important;
+    border-radius: 0.5rem !important;
+    min-height: 44px;
+    padding: 0.5rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+}
+
+.yzd-dash .yzd-dash-btn-secondary:hover {
+    background: var(--anbaryar-primary-soft, #f4f3fe) !important;
+    border-color: var(--anbaryar-primary-border, #c7c2f9) !important;
+    color: var(--anbaryar-primary-dark, #685dd8) !important;
+}
+
+.yzd-dash-attention-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.875rem;
+    margin-top: 1.25rem;
+}
+
+.yzd-dash-attention-chip {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 78px;
+    padding: 0.875rem 1rem;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(219, 218, 222, 0.85);
+    text-decoration: none !important;
+    color: inherit;
+    min-width: 0;
+    box-sizing: border-box;
+    transition: border-color var(--anbaryar-transition, 180ms ease), background-color var(--anbaryar-transition, 180ms ease), transform var(--anbaryar-transition, 180ms ease);
+}
+
+.yzd-dash-attention-chip:hover {
+    background: #ffffff;
+    border-color: var(--anbaryar-primary-border, #c7c2f9);
+    transform: translateY(-1px);
+}
+
+.yzd-dash-chip-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.yzd-dash-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    flex: 0 0 8px;
+    display: inline-block;
+}
+
+.yzd-dash-dot.is-warning {
+    background: var(--anbaryar-warning, #ff9f43);
+    box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.18);
+}
+
+.yzd-dash-dot.is-danger {
+    background: var(--anbaryar-danger, #ea5455);
+    box-shadow: 0 0 0 3px rgba(234, 84, 85, 0.18);
+}
+
+.yzd-dash-dot.is-info {
+    background: var(--anbaryar-info, #00cfe8);
+    box-shadow: 0 0 0 3px rgba(0, 207, 232, 0.18);
+}
+
+.yzd-dash-dot.is-success {
+    background: var(--anbaryar-success, #28c76f);
+    box-shadow: 0 0 0 3px rgba(40, 199, 111, 0.15);
+}
+
+.yzd-dash-chip-title {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--anbaryar-text-muted, #6f6b7d);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.yzd-dash-chip-num {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--anbaryar-text-strong, #4b465c);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+}
+
+.yzd-dash-chip-sub {
+    font-size: 0.75rem;
+    color: var(--anbaryar-text-muted, #6f6b7d);
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ۲) ردیف ۴ کارت KPI به سبک یزدینا */
+.yzd-dash-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.125rem;
+}
+
+body.page-anbaryar-dashboard .yzd-dash .yzd-dash-kpi-card {
+    margin: 0 !important;
+    padding: 1.25rem 1.375rem !important;
+    background: var(--anbaryar-card-bg, #ffffff) !important;
+    border: 1px solid var(--anbaryar-border-soft, #ebe9f1) !important;
+    border-radius: 0.875rem !important;
+    box-shadow: 0 2px 12px rgba(75, 70, 92, 0.05) !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.875rem;
+    min-width: 0;
+    box-sizing: border-box;
+    transition: border-color var(--anbaryar-transition, 180ms ease), box-shadow var(--anbaryar-transition, 180ms ease);
+}
+
+body.page-anbaryar-dashboard .yzd-dash .yzd-dash-kpi-card:hover {
+    border-color: var(--anbaryar-primary-border, #c7c2f9) !important;
+}
+
+.yzd-dash-kpi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.yzd-dash-kpi-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--anbaryar-text-secondary, #5d596c);
+    line-height: 1.45;
+}
+
+.yzd-dash-kpi-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--anbaryar-text-muted, #6f6b7d);
+    text-decoration: none !important;
+    white-space: nowrap;
+    padding: 0.15rem 0.25rem;
+    border-radius: 0.25rem;
+    transition: color var(--anbaryar-transition, 180ms ease);
+}
+
+.yzd-dash-kpi-link:hover {
+    color: var(--colortextlink, var(--anb-primary-dark, #7367f0));
+}
+
+.yzd-dash-link-ico {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+}
+
+.yzd-dash-kpi-body {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.yzd-dash-kpi-metrics {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+body.page-anbaryar-dashboard .yzd-dash .yzd-dash-kpi-value {
+    font-size: clamp(1rem, 1.3vw, 1.325rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.4;
+    color: var(--anbaryar-text-strong, #4b465c) !important;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0 0 0.25rem !important;
+}
+
+.yzd-dash-kpi-sub {
+    font-size: 0.75rem;
+    color: var(--anbaryar-text-muted, #6f6b7d);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.yzd-dash-kpi-sub a {
+    color: var(--colortextlink, #5a50c4);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.yzd-dash-kpi-sub a:hover {
+    text-decoration: underline;
+}
+
+.yzd-dash-delta-up {
+    color: var(--anbaryar-success-text, #10502c);
+    font-weight: 600;
+}
+
+.yzd-dash-delta-down {
+    color: var(--anbaryar-danger-text, #5e2222);
+    font-weight: 600;
+}
+
+.yzd-dash-spark {
+    width: 92px;
+    height: 36px;
+    flex: 0 0 92px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.yzd-dash-spark svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.yzd-dash-spark-info {
+    color: var(--anb-chart-2, #00b8d4);
+}
+
+.yzd-dash-spark-amber {
+    color: var(--anb-chart-3, #ff9f43);
+}
+
+.yzd-dash-spark-primary {
+    color: var(--anb-chart-1, #7367f0);
+}
+
+.yzd-dash-spark-success {
+    color: var(--anbaryar-success, #28c76f);
+}
+
+/* ۳) بخش تحلیلی (نمودار SVG روند فروش + پرفروش‌ترین‌ها) و کارت‌های جدول */
+.yzd-dash-analytics-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+}
+
+.yzd-dash-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.yzd-dash .yzd-dash-panel,
+.yzd-dash .yzd-dash-table-card {
+    margin: 0 !important;
+    padding: 1.375rem !important;
+    background: var(--anbaryar-card-bg, #ffffff) !important;
+    border: 1px solid var(--anbaryar-border-soft, #ebe9f1) !important;
+    border-radius: 0.875rem !important;
+    box-shadow: 0 2px 12px rgba(75, 70, 92, 0.05) !important;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.yzd-dash-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.yzd-dash-card-head h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--anbaryar-text-strong, #4b465c);
+}
+
+.yzd-dash-chart-plot {
+    direction: ltr;
+    width: 100%;
+    overflow: hidden;
+}
+
+.yzd-dash-svg-chart {
+    width: 100%;
+    height: auto;
+    max-height: 210px;
+    display: block;
+}
+
+.yzd-dash-gridline {
+    stroke: var(--anbaryar-border-soft, #ebe9f1);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.yzd-dash-trend-line {
+    stroke: var(--anb-chart-1, #7367f0);
+}
+
+.yzd-dash-svg-col {
+    fill: var(--anb-chart-1, #7367f0);
+    fill-opacity: 0.14;
+    transition: fill-opacity 150ms ease;
+}
+
+.yzd-dash-svg-col.is-zero {
+    fill: var(--anbaryar-border, #dbdade);
+    fill-opacity: 0.25;
+}
+
+.yzd-dash-svg-dot {
+    fill: var(--anbaryar-card-bg, #ffffff);
+    stroke: var(--anb-chart-1, #7367f0);
+    stroke-width: 2;
+}
+
+.yzd-dash-svg-dot.is-peak {
+    fill: var(--anb-chart-1, #7367f0);
+    stroke: var(--anbaryar-card-bg, #ffffff);
+    stroke-width: 2;
+}
+
+.yzd-dash-chart-hit {
+    fill: transparent;
+    cursor: pointer;
+    outline: none;
+}
+
+.yzd-dash-chart-hit:hover,
+.yzd-dash-chart-hit:focus-visible {
+    fill: var(--anb-primary-soft, rgba(115, 103, 240, 0.08));
+}
+
+.yzd-dash-chart-labels {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: repeat(30, minmax(0, 1fr));
+    padding: 0.35rem 1.9% 0;
+    font-size: 0.7rem;
+    color: var(--anbaryar-text-muted, #6f6b7d);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.yzd-dash-readout {
+    margin-top: 0.875rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.5rem;
+    background: var(--anbaryar-body-bg, #f8f7fa);
+    border: 1px solid var(--anbaryar-border-soft, #ebe9f1);
+    font-size: 0.8rem;
+    line-height: 1.7;
+}
+
+.yzd-dash-empty {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.75;
+}
+
+/* ۴) جداول تمیز با سربرگ روشن */
+.yzd-dash-table thead th {
+    background: var(--anbaryar-body-bg, #f8f7fa) !important;
+    color: var(--anbaryar-text-secondary, #5d596c) !important;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--anbaryar-border-soft, #ebe9f1) !important;
+}
+
+.yzd-dash-table thead th:first-child {
+    border-top-right-radius: 0.5rem;
+}
+
+.yzd-dash-table thead th:last-child {
+    border-top-left-radius: 0.5rem;
+}
+
+.yzd-dash-table tbody td {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--anbaryar-border-soft, #ebe9f1);
+}
+
+.yzd-dash-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ۵) دارک‌مود کامل پیشخوان YZD-UI-1 */
+html[data-anbaryar-theme="dark"] .yzd-dash-hero {
+    background: var(--anb-hero-bg,
+        radial-gradient(circle at 12% 18%, rgba(13, 202, 240, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(0, 96, 255, 0.16) 0%, transparent 42%),
+        linear-gradient(135deg, #4f4d54 0%, #484752 50%, #414150 100%));
+    border-color: var(--anbaryar-border-soft, rgba(255, 255, 255, 0.06));
+    box-shadow: none;
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-hero-badge {
+    background: var(--anbaryar-primary-light, rgba(13, 202, 240, 0.2));
+    color: var(--anbaryar-primary-deep, #cff4fc);
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-hero-title-row h2,
+html[data-anbaryar-theme="dark"] .yzd-dash-chip-num,
+html[data-anbaryar-theme="dark"] body.page-anbaryar-dashboard .yzd-dash .yzd-dash-kpi-value,
+html[data-anbaryar-theme="dark"] .yzd-dash-card-head h3 {
+    color: var(--anbaryar-text-strong, #ffffff) !important;
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-date,
+html[data-anbaryar-theme="dark"] .yzd-dash-hero-sub,
+html[data-anbaryar-theme="dark"] .yzd-dash-chip-title,
+html[data-anbaryar-theme="dark"] .yzd-dash-chip-sub,
+html[data-anbaryar-theme="dark"] .yzd-dash-kpi-label,
+html[data-anbaryar-theme="dark"] .yzd-dash-kpi-sub,
+html[data-anbaryar-theme="dark"] .yzd-dash-kpi-link,
+html[data-anbaryar-theme="dark"] .yzd-dash-chart-labels {
+    color: var(--anbaryar-text-muted, #c9c9d1);
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-kpi-link:hover {
+    color: var(--colortextlink, #5ed4f3);
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-attention-chip {
+    background: rgba(38, 38, 49, 0.72);
+    border-color: var(--anbaryar-border-soft, rgba(255, 255, 255, 0.08));
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-attention-chip:hover {
+    background: var(--anbaryar-card-bg, #353542);
+    border-color: var(--anbaryar-primary, #0dcaf0);
+}
+
+html[data-anbaryar-theme="dark"] body.page-anbaryar-dashboard .yzd-dash .yzd-dash-kpi-card,
+html[data-anbaryar-theme="dark"] .yzd-dash .yzd-dash-panel,
+html[data-anbaryar-theme="dark"] .yzd-dash .yzd-dash-table-card {
+    background: var(--anbaryar-card-bg, #353542) !important;
+    border-color: var(--anbaryar-border-soft, rgba(255, 255, 255, 0.06)) !important;
+    box-shadow: none !important;
+}
+
+html[data-anbaryar-theme="dark"] body.page-anbaryar-dashboard .yzd-dash .yzd-dash-kpi-card:hover {
+    border-color: var(--anbaryar-primary-border, rgba(13, 202, 240, 0.42)) !important;
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash .yzd-dash-btn-primary {
+    background: var(--anb-dash-btn-bg, var(--anb-btn-bg, #0060ff)) !important;
+    border-color: var(--anb-dash-btn-bg, var(--anb-btn-bg, #0060ff)) !important;
+    color: var(--anb-btn-text, #ffffff) !important;
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash .yzd-dash-btn-primary:hover {
+    background: var(--anb-dash-btn-hover, var(--anb-btn-hover, #0050d6)) !important;
+    border-color: var(--anb-dash-btn-hover, var(--anb-btn-hover, #0050d6)) !important;
+    color: var(--anb-btn-text, #ffffff) !important;
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash .yzd-dash-btn-secondary {
+    background: var(--anbaryar-surface-subtle, #414150) !important;
+    border-color: var(--anbaryar-border, rgba(255, 255, 255, 0.14)) !important;
+    color: var(--anbaryar-text-strong, #ffffff) !important;
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash .yzd-dash-btn-secondary:hover {
+    background: var(--anbaryar-primary-soft, rgba(13, 202, 240, 0.14)) !important;
+    border-color: var(--anbaryar-primary, #0dcaf0) !important;
+    color: #ffffff !important;
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-gridline {
+    stroke: var(--anbaryar-border-soft, rgba(255, 255, 255, 0.06));
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-svg-dot {
+    fill: var(--anbaryar-card-bg, #353542);
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-svg-dot.is-peak {
+    stroke: var(--anbaryar-card-bg, #353542);
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-readout {
+    background: var(--anbaryar-surface-subtle, #414150);
+    border-color: var(--anbaryar-border-soft, rgba(255, 255, 255, 0.06));
+    color: var(--anbaryar-text, #e4e4ea);
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-table thead th {
+    background: var(--anbaryar-surface-subtle, #414150) !important;
+    color: var(--anbaryar-text-secondary, #d7d7df) !important;
+    border-bottom-color: var(--anbaryar-border, rgba(255, 255, 255, 0.14)) !important;
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-table tbody td {
+    border-bottom-color: var(--anbaryar-border-soft, rgba(255, 255, 255, 0.06));
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-delta-up {
+    color: #56ca85;
+}
+
+html[data-anbaryar-theme="dark"] .yzd-dash-delta-down {
+    color: #ff8a8b;
+}
+
+/* ۶) واکنش‌گرا: تبلت و موبایل ۳۹۰px (تک‌ستونه و بدون اسکرول افقی) */
+@media (max-width: 1199.98px) {
+    .yzd-dash-attention-row,
+    .yzd-dash-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .yzd-dash-analytics-grid,
+    .yzd-dash-two-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .yzd-dash {
+        gap: 1rem;
+    }
+    .yzd-dash-hero {
+        padding: 1rem;
+    }
+    .yzd-dash-hero-actions {
+        width: 100%;
+    }
+    .yzd-dash-hero-actions .anbaryar-btn {
+        flex: 1 1 0;
+        font-size: 0.8125rem !important;
+        padding: 0.5rem 0.625rem !important;
+    }
+    .yzd-dash-attention-row,
+    .yzd-dash-kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    .yzd-dash-attention-chip {
+        min-height: 70px;
+        padding: 0.75rem 0.875rem;
+    }
+    body.page-anbaryar-dashboard .yzd-dash .yzd-dash-kpi-card {
+        padding: 1rem !important;
+    }
+    body.page-anbaryar-dashboard .yzd-dash .yzd-dash-kpi-value {
+        font-size: clamp(1.05rem, 4.5vw, 1.25rem) !important;
+    }
+    .yzd-dash .yzd-dash-panel,
+    .yzd-dash .yzd-dash-table-card {
+        padding: 1rem !important;
+    }
+}
+
+
+/* ===== مبدأ: credit/_credit_head.php، تابع anbaryar_credit_styles() (خط‌های ۱۰۳–۱۶۸ فایل PHP) —
+ * سبک‌های درون‌خطی کامپوننت‌هایی که بدنه پیشخوان مصرف می‌کند: کارت، دکمه، جدول،
+ * بج وضعیت (pill)، عدد بزرگ KPI و حالت کارتی جدول در موبایل. در اجرای واقعی این
+ * قواعد با <style> درون صفحه چاپ می‌شوند، نه از فایل CSS. ===== */
+.anbaryar-credit-nav{display:flex;gap:8px;margin:12px 0 20px;flex-wrap:wrap}
+.anbaryar-credit-navlink{padding:0.6rem 1.25rem;border-radius:var(--anbaryar-radius,0.375rem);text-decoration:none;font-weight:500;background:var(--anbaryar-card-bg,#fff);color:var(--colortextlink,#5a50c4);border:1px solid var(--anbaryar-border,#dbdade);min-height:44px;display:inline-flex;align-items:center;box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+.anbaryar-credit-navlink:hover{background:var(--anbaryar-primary-soft,#f4f3fe);border-color:var(--anbaryar-primary-border,#c7c2f9)}
+.anbaryar-credit-navlink.active{background:var(--anbaryar-primary-dark,#685dd8);color:var(--anb-btn-text,#fff);border-color:var(--anbaryar-primary-dark,#685dd8);box-shadow:var(--anb-menu-active-shadow,0 2px 6px rgba(115,103,240,0.48))}
+.anbaryar-credit-navlink:focus-visible,.anbaryar-btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--anbaryar-primary,#7367f0);outline-offset:2px}
+.anbaryar-card{background:var(--anbaryar-card-bg,#fff);color:var(--anbaryar-text,#6f6b7d);border:1px solid var(--anbaryar-border-soft,#ebe9f1);border-radius:var(--anbaryar-radius-lg,0.5rem);box-shadow:var(--anbaryar-shadow,0 0.25rem 1.125rem rgba(75,70,92,0.1));padding:1.5rem;margin-bottom:1.5rem}
+.anbaryar-card-soft{background:var(--anbaryar-primary-soft,#f4f3fe);border-color:var(--anbaryar-primary-border,#c7c2f9);color:var(--anbaryar-text-strong,#4b465c)}
+.anbaryar-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0.6rem 1.25rem;border-radius:var(--anbaryar-radius,0.375rem);font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;font-size:0.9375rem;box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+.anbaryar-btn-secondary{background:var(--anbaryar-card-bg,#fff);color:var(--colortextlink,#5a50c4);border-color:var(--anbaryar-border,#dbdade)}
+.anbaryar-btn-secondary:hover{background:var(--anbaryar-primary-soft,#f4f3fe);border-color:var(--anbaryar-primary-border,#c7c2f9)}
+.anbaryar-btn-danger{background:var(--anbaryar-danger-aa,#c62828);color:#fff;border-color:var(--anbaryar-danger-aa,#c62828)}
+.anbaryar-btn[disabled]{background:var(--anbaryar-surface-subtle,#e2e1e6);color:var(--anbaryar-text-muted,#6f6b7d);cursor:not-allowed;border-color:var(--anbaryar-border,#dbdade);box-shadow:none}
+.anbaryar-banner{border-radius:var(--anbaryar-radius,0.375rem);padding:0.75rem 1rem;margin-bottom:16px;font-weight:500;line-height:1.8}
+.anbaryar-banner-danger{background:var(--anbaryar-danger-bg,#fbdddd);color:var(--anbaryar-danger-text,#5e2222);border:1px solid var(--anbaryar-danger-border,#f7bbbb)}
+.anbaryar-banner-warn{background:var(--anbaryar-warning-bg,#ffecd9);color:var(--anbaryar-warning-text,#66401b);border:1px solid var(--anbaryar-warning-border,#ffd9b4)}
+.anbaryar-banner-ok{background:var(--anbaryar-success-bg,#d4f4e2);color:var(--anbaryar-success-text,#10502c);border:1px solid var(--anbaryar-success-border,#a9e9c5)}
+.anbaryar-banner-info{background:var(--anbaryar-info-bg,#ccf5fa);color:var(--anbaryar-info-text,#00535d);border:1px solid var(--anbaryar-info-border,#99ecf6)}
+.anbaryar-banner a:link,.anbaryar-banner a:visited,.anbaryar-banner a:hover,.anbaryar-banner a:active{color:inherit;text-decoration:underline;display:inline-block;padding:1px 0}
+.anbaryar-pctbar{height:0.75rem;border-radius:3.125rem;background:var(--anbaryar-surface-subtle,#f1f0f2);overflow:hidden;margin:8px 0 4px}
+.anbaryar-pctbar>div{height:100%;border-radius:3.125rem}
+.anbaryar-kpi-big{font-size:1.5rem;font-weight:700;line-height:1.4;color:var(--anbaryar-text-strong,#5d596c);font-variant-numeric:tabular-nums}
+.anbaryar-muted{color:var(--anbaryar-text-muted,#6f6b7d);font-size:0.8125rem}
+.anbaryar-table{width:100%;border-collapse:collapse;background:var(--anbaryar-card-bg,#fff);color:var(--anbaryar-text,#6f6b7d);font-variant-numeric:tabular-nums}
+.anbaryar-table th{font-size:0.8125rem;color:var(--anbaryar-text-strong,#5d596c);background:var(--anbaryar-surface-subtle,#f3f2f7);font-weight:700;text-align:right;padding:0.65rem 1rem;border-bottom:1px solid var(--anbaryar-border,#dbdade)}
+.anbaryar-table td{padding:0.65rem 1rem;border-bottom:1px solid var(--anbaryar-border-soft,#ebe9f1);vertical-align:middle;color:var(--anbaryar-text,#6f6b7d)}
+.anbaryar-table tr:hover td{background:var(--colorbacklinepairhover,rgba(115,103,240,0.06))}
+.anbaryar-pill{display:inline-block;padding:0.38em 0.85em;border-radius:0.25rem;font-size:0.75rem;font-weight:600;border:1px solid transparent}
+.anbaryar-pill-ok{background:var(--anbaryar-success-bg,#dff7e9);color:var(--anbaryar-success-text,#10502c);border-color:var(--anbaryar-success-border,#a9e9c5)}
+.anbaryar-pill-warn{background:var(--anbaryar-warning-bg,#fff1e3);color:var(--anbaryar-warning-text,#66401b);border-color:var(--anbaryar-warning-border,#ffd9b4)}
+.anbaryar-pill-bad{background:var(--anbaryar-danger-bg,#fce5e6);color:var(--anbaryar-danger-text,#5e2222);border-color:var(--anbaryar-danger-border,#f7bbbb)}
+.anbaryar-pill-info{background:var(--anbaryar-info-bg,#d9f8fc);color:var(--anbaryar-info-text,#00535d);border-color:var(--anbaryar-info-border,#99ecf6)}
+.anbaryar-input{border:1px solid var(--anbaryar-border,#dbdade);border-radius:var(--anbaryar-radius,0.375rem);padding:0.422rem 0.875rem;font-size:16px;min-height:44px;width:100%;box-sizing:border-box;color:var(--anbaryar-text-strong,#4b465c);background:var(--anbaryar-input-bg,#fff)}
+.anbaryar-input:focus{outline:none;border-color:var(--anbaryar-primary,#7367f0);box-shadow:0 0 0 3px var(--anbaryar-primary-light,rgba(115,103,240,0.18))}
+.anbaryar-customer-picker-form{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.anbaryar-customer-picker{position:relative;flex:1 1 240px;min-width:0}
+.anbaryar-customer-search-wrap{position:relative;width:100%;min-width:0}
+.anbaryar-customer-search{direction:rtl;text-align:right}
+.anbaryar-customer-options{position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:30;max-height:min(16rem,45vh);overflow-y:auto;margin:0;padding:4px;list-style:none;background:var(--anbaryar-card-bg,#fff);color:var(--anbaryar-text-secondary,#5d596c);border:1px solid var(--anbaryar-border,#dbdade);border-radius:var(--anbaryar-radius,0.375rem);box-shadow:var(--anbaryar-shadow,0 0.25rem 1.125rem rgba(75,70,92,0.1))}
+.anbaryar-customer-option{min-height:44px;display:flex;align-items:center;padding:0.55rem 0.75rem;border-radius:var(--anbaryar-radius-sm,0.25rem);cursor:pointer;overflow-wrap:anywhere}
+.anbaryar-customer-option-clear{margin-bottom:4px;border-bottom:1px solid var(--anbaryar-border,#dbdade);border-radius:0;color:var(--anbaryar-text-muted,#6f6b7d)}
+.anbaryar-customer-option[aria-selected="true"],.anbaryar-customer-option:hover{background:var(--anbaryar-primary-soft,#f4f3fe);color:var(--anbaryar-text-strong,#4b465c)}
+.anbaryar-customer-option-empty{padding:0.65rem 0.75rem;color:var(--anbaryar-text-muted,#6f6b7d)}
+.anbaryar-customer-search-status{min-height:1.35em;margin-top:4px;color:var(--anbaryar-text-muted,#6f6b7d);font-size:0.8125rem}
+.anbaryar-customer-picker.has-search-enhancement select[hidden]{display:none!important}
+.anbaryar-label{display:block;font-weight:600;margin-bottom:6px;font-size:0.875rem;color:var(--anbaryar-text-strong,#5d596c)}
+.anbaryar-sticky-cta{position:sticky;bottom:0;background:var(--anbaryar-card-bg,#fff);padding:12px 0;border-top:1px solid var(--anbaryar-border,#dbdade);display:flex;gap:8px;flex-wrap:wrap;z-index:10}
+.anbaryar-cards-table thead{display:none}
+.anbaryar-cards-table,.anbaryar-cards-table tbody,.anbaryar-cards-table tr,.anbaryar-cards-table td{display:block;width:100%;box-sizing:border-box}
+.anbaryar-cards-table tr{background:var(--anbaryar-card-bg,#fff);border:1px solid var(--anbaryar-border,#dbdade);border-radius:var(--anbaryar-radius,0.375rem);margin-bottom:12px;padding:8px 12px;box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3))}
+.anbaryar-cards-table tr:hover td{background:transparent}
+.anbaryar-cards-table td{border-bottom:1px solid var(--anbaryar-border-soft,#ebe9f1);display:flex;justify-content:space-between;gap:12px;padding:8px 0;overflow-wrap:anywhere}
+.anbaryar-cards-table td:last-child{border-bottom:none}
+.anbaryar-cards-table td::before{content:attr(data-label);font-weight:700;color:var(--anbaryar-text-muted,#6f6b7d);font-size:13px;flex-shrink:0}
+.anbaryar-cards-table td.anbaryar-actions-cell{justify-content:flex-start}
+.anbaryar-cards-table td.anbaryar-actions-cell::before{display:none}
+.anbaryar-card{box-shadow:none!important;border:1px solid #dbdade;background:#fff!important;color:#111!important}

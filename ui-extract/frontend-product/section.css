@@ -1,0 +1,204 @@
+/* بسته frontend-product — استایل‌های مؤثر بر صفحه جزئیات کالا
+   مبدأ همه بلوک‌ها: apps/bazarin/src/style.css (ProductDetailPage.vue استایل scoped ندارد) */
+
+.bz-page {
+  display: grid;
+  gap: var(--zag-space-6);
+  font-family: var(--zag-font-sans);
+  color: var(--zag-text-primary);
+}
+
+.bz-stack {
+  display: grid;
+  gap: var(--zag-space-4);
+}
+
+.bz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zag-space-2);
+}
+
+.bz-muted {
+  margin: var(--zag-space-0);
+  color: var(--zag-text-secondary);
+  font-size: var(--zag-font-size-sm);
+  line-height: var(--zag-line-height-normal);
+}
+
+.bz-price {
+  font-weight: var(--zag-font-weight-semibold);
+  color: var(--zag-text-primary);
+  white-space: nowrap;
+}
+
+.bz-catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--zag-space-3);
+}
+
+.bz-catalog-header__title-group {
+  display: grid;
+  gap: var(--zag-space-1);
+}
+
+.bz-catalog-header__title {
+  margin: var(--zag-space-0);
+  font-size: var(--zag-font-size-lg);
+  font-weight: var(--zag-font-weight-semibold);
+  line-height: var(--zag-line-height-tight);
+  color: var(--zag-text-primary);
+}
+
+.bz-product-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--zag-space-6);
+  align-items: start;
+}
+
+.bz-gallery {
+  display: grid;
+  gap: var(--zag-space-3);
+}
+
+.bz-gallery__stage {
+  display: grid;
+  place-items: center;
+  gap: var(--zag-space-3);
+  min-block-size: 14rem;
+  padding: var(--zag-space-6);
+  border: 1px solid var(--zag-border);
+  border-radius: var(--zag-radius-lg);
+  background-color: var(--zag-hero-bg);
+  text-align: center;
+}
+
+.bz-gallery__stage--packaging {
+  background-color: var(--zag-bg-raised);
+  border-style: dashed;
+}
+
+.bz-gallery__stage--label {
+  background-color: var(--zag-menu-active-bg);
+  border-color: var(--zag-primary);
+}
+
+.bz-gallery__monogram {
+  display: grid;
+  place-items: center;
+  inline-size: var(--zag-space-16);
+  block-size: var(--zag-space-16);
+  border: 1px solid var(--zag-border);
+  border-radius: var(--zag-radius-full);
+  background-color: var(--zag-bg-surface);
+  color: var(--zag-primary);
+  font-size: var(--zag-font-size-2xl);
+  font-weight: var(--zag-font-weight-bold);
+  box-shadow: var(--zag-shadow-sm);
+}
+
+.bz-gallery__stage-meta {
+  display: grid;
+  gap: var(--zag-space-1);
+}
+
+.bz-gallery__view-title {
+  color: var(--zag-text-primary);
+  font-size: var(--zag-font-size-base);
+  font-weight: var(--zag-font-weight-semibold);
+}
+
+.bz-gallery__sku {
+  font-family: var(--zag-font-mono);
+  font-size: var(--zag-font-size-xs);
+  color: var(--zag-text-secondary);
+}
+
+.bz-gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--zag-space-2);
+}
+
+.bz-gallery__thumb {
+  display: grid;
+  justify-items: center;
+  gap: var(--zag-space-2);
+  padding: var(--zag-space-2);
+  border: 1px solid var(--zag-border);
+  border-radius: var(--zag-radius-md);
+  background-color: var(--zag-bg-surface);
+  color: var(--zag-text-secondary);
+  font-family: var(--zag-font-sans);
+  font-size: var(--zag-font-size-xs);
+  font-weight: var(--zag-font-weight-medium);
+  cursor: pointer;
+}
+
+.bz-gallery__thumb--active {
+  border-color: var(--zag-primary);
+  background-color: var(--zag-menu-active-bg);
+  color: var(--zag-menu-active-text);
+}
+
+.bz-gallery__thumb:focus-visible {
+  outline: 2px solid var(--zag-primary);
+  outline-offset: 2px;
+}
+
+.bz-gallery__thumb-badge {
+  display: grid;
+  place-items: center;
+  inline-size: var(--zag-space-8);
+  block-size: var(--zag-space-8);
+  border: 1px solid var(--zag-border);
+  border-radius: var(--zag-radius-sm);
+  background-color: var(--zag-hero-bg);
+  color: var(--zag-text-primary);
+  font-weight: var(--zag-font-weight-bold);
+}
+
+.bz-gallery__thumb-badge--packaging {
+  background-color: var(--zag-bg-raised);
+  border-style: dashed;
+}
+
+.bz-gallery__thumb-badge--label {
+  background-color: var(--zag-bg-surface);
+  color: var(--zag-primary);
+}
+
+.bz-detail-list {
+  display: grid;
+  gap: var(--zag-space-3);
+  margin: var(--zag-space-0);
+}
+
+.bz-detail-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--zag-space-2);
+  padding-block-end: var(--zag-space-2);
+  border-block-end: 1px solid var(--zag-border);
+}
+
+.bz-detail-row:last-child {
+  padding-block-end: var(--zag-space-0);
+  border-block-end: 0;
+}
+
+.bz-detail-row dt {
+  color: var(--zag-text-secondary);
+  font-size: var(--zag-font-size-sm);
+}
+
+.bz-detail-row dd {
+  margin: var(--zag-space-0);
+  font-weight: var(--zag-font-weight-medium);
+}

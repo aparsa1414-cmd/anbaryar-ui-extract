@@ -1,0 +1,44 @@
+<!-- صفحه اعلان‌ها — بازسازی رندرشده از apps/bazarin/src/pages/NotificationsPage.vue
+     ریشه این صفحه <main> است (نه section). هر اعلان یک بنر (.bz-banner) است. -->
+<main class="bz-page" data-testid="page-notifications">
+  <article class="zag-card zag-card--data">
+    <header class="zag-card__header">
+      <div class="bz-catalog-header">
+        <div class="bz-catalog-header__title-group">
+          <h2 class="bz-catalog-header__title">اعلان‌ها</h2>
+        </div>
+        <div class="bz-actions">
+          <!-- فقط وقتی اعلان خوانده‌نشده هست: -->
+          <button type="button" class="zag-button zag-button--ghost"><span class="zag-button__content">خواندن همه</span></button>
+        </div>
+      </div>
+    </header>
+    <div class="zag-card__body">
+      <!-- حالت خالی (اسلات empty):
+      <div class="bz-stack" data-testid="notifications-empty">
+        <p class="bz-muted">اعلانی ندارید.</p>
+        <div class="bz-actions"><button class="zag-button zag-button--primary">مشاهدهٔ کاتالوگ</button></div>
+      </div> -->
+      <!-- حالت خطا (اسلات error): پیام + «تلاش دوباره» (فقط اگر retryable) — در عمل داده محلی است و خطا رخ نمی‌دهد -->
+      <div class="bz-stack">
+        <!-- تکرار برای هر اعلان؛ خوانده‌نشده کلاس bz-banner--info (بوردر آبی) می‌گیرد -->
+        <article class="bz-banner bz-banner--info" data-testid="notification-item-{{notification.id}}">
+          <div class="bz-banner__content">
+            <div class="bz-actions">
+              <strong>{{notification.title}}</strong>
+              <!-- فقط برای خوانده‌نشده: -->
+              <span class="zag-badge zag-badge--primary" role="status" data-testid="notification-unread-badge">خوانده‌نشده</span>
+            </div>
+            <p class="bz-muted">{{notification.description}}</p>
+            <p class="bz-muted">{{notification.created_jalali}}</p>
+          </div>
+          <div class="bz-actions">
+            <!-- «خوانده شد» فقط برای خوانده‌نشده -->
+            <button type="button" class="zag-button zag-button--ghost"><span class="zag-button__content">خوانده شد</span></button>
+            <button type="button" class="zag-button zag-button--ghost"><span class="zag-button__content">حذف</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </article>
+</main>

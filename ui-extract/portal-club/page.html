@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>باشگاه مشتریان — بازارین</title>
+  <link rel="stylesheet" href="bazarin.css">
+  <script src="../js/anbaryar-theme-toggle.js" defer></script>
+</head>
+<body>
+<!-- قاب مشترک پرتال — bazarin_header_html($soc, 'club') -->
+<header class="bazarin-header">
+  <a class="bazarin-brand" href="{{url_home}}"><span class="logo">ا</span><span class="brand-name">انباریار <small>بازارین</small></span></a>
+  <span class="bazarin-greeting">سلام، {{customer_name}}</span>
+  <span class="bazarin-actions">
+    <a class="nav-link" href="{{url_catalog}}">کاتالوگ</a>
+    <a class="nav-link" href="{{url_orders}}">سفارش‌های من</a>
+    <a class="nav-link active" href="{{url_club}}">باشگاه مشتریان</a>
+    <a class="cart cart-trigger" href="{{url_catalog}}?open_cart=1">سبد ({{cart_distinct_count_fa}})</a>
+    <form method="POST" action="{{url_logout}}" class="logout-form"><input type="hidden" name="token" value="{{csrf_token}}"><button type="submit" class="logout">خروج</button></form>
+  </span>
+</header>
+<!-- بدنه — مبدأ: htdocs/anbaryar/bazarin/club.php -->
+<div class="wrap wrap-wide">
+  <h1 class="page-title">باشگاه مشتریان</h1>
+
+  <!-- حالت جایگزین: باشگاه غیرفعال است — کل صفحه فقط همین کارت است و بقیه بلوک‌ها رندر نمی‌شوند -->
+  <div class="card">
+    <p class="muted">باشگاه مشتریان در حال حاضر فعال نیست.</p>
+  </div>
+
+  <div class="club-grid">
+    <div class="card">
+      <h2>وضعیت امتیاز شما</h2>
+      <p>امتیاز فعلی: <strong>{{club_balance_points}}</strong></p>
+      <p>سطح شما: <strong>{{club_tier_name}}</strong></p>
+    </div>
+    <div class="card">
+      <h2>پیشرفت تا سطح بعدی</h2>
+      <!-- واریانت الف: سطح بعدی وجود دارد -->
+      <p>{{club_remaining_points}} تا سطح بعدی ({{club_progress_percent_fa}}٪)</p>
+      <div class="club-progress" role="progressbar" aria-valuenow="{{club_progress_percent}}" aria-valuemin="0" aria-valuemax="100" aria-label="پیشرفت تا سطح بعدی">
+        <div class="club-progress-fill" style="width: {{club_progress_percent}}%;"></div>
+      </div>
+      <!-- واریانت ب: بالاترین سطح -->
+      <p><strong>بالاترین سطح</strong></p>
+      <p class="muted">امتیاز این باشگاه قابل استفاده برای پرداخت سفارش نیست.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>تاریخچه امتیازها</h2>
+    <!-- حالت خالی صفحه اول: «هنوز سابقه امتیازی ندارید.» — حالت خالی صفحه‌های بعد: «در این صفحه سابقه‌ای نیست.» -->
+    <p class="muted">هنوز سابقه امتیازی ندارید.</p>
+    <div class="table-scroll">
+      <table class="bz-table">
+        <thead>
+          <tr>
+            <th scope="col">نوع رویداد</th>
+            <th scope="col">شرح</th>
+            <th scope="col">دلیل</th>
+            <th scope="col">فاکتور</th>
+            <th scope="col">تعداد امتیاز</th>
+            <th scope="col">تاریخ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- تکرار به‌ازای هر رویداد (۲۵ ردیف در هر صفحه) -->
+          <tr>
+            <td>{{event_type_label}}</td>
+            <td>{{event_label}}</td>
+            <td>{{event_reason}}</td>
+            <td><span dir="ltr" style="unicode-bidi:isolate;">{{event_invoice_ref}}</span></td>
+            <td>{{event_points}}</td>
+            <td>{{event_date_text}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- صفحه‌بندی — نکته: تشخیص «صفحه بعد هست» در سورس با count($history) === $limit است (PORTAL-FIX-13 باز)؛ پس در صفحه‌ای با دقیقاً ۲۵ ردیف، دکمه «بعدی» ممکن است به صفحه خالی برسد -->
+    <div class="pagination">
+      <a class="btn secondary" href="?page={{club_page_prev}}">قبلی</a>
+      <span class="muted">صفحه {{club_page_fa}}</span>
+      <a class="btn secondary" href="?page={{club_page_next}}">بعدی</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

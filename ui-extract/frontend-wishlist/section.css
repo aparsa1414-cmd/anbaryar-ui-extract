@@ -1,0 +1,35 @@
+/* بسته frontend-wishlist — استایل‌های مؤثر بر صفحه علاقه‌مندی‌ها
+   مبدأ همه بلوک‌ها: apps/bazarin/src/style.css (WishlistPage.vue استایل scoped ندارد)
+   استایل ZagTable/ZagCard/ZagButton/ZagBadge: بسته frontend-shell، بخش C */
+
+.bz-page {
+  display: grid;
+  gap: var(--zag-space-6);
+  font-family: var(--zag-font-sans);
+  color: var(--zag-text-primary);
+}
+
+.bz-stack {
+  display: grid;
+  gap: var(--zag-space-4);
+}
+
+.bz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zag-space-2);
+}
+
+.bz-muted {
+  margin: var(--zag-space-0);
+  color: var(--zag-text-secondary);
+  font-size: var(--zag-font-size-sm);
+  line-height: var(--zag-line-height-normal);
+}
+
+.bz-price {
+  font-weight: var(--zag-font-weight-semibold);
+  color: var(--zag-text-primary);
+  white-space: nowrap;
+}

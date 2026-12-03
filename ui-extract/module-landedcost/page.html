@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  بسته استخراج UI بخش «هزینه‌رسانی» ماژول انباریار — module-landedcost / page.html
+  ----------------------------------------------------------------------------
+  بازسازی ایستای تنها صفحه این بخش:
+    - landedcost/index.php (۱۵۲ خط) — فهرست رسیدهای تأییدشده تأمین‌کننده و
+      فرم پردازش هزینه‌رسانی (تخصیص هزینه‌های حمل‌ونقل/گمرک/بارگیری/سایر
+      به ردیف‌های دریافت‌شده). شاخه p1/installer، سرشاخه 07fd7fed.
+  صفحه داخل قاب دولیبار (llxHeader/llxFooter از htdocs/main.inc.php) و
+  بدون کلاس اختصاصی روی <body> رندر می‌شود؛ anbaryar_credit_styles() و
+  ناوبری ماژول را صدا نمی‌زند و هیچ CSS اختصاصی در پروژه ندارد — همه
+  کلاس‌هایش هسته دولیبارند (fiche/titre/error/ok/div-table-responsive/
+  liste/button/inline-block). متن‌ها از فایل زبان می‌آیند
+  (langs/fa_IR/anbaryar.lang، کلیدهای LandedCost*، خط‌های ۴۸–۶۸)؛ در این
+  بازسازی متن فارسی نهایی همان کلیدها درج شده و مبدأ هر متن در SPEC است.
+  قرارداد: کلاس‌ها، نام فیلدها و اکشن فرم عین سورس؛ هر مقدار پویا
+  جای‌نگهدار {{...}} است؛ نقشه کامل در SPEC.md.
+  ============================================================================
+-->
+<html lang="fa" dir="rtl" data-anbaryar-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هزینه‌رسانی — انباریار</title>
+<link rel="stylesheet" href="section.css">
+</head>
+<body>
+
+<div class="fiche" dir="rtl">
+  <div class="titre">هزینه‌رسانی</div>
+  <p>ثبت و مشاهده هزینه‌های جانبی کالای دریافت‌شده</p>
+
+  <!-- شرطی: خطای پردازش (متن برحسب کد خطای مدل انتخاب می‌شود؛ نقشه در SPEC) -->
+  <div class="error">{{error_message}}</div>
+  <!-- شرطی: موفقیت (پارامتر saved=1 پس از redirect) -->
+  <div class="ok">پردازش‌شده</div>
+
+  <!-- حالت خالی: هیچ رسید تأییدشده‌ای نیست -->
+  <div class="opacitymedium">{{no_record_found}}</div>
+
+  <!-- حالت پر: جدول رسیدهای تأییدشده (سقف ۱۰۰ رسید، سورت تاریخ تأیید نزولی) -->
+  <div class="div-table-responsive">
+    <table class="liste centpercent">
+      <thead><tr>
+        <th>رسید انبار</th>
+        <th>تاریخ</th>
+        <th>فاکتور تأمین‌کننده</th>
+        <th>وضعیت</th>
+        <th>پردازش هزینه‌رسانی</th>
+      </tr></thead>
+      <tbody>
+        <!-- ===== حالت ردیف الف: رسید هنوز فاکتور تأمین‌کننده ندارد =====
+             سلول فاکتور متن «در انتظار فاکتور تأمین‌کننده» است، وضعیت
+             «تأییدشده» و سلول پردازش خالی؛ فرمی رندر نمی‌شود. -->
+        <tr>
+          <td>{{reception_ref}}</td>
+          <td>{{reception_date_valid}}</td>
+          <td>در انتظار فاکتور تأمین‌کننده</td>
+          <td>{{status_validated_label}}</td>
+          <td></td>
+        </tr>
+
+        <!-- ===== حالت ردیف ب: فاکتور دارد ولی کاربر حق پردازش ندارد =====
+             (canProcess نادرست: فقط خواندن) — شناسه‌های فاکتور با جداکننده
+             فارسی «، » چاپ می‌شوند و فرمی نیست. -->
+        <tr>
+          <td>{{reception_ref}}</td>
+          <td>{{reception_date_valid}}</td>
+          <td>{{invoice_ids_joined}}</td>
+          <td>{{row_status_label}}</td>
+          <td></td>
+        </tr>
+
+        <!-- ===== حالت ردیف ج: فاکتور دارد، حق پردازش هست، هنوز پردازش نشده =====
+             فرم POST درون‌جدولی: سلکت فاکتور در سلول فاکتور باز می‌شود و در
+             سلول پردازش بسته می‌شود (ساختار عین سورس؛ فرم از سلول سوم شروع
+             و در سلول پنجم تمام می‌شود). -->
+        <tr>
+          <td>{{reception_ref}}</td>
+          <td>{{reception_date_valid}}</td>
+          <td>
+            <form method="post" action="/anbaryar/landedcost/index.php" class="inline-block">
+              <input type="hidden" name="token" value="{{csrf_token}}">
+              <input type="hidden" name="action" value="process">
+              <input type="hidden" name="reception_id" value="{{reception_id}}">
+              <select name="invoice_id" required>
+                <option value="{{invoice_id}}">{{invoice_id}}</option>
+              </select>
+          </td>
+          <td>{{status_validated_label}}</td>
+          <td>
+              <label>حمل‌ونقل <input type="number" min="0" step="1" name="amount_freight" value="0" inputmode="numeric"></label>
+              <label>گمرک <input type="number" min="0" step="1" name="amount_customs" value="0" inputmode="numeric"></label>
+              <label>بارگیری <input type="number" min="0" step="1" name="amount_loading" value="0" inputmode="numeric"></label>
+              <label>سایر <input type="number" min="0" step="1" name="amount_other" value="0" inputmode="numeric"></label>
+              <button class="button" type="submit">پردازش هزینه‌رسانی</button>
+            </form>
+          </td>
+        </tr>
+
+        <!-- ===== حالت ردیف د: قبلاً پردازش شده (fk_landedcost دارد) =====
+             با حق پردازش: فرم و سلکت فاکتور رندر می‌شوند ولی سلول وضعیت
+             «پردازش‌شده» است و سلول پردازش خالی می‌ماند (دکمه و ورودی‌ها
+             رندر نمی‌شوند). بدون حق پردازش عین حالت ب است با وضعیت
+             «پردازش‌شده». -->
+        <tr>
+          <td>{{reception_ref}}</td>
+          <td>{{reception_date_valid}}</td>
+          <td>{{invoice_ids_joined}}</td>
+          <td>پردازش‌شده</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>

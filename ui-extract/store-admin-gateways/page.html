@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنظیمات درگاه‌های پرداخت — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="index.php">خانه</a>
+    <a href="support.php">پشتیبانی</a>
+    <a href="faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+<!-- store-admin-gateways — مبدأ: admin-gateways.php (شاخه store). قاب: page_head.
+     نکته ساختاری: این صفحه یک بلوک <style> درون‌خطی بزرگ (خط‌های ۲۱۰–۸۱۲ فایل، کلاس‌های gw-* و فید و تم تیره)
+     بلافاصله بعد از page_head چاپ می‌کند و سه اسکریپت درون‌خطی در انتهای بدنه دارد — هر دو عیناً در
+     section.css و انتهای همین سند آمده‌اند. تم تیره این صفحه با data-theme روی <html> و کلید
+     localStorage به نام anbaryar_admin_theme کار می‌کند (مستقل از بقیه فروشگاه).
+     حالت‌های «مدیریت غیرفعال» و «فرم ورود» در templateهای انتها؛ سند اصلی: حالت واردشده. -->
+<!-- شرطی: فقط حالت تست -->
+<div class="test-banner">⚠ حالت تست — هیچ پرداخت واقعی انجام نمی‌شود و هیچ پول واقعی جابه‌جا نمی‌شود.</div>
+
+<main class="box checkout-page gw-page">
+<h1>تنظیمات درگاه‌های پرداخت</h1>
+
+<div class="admin-topbar">
+  <div class="admin-topbar-links">
+    <a class="admin-nav-pill" href="admin-prices.php">مدیریت قیمت‌ها</a>
+    <a class="admin-nav-pill" href="admin-map-settings.php">نقشه نشان</a>
+    <a class="admin-nav-pill" href="support-admin.php">مدیریت تیکت‌ها</a>
+    <a class="admin-nav-pill" href="admin-stats.php">آمار بازدید و فروش</a>
+  </div>
+  <div class="admin-topbar-actions">
+    <button type="button" class="gw-theme-btn" id="gw-theme-toggle" aria-label="تغییر حالت روشن یا تیره">حالت شب</button>
+    <form method="post" action="admin-gateways.php" class="mt-0">
+      <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+      <input type="hidden" name="logout" value="1">
+      <button type="submit" class="link-button">خروج</button>
+    </form>
+  </div>
+</div>
+
+<!-- شرطی: پیام ذخیره موفق -->
+<p class="success" role="status">{{action_done}}</p>
+<!-- شرطی: خطا -->
+<p class="error" role="alert">خطا: {{action_error}}</p>
+<!-- شرطی: نتیجه تست اتصال هر درگاه (موفق: success/ناموفق: error): -->
+<p class="success" role="status">{{gateway_label}}: {{test_message}}</p>
+
+<div class="gw-intro-bar">
+  <p class="gw-intro-text">اطلاعات درگاه را اینجا وارد کنید — برای اتصال هیچ ویرایش کدی لازم نیست. مقدارهای محرمانه هرگز برگردانده نمی‌شوند؛ خالی گذاشتن یعنی مقدار فعلی بماند. تست اتصال فقط درخواست آزمایشی بدون پول واقعی می‌فرستد.</p>
+  <span class="gw-summary-chip">{{gateways_count}} درگاه · {{active_count}} فعال</span>
+</div>
+
+<div class="gw-card-list">
+
+  <!-- کارت درگاه زرین‌پال -->
+  <article class="gw-card" id="gw-card-zarinpal">
+    <header class="gw-card-head">
+      <div class="gw-card-title-wrap">
+        <h2 class="gw-card-title">زرین‌پال (پیش‌فرض)</h2>
+        <p class="gw-card-sub">درگاه پرداخت اینترنتی زرین‌پال (<span dir="ltr">zarinpal</span>)</p>
+      </div>
+      <div class="gw-card-badges">
+        <!-- وضعیت فعال: gw-pill--active + متن «فعال»؛ غیرفعال: gw-pill--inactive + «غیرفعال» -->
+        <span class="gw-pill gw-pill--inactive"><span class="gw-pill-dot" aria-hidden="true"></span>غیرفعال</span>
+        <!-- شرطی: اگر سندباکس فعال باشد: <span class="gw-pill gw-pill--sandbox">سندباکس</span> -->
+      </div>
+    </header>
+    <!-- ردیف وضعیت اتصال؛ پس از تست موفق کلاس gw-conn-row--ok و role="status"، پس از تست ناموفق gw-conn-row--err و role="alert" می‌گیرد.
+         متن پیش‌فرض بر اساس وضعیت: غیرفعال → «این درگاه توسط مدیر غیرفعال شده است و در صفحه تسویه نمایش داده نمی‌شود.» /
+         کامل → «اطلاعات پایه کامل است — آماده تست اتصال» / ناقص → «اطلاعات درگاه کامل نیست — فیلدهای زیر را تکمیل کنید» -->
+    <div class="gw-conn-row">
+      <div class="gw-conn-info">
+        <span class="gw-conn-label">وضعیت اتصال</span>
+        <span class="gw-conn-text">{{connection_text}}</span>
+      </div>
+      <form method="post" action="admin-gateways.php" class="gw-test-form">
+        <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+        <input type="hidden" name="action" value="test">
+        <input type="hidden" name="test_gateway" value="zarinpal">
+        <button type="submit" class="gw-btn gw-btn--test">تست اتصال</button>
+      </form>
+    </div>
+    <form method="post" action="admin-gateways.php" class="gw-save-form">
+      <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+      <input type="hidden" name="action" value="save">
+      <input type="hidden" name="save_gateway" value="zarinpal">
+      <div class="gw-fields">
+        <div class="gw-toggles">
+          <label class="gw-check-label" for="gw-zarinpal-enabled">
+            <input id="gw-zarinpal-enabled" type="checkbox" name="gw[zarinpal][enabled]" value="1">
+            <span>فعال در صفحه تسویه</span>
+          </label>
+          <label class="gw-check-label" for="gw-zarinpal-sandbox">
+            <input id="gw-zarinpal-sandbox" type="checkbox" name="gw[zarinpal][sandbox]" value="1">
+            <span>حالت سندباکس (آزمایشی)</span>
+          </label>
+        </div>
+        <!-- فیلد محرمانه: مقدار ذخیره‌شده هرگز در value برنمی‌گردد؛ وضعیت فیلد یکی از
+             gw-field-state--saved «ذخیره شده» / gw-field-state--config «از پیکربندی» / gw-field-state--empty «خالی» است -->
+        <div class="gw-field">
+          <div class="gw-field-head">
+            <label for="gw-zarinpal-merchant_id">مرچنت‌کد</label>
+            <span class="gw-field-state gw-field-state--empty">خالی</span>
+          </div>
+          <input id="gw-zarinpal-merchant_id" name="gw[zarinpal][merchant_id]" type="password" dir="ltr" autocomplete="off" value="" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+          <p class="gw-field-hint">شناسه پذیرنده دریافتی از پنل زرین‌پال.</p>
+        </div>
+      </div>
+      <div class="gw-card-foot">
+        <p class="gw-card-note">تغییرات فقط با زدن دکمه ذخیره اعمال می‌شوند.</p>
+        <button type="submit" class="gw-btn gw-btn--primary">ذخیره تنظیمات</button>
+      </div>
+    </form>
+    <div class="gw-delete-bar">
+      <p class="gw-card-note">پاک‌کردن مقادیر ذخیره‌شده این درگاه از تنظیمات زمان اجرا (در صورت وجود در config.php، مقدار config برقرار می‌ماند).</p>
+      <form method="post" action="admin-gateways.php" class="gw-delete-form" onsubmit="return confirm('آیا از حذف اعتبارنامه‌ها و تنظیمات ذخیره‌شده این درگاه مطمئن هستید؟');">
+        <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="delete_gateway" value="zarinpal">
+        <button type="submit" class="gw-btn gw-btn--danger">حذف اعتبارنامه/تنظیمات</button>
+      </form>
+    </div>
+  </article>
+
+  <!-- کارت درگاه زیبال: ساختار دقیقاً مثل کارت زرین‌پال؛ تفاوت‌ها: id=gw-card-zibal، عنوان «زیبال (جایگزین)»،
+       زیرعنوان «درگاه پرداخت اینترنتی زیبال (zibal)»، تاگل سندباکس دارد، و تنها فیلدش: -->
+  <article class="gw-card" id="gw-card-zibal">
+    <header class="gw-card-head">
+      <div class="gw-card-title-wrap">
+        <h2 class="gw-card-title">زیبال (جایگزین)</h2>
+        <p class="gw-card-sub">درگاه پرداخت اینترنتی زیبال (<span dir="ltr">zibal</span>)</p>
+      </div>
+      <div class="gw-card-badges">
+        <span class="gw-pill gw-pill--inactive"><span class="gw-pill-dot" aria-hidden="true"></span>غیرفعال</span>
+      </div>
+    </header>
+    <div class="gw-conn-row">
+      <div class="gw-conn-info">
+        <span class="gw-conn-label">وضعیت اتصال</span>
+        <span class="gw-conn-text">{{connection_text}}</span>
+      </div>
+      <form method="post" action="admin-gateways.php" class="gw-test-form">
+        <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+        <input type="hidden" name="action" value="test">
+        <input type="hidden" name="test_gateway" value="zibal">
+        <button type="submit" class="gw-btn gw-btn--test">تست اتصال</button>
+      </form>
+    </div>
+    <form method="post" action="admin-gateways.php" class="gw-save-form">
+      <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+      <input type="hidden" name="action" value="save">
+      <input type="hidden" name="save_gateway" value="zibal">
+      <div class="gw-fields">
+        <div class="gw-toggles">
+          <label class="gw-check-label" for="gw-zibal-enabled">
+            <input id="gw-zibal-enabled" type="checkbox" name="gw[zibal][enabled]" value="1">
+            <span>فعال در صفحه تسویه</span>
+          </label>
+          <label class="gw-check-label" for="gw-zibal-sandbox">
+            <input id="gw-zibal-sandbox" type="checkbox" name="gw[zibal][sandbox]" value="1">
+            <span>حالت سندباکس (آزمایشی)</span>
+          </label>
+        </div>
+        <div class="gw-field">
+          <div class="gw-field-head">
+            <label for="gw-zibal-merchant">مرچنت</label>
+            <span class="gw-field-state gw-field-state--empty">خالی</span>
+          </div>
+          <input id="gw-zibal-merchant" name="gw[zibal][merchant]" type="password" dir="ltr" autocomplete="off" value="" placeholder="کد مرچنت زیبال">
+          <p class="gw-field-hint">شناسه مرچنت دریافتی از پنل زیبال.</p>
+        </div>
+      </div>
+      <div class="gw-card-foot">
+        <p class="gw-card-note">تغییرات فقط با زدن دکمه ذخیره اعمال می‌شوند.</p>
+        <button type="submit" class="gw-btn gw-btn--primary">ذخیره تنظیمات</button>
+      </div>
+    </form>
+    <div class="gw-delete-bar">
+      <p class="gw-card-note">پاک‌کردن مقادیر ذخیره‌شده این درگاه از تنظیمات زمان اجرا (در صورت وجود در config.php، مقدار config برقرار می‌ماند).</p>
+      <form method="post" action="admin-gateways.php" class="gw-delete-form" onsubmit="return confirm('آیا از حذف اعتبارنامه‌ها و تنظیمات ذخیره‌شده این درگاه مطمئن هستید؟');">
+        <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="delete_gateway" value="zibal">
+        <button type="submit" class="gw-btn gw-btn--danger">حذف اعتبارنامه/تنظیمات</button>
+      </form>
+    </div>
+  </article>
+
+  <!-- کارت درگاه سپ: ساختار مثل بالا؛ تفاوت‌ها: id=gw-card-sep، عنوان «درگاه بانکی سپ (بانک سامان)»،
+       زیرعنوان «پرداخت الکترونیک سامان (OnlinePG) (sep)»، تاگل سندباکس ندارد (supportsSandbox=false)، سه فیلد: -->
+  <article class="gw-card" id="gw-card-sep">
+    <header class="gw-card-head">
+      <div class="gw-card-title-wrap">
+        <h2 class="gw-card-title">درگاه بانکی سپ (بانک سامان)</h2>
+        <p class="gw-card-sub">پرداخت الکترونیک سامان (OnlinePG) (<span dir="ltr">sep</span>)</p>
+      </div>
+      <div class="gw-card-badges">
+        <span class="gw-pill gw-pill--inactive"><span class="gw-pill-dot" aria-hidden="true"></span>غیرفعال</span>
+      </div>
+    </header>
+    <div class="gw-conn-row">
+      <div class="gw-conn-info">
+        <span class="gw-conn-label">وضعیت اتصال</span>
+        <span class="gw-conn-text">{{connection_text}}</span>
+      </div>
+      <form method="post" action="admin-gateways.php" class="gw-test-form">
+        <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+        <input type="hidden" name="action" value="test">
+        <input type="hidden" name="test_gateway" value="sep">
+        <button type="submit" class="gw-btn gw-btn--test">تست اتصال</button>
+      </form>
+    </div>
+    <form method="post" action="admin-gateways.php" class="gw-save-form">
+      <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+      <input type="hidden" name="action" value="save">
+      <input type="hidden" name="save_gateway" value="sep">
+      <div class="gw-fields">
+        <div class="gw-toggles">
+          <label class="gw-check-label" for="gw-sep-enabled">
+            <input id="gw-sep-enabled" type="checkbox" name="gw[sep][enabled]" value="1">
+            <span>فعال در صفحه تسویه</span>
+          </label>
+        </div>
+        <div class="gw-field">
+          <div class="gw-field-head">
+            <label for="gw-sep-terminal_id">شماره ترمینال</label>
+            <span class="gw-field-state gw-field-state--empty">خالی</span>
+          </div>
+          <input id="gw-sep-terminal_id" name="gw[sep][terminal_id]" type="text" dir="ltr" autocomplete="off" value="" placeholder="شماره ترمینال سپ">
+        </div>
+        <div class="gw-field">
+          <div class="gw-field-head">
+            <label for="gw-sep-username">نام کاربری پنل</label>
+            <span class="gw-field-state gw-field-state--empty">خالی</span>
+          </div>
+          <input id="gw-sep-username" name="gw[sep][username]" type="text" dir="ltr" autocomplete="off" value="" placeholder="نام کاربری پنل سپ">
+        </div>
+        <div class="gw-field">
+          <div class="gw-field-head">
+            <label for="gw-sep-password">رمز پنل</label>
+            <span class="gw-field-state gw-field-state--empty">خالی</span>
+          </div>
+          <input id="gw-sep-password" name="gw[sep][password]" type="password" dir="ltr" autocomplete="new-password" value="" placeholder="رمز پنل سپ">
+        </div>
+      </div>
+      <div class="gw-card-foot">
+        <p class="gw-card-note">تغییرات فقط با زدن دکمه ذخیره اعمال می‌شوند.</p>
+        <button type="submit" class="gw-btn gw-btn--primary">ذخیره تنظیمات</button>
+      </div>
+    </form>
+    <div class="gw-delete-bar">
+      <p class="gw-card-note">پاک‌کردن مقادیر ذخیره‌شده این درگاه از تنظیمات زمان اجرا (در صورت وجود در config.php، مقدار config برقرار می‌ماند).</p>
+      <form method="post" action="admin-gateways.php" class="gw-delete-form" onsubmit="return confirm('آیا از حذف اعتبارنامه‌ها و تنظیمات ذخیره‌شده این درگاه مطمئن هستید؟');">
+        <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="delete_gateway" value="sep">
+        <button type="submit" class="gw-btn gw-btn--danger">حذف اعتبارنامه/تنظیمات</button>
+      </form>
+    </div>
+  </article>
+</div>
+
+<!-- کارت فید مقایسه قیمت (STORE-FEED-1) -->
+<section class="gw-card feed-card" id="gw-card-feeds">
+  <header class="gw-card-head">
+    <div class="gw-card-title-wrap">
+      <h2 class="gw-card-title">فید مقایسه قیمت</h2>
+      <p class="gw-card-sub">خروجی JSON ترب و ایمالز با قیمت زنده از prices.yaml و بدون بازکردن فروش</p>
+    </div>
+    <div class="gw-card-badges">
+      <span class="gw-pill gw-pill--inactive">وضعیت فروش فروشگاه: جداگانه بررسی شود؛ همه کالاها در فید ناموجودند</span>
+    </div>
+  </header>
+  <!-- شرطی: اگر مبدأ HTTPS فید تنظیم نشده باشد:
+  <p class="error" role="alert">مبدأ HTTPS فید هنوز در پیکربندی سایت تنظیم نشده است.</p> -->
+  <form method="post" action="admin-gateways.php" class="gw-save-form">
+    <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="save_feeds">
+    <!-- برای هر سرویس (ترب / ایمالز) یک باکس؛ نمونه ترب: -->
+    <div class="feed-service-box">
+      <div class="feed-service-head">
+        <label class="feed-check-label" for="feed-torob-enabled">
+          <input id="feed-torob-enabled" type="checkbox" name="feeds[torob_enabled]" value="1">
+          فعال‌سازی فید ترب
+        </label>
+        <span class="gw-pill gw-pill--inactive"><span class="gw-pill-dot" aria-hidden="true"></span>وضعیت: غیرفعال</span>
+      </div>
+      <div class="feed-url-wrap">
+        <label for="feed-torob-url">آدرس فید ترب</label>
+        <div class="feed-url-row">
+          <input id="feed-torob-url" type="text" readonly dir="ltr" value="{{feed_origin}}/feeds/torob.json">
+          <button type="button" class="gw-btn gw-btn--test feed-copy-btn" data-copy-target="feed-torob-url">کپی آدرس</button>
+        </div>
+      </div>
+    </div>
+    <div class="feed-service-box">
+      <div class="feed-service-head">
+        <label class="feed-check-label" for="feed-emalls-enabled">
+          <input id="feed-emalls-enabled" type="checkbox" name="feeds[emalls_enabled]" value="1">
+          فعال‌سازی فید ایمالز
+        </label>
+        <span class="gw-pill gw-pill--inactive"><span class="gw-pill-dot" aria-hidden="true"></span>وضعیت: غیرفعال</span>
+      </div>
+      <div class="feed-url-wrap">
+        <label for="feed-emalls-url">آدرس فید ایمالز</label>
+        <div class="feed-url-row">
+          <input id="feed-emalls-url" type="text" readonly dir="ltr" value="{{feed_origin}}/feeds/emalls.json">
+          <button type="button" class="gw-btn gw-btn--test feed-copy-btn" data-copy-target="feed-emalls-url">کپی آدرس</button>
+        </div>
+      </div>
+    </div>
+    <div class="gw-card-foot">
+      <p class="gw-card-note">تا تکمیل بررسی‌های عرضه، فید همه محصولات را ناموجود نشان می‌دهد؛ فید غیرفعال پاسخ ۴۰۴ می‌دهد.</p>
+      <button type="submit" class="gw-btn gw-btn--primary">ذخیره تنظیمات فید</button>
+    </div>
+  </form>
+  <div class="feed-log-wrap">
+    <h3 class="feed-log-title">آخرین درخواست‌های فید</h3>
+    <!-- حالت خالی: <p class="muted">هنوز درخواستی برای فید ثبت نشده است.</p> -->
+    <table class="feed-log-table">
+      <thead><tr><th scope="col">زمان</th><th scope="col">سرویس</th><th scope="col">مسیر</th><th scope="col">کد پاسخ</th></tr></thead>
+      <tbody>
+        <tr>
+          <td dir="ltr">{{feed_log_ts}}</td>
+          <td>{{feed_log_service_label}}</td>
+          <td dir="ltr">{{feed_log_path}}</td>
+          <td dir="ltr">{{feed_log_status}}</td>
+        </tr>
+        <!-- × حداکثر ۱۵ ردیف -->
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- سه اسکریپت درون‌خطی انتهای صفحه (عین سورس، خلاصه قراردادشان):
+     ۱) دکمه‌های کپی آدرس فید (.feed-copy-btn): کپی مقدار input مقصد و نمایش موقت «کپی شد».
+     ۲) سوئیچر تم (#gw-theme-toggle): data-theme روی <html> + localStorage[anbaryar_admin_theme]؛ متن دکمه «حالت شب/حالت روز».
+     ۳) هم‌گام‌سازی فرم تست (.gw-test-form): هنگام submit، فیلدهای فرم ذخیره همان کارت به‌صورت hidden (کلاس gw-test-synced) به فرم تست افزوده می‌شوند تا تست با مقادیر تایپ‌شده انجام شود. -->
+</main>
+</body>
+</html>
+
+<!-- حالت: مدیریت هنوز فعال نشده -->
+<template data-state="admin-disabled">
+<main class="box checkout-page gw-page"><h1>تنظیمات درگاه‌های پرداخت</h1>
+<p><strong>مدیریت هنوز فعال نشده است.</strong></p>
+<p>رمز مدیریت پشتیبانی (support_admin_password) در config.php هنوز جای‌نگه‌دار است؛ رمز واقعی را بگذارید تا ورود باز شود.</p>
+</main>
+</template>
+
+<!-- حالت: فرم ورود مدیریت -->
+<template data-state="admin-login">
+<main class="box checkout-page gw-page"><h1>تنظیمات درگاه‌های پرداخت</h1>
+<!-- شرطی: خطای ورود -->
+<p class="error" role="alert">{{login_error}}</p>
+<form method="post" action="admin-gateways.php">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <label for="admin_password">رمز مدیریت</label>
+  <input id="admin_password" name="password" type="password" required dir="ltr" autocomplete="current-password">
+  <p><button class="btn" type="submit">ورود</button></p>
+</form>
+</main>
+</template>

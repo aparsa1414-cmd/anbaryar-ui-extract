@@ -1,0 +1,341 @@
+/* =====================================================================
+ * بسته ظاهر و رنگبندی (settings-appearance) — section.css
+ * ---------------------------------------------------------------------
+ * گزیده مبدأدار از css/anbaryar-shell.css (شاخه p1/installer، سرشاخه
+ * 07fd7fed) + سبک‌های درون‌خطی که خود صفحه با print '<style>' چاپ می‌کند.
+ * روی هر بلوک، مبدأ دقیقش نوشته شده. فایل کامل پوسته ۶٬۸۶۳ خط است.
+ * ===================================================================== */
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 9–102 — توکن‌های روشن ویکسی ===== */
+/* ---------- ۱. توکن‌های روشن ویکسی (Vuexy theme-default) ---------- */
+:root {
+    /* توکن‌های طرح رنگی پوسته (--anb-*): پیش‌فرض = پالت ویکسی فعلی */
+    --anb-primary: #7367f0;
+    --anb-primary-dark: #5a50c4;
+    --anb-accent: #00cfe8;
+    --anb-menu-active-bg: linear-gradient(270deg, #5a50c4 0%, #7367f0 100%);
+    --anb-menu-active-text: #ffffff;
+    --anb-hero-bg:
+        radial-gradient(circle at 12% 18%, rgba(115, 103, 240, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(0, 207, 232, 0.08) 0%, transparent 42%),
+        linear-gradient(135deg, #f4f2fc 0%, #f5f4f8 55%, #efedf7 100%);
+    --anb-chart-1: #7367f0;
+    --anb-chart-2: #00b8d4;
+    --anb-chart-3: #ff9f43;
+    --anb-btn-bg: #685dd8;
+    --anb-btn-hover: #5a50c4;
+    --anb-btn-text: #ffffff;
+    --anb-primary-deep: #2e2960;
+    --anb-primary-light: #eae8fd;
+    --anb-primary-soft: #f4f3fe;
+    --anb-primary-border: #c7c2f9;
+    --anb-primary-shadow: rgba(115, 103, 240, 0.35);
+    --anb-menu-active-shadow: 0 2px 6px rgba(115, 103, 240, 0.48);
+    --anb-row-hover: #f4f3fe;
+
+    --anbaryar-primary: var(--anb-primary);
+    --anbaryar-primary-dark: var(--anb-btn-bg);
+    --anbaryar-primary-deep: var(--anb-primary-deep);
+    --anbaryar-primary-light: var(--anb-primary-light);
+    --anbaryar-primary-soft: var(--anb-primary-soft);
+    --anbaryar-primary-border: var(--anb-primary-border);
+    --anbaryar-sidebar-bg: #ffffff;
+    --anbaryar-sidebar-text: #6f6b7d;
+    --anbaryar-sidebar-text-dim: #93909e;
+    --anbaryar-sidebar-hover: rgba(75, 70, 92, 0.04);
+    --anbaryar-navbar-bg: rgba(255, 255, 255, 0.95);
+    --anbaryar-body-bg: #f8f7fa;
+    --anbaryar-surface-subtle: #f3f2f7;
+    --anbaryar-card-bg: #ffffff;
+    --anbaryar-input-bg: #ffffff;
+    --anbaryar-border: #dbdade;
+    --anbaryar-border-soft: #ebe9f1;
+    --anbaryar-text: #6f6b7d;
+    --anbaryar-text-secondary: #5d596c;
+    --anbaryar-text-muted: #6f6b7d;
+    --anbaryar-text-strong: #4b465c;
+    --anbaryar-danger: #ea5455;
+    --anbaryar-danger-aa: #c62828;
+    --anbaryar-danger-bg: #fbdddd;
+    --anbaryar-danger-border: #f7bbbb;
+    --anbaryar-danger-text: #5e2222;
+    --anbaryar-success: #28c76f;
+    --anbaryar-success-bg: #d4f4e2;
+    --anbaryar-success-border: #a9e9c5;
+    --anbaryar-success-text: #10502c;
+    --anbaryar-warning: #ff9f43;
+    --anbaryar-warning-bg: #ffecd9;
+    --anbaryar-warning-border: #ffd9b4;
+    --anbaryar-warning-text: #66401b;
+    --anbaryar-info: var(--anb-accent);
+    --anbaryar-info-bg: #ccf5fa;
+    --anbaryar-info-border: #99ecf6;
+    --anbaryar-info-text: #00535d;
+    --anbaryar-menu-w: 260px;
+    --anbaryar-menu-collapsed-w: 78px;
+    --anbaryar-navbar-h: 62px;
+    --anbaryar-radius-sm: 0.25rem;
+    --anbaryar-radius: 0.375rem;
+    --anbaryar-radius-lg: 0.5rem;
+    --anbaryar-shadow-xs: 0 0.125rem 0.25rem rgba(165, 163, 174, 0.3);
+    --anbaryar-shadow: 0 0.25rem 1.125rem rgba(75, 70, 92, 0.1);
+    --anbaryar-shadow-lg: 0 0.625rem 1.25rem rgba(165, 163, 174, 0.4);
+    --anbaryar-menu-shadow: 0 0.125rem 0.25rem rgba(165, 163, 174, 0.3);
+    --anbaryar-menu-active-shadow: var(--anb-menu-active-shadow);
+    --anbaryar-transition: 180ms cubic-bezier(0.2, 0, 0, 1);
+    /* بازنویسی متغیرهای قالب eldy دولیبار */
+    --colorbackbody: #f8f7fa;
+    --colorbackvmenu1: #ffffff;
+    --colortextbackvmenu: #6f6b7d;
+    --colorbackhmenu1: #ffffff;
+    --colortextbackhmenu: #5d596c;
+    --colorbacktitle1: #f3f2f7;
+    --colortexttitle: #4b465c;
+    --colorbacktabcard1: #ffffff;
+    --colorbacklineimpair1: #ffffff;
+    --colorbacklineimpair2: #ffffff;
+    --colorbacklinepair1: #faf9fc;
+    --colorbacklinepair2: #faf9fc;
+    --colorbacklinepairhover: var(--anb-row-hover);
+    --colortext: #5d596c;
+    --colortextlink: var(--anb-primary-dark);
+}
+
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 103–183 — توکن‌های دارک (پالت یزدینا) ===== */
+/* ---------- ۲. توکن‌های دارک‌مود پوسته (YZD-DARK-1 — پالت تیره یزدینا) ---------- */
+html[data-anbaryar-theme="dark"] {
+    color-scheme: dark;
+    --anb-primary: #0dcaf0;
+    --anb-primary-dark: #5ed4f3;
+    --anb-accent: #0dcaf0;
+    --anb-menu-active-bg: #0060ff;
+    --anb-menu-active-text: #ffffff;
+    --anb-hero-bg:
+        radial-gradient(circle at 12% 18%, rgba(13, 202, 240, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(0, 96, 255, 0.16) 0%, transparent 42%),
+        linear-gradient(135deg, #4f4d54 0%, #484752 50%, #414150 100%);
+    --anb-chart-1: #5080f0;
+    --anb-chart-2: #0dcaf0;
+    --anb-chart-3: #ff9f43;
+    --anb-btn-bg: #0060ff;
+    --anb-btn-hover: #0050d6;
+    --anb-btn-text: #ffffff;
+    --anb-primary-deep: #cff4fc;
+    --anb-primary-light: rgba(13, 202, 240, 0.2);
+    --anb-primary-soft: rgba(13, 202, 240, 0.14);
+    --anb-primary-border: rgba(13, 202, 240, 0.42);
+    --anb-primary-shadow: rgba(0, 96, 255, 0.34);
+    --anb-menu-active-shadow: 0 2px 8px rgba(0, 96, 255, 0.42);
+    --anb-row-hover: rgba(13, 202, 240, 0.1);
+
+    --anbaryar-primary: var(--anb-primary);
+    --anbaryar-primary-dark: var(--anb-btn-bg);
+    --anbaryar-primary-deep: var(--anb-primary-deep);
+    --anbaryar-primary-light: var(--anb-primary-light);
+    --anbaryar-primary-soft: var(--anb-primary-soft);
+    --anbaryar-primary-border: var(--anb-primary-border);
+    --anbaryar-sidebar-bg: #353542;
+    --anbaryar-sidebar-text: #e4e4ea;
+    --anbaryar-sidebar-text-dim: #b8b8c4;
+    --anbaryar-sidebar-hover: rgba(255, 255, 255, 0.06);
+    --anbaryar-navbar-bg: rgba(53, 53, 66, 0.95);
+    --anbaryar-body-bg: #262631;
+    --anbaryar-surface-subtle: #414150;
+    --anbaryar-card-bg: #353542;
+    --anbaryar-input-bg: #2b2b37;
+    --anbaryar-border: rgba(255, 255, 255, 0.14);
+    --anbaryar-border-soft: rgba(255, 255, 255, 0.06);
+    --anbaryar-text: #e4e4ea;
+    --anbaryar-text-secondary: #d7d7df;
+    --anbaryar-text-muted: #c9c9d1;
+    --anbaryar-text-strong: #ffffff;
+    --anbaryar-danger-bg: rgba(234, 84, 85, 0.18);
+    --anbaryar-danger-border: rgba(234, 84, 85, 0.42);
+    --anbaryar-danger-text: #ff9c9d;
+    --anbaryar-success-bg: rgba(40, 199, 111, 0.18);
+    --anbaryar-success-border: rgba(40, 199, 111, 0.42);
+    --anbaryar-success-text: #74e8a8;
+    --anbaryar-warning-bg: rgba(255, 159, 67, 0.18);
+    --anbaryar-warning-border: rgba(255, 159, 67, 0.42);
+    --anbaryar-warning-text: #ffc58f;
+    --anbaryar-info-bg: rgba(13, 202, 240, 0.18);
+    --anbaryar-info-border: rgba(13, 202, 240, 0.42);
+    --anbaryar-info-text: #7de9f7;
+    --anbaryar-shadow-xs: 0 0.125rem 0.25rem rgba(10, 10, 18, 0.42);
+    --anbaryar-shadow: 0 0.25rem 1.125rem rgba(10, 10, 18, 0.45);
+    --anbaryar-shadow-lg: 0 0.625rem 1.25rem rgba(10, 10, 18, 0.58);
+    --anbaryar-menu-shadow: 0 0.125rem 0.5rem rgba(10, 10, 18, 0.5);
+    /* بازنویسی متغیرهای eldy برای دارک‌مود یکدست */
+    --colorbackbody: #262631;
+    --colorbackvmenu1: #353542;
+    --colortextbackvmenu: #e4e4ea;
+    --colorbackhmenu1: #353542;
+    --colortextbackhmenu: #d7d7df;
+    --colorbacktitle1: #414150;
+    --colortexttitle: #ffffff;
+    --colorbacktabcard1: #353542;
+    --colorbacklineimpair1: #353542;
+    --colorbacklineimpair2: #353542;
+    --colorbacklinepair1: #30303c;
+    --colorbacklinepair2: #30303c;
+    --colorbacklinepairhover: var(--anb-row-hover);
+    --colortext: #e4e4ea;
+    --colortextlink: var(--anb-primary-dark);
+}
+
+
+/* ===== مبدأ: admin/_anbaryar_admin.php — سبک درون‌خطی ناوبری مدیریت (anbaryar_admin_tabs) که بالای همه صفحه‌های مدیریت چاپ می‌شود ===== */
+.anbaryar-admin-nav{display:flex;gap:8px;margin:12px 0 20px;flex-wrap:wrap}.anbaryar-admin-tab{display:inline-flex;align-items:center;min-height:44px;padding:0.55rem 1.15rem;border-radius:var(--anbaryar-radius,0.375rem);text-decoration:none;font-weight:600;background:var(--anbaryar-card-bg,#fff);color:var(--colortextlink,#5a50c4);border:1px solid var(--anbaryar-border,#dbdade);box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));transition:background-color 150ms ease,border-color 150ms ease}.anbaryar-admin-tab:hover{background:var(--anbaryar-primary-soft,#f4f3fe);border-color:var(--anbaryar-primary-border,#c7c2f9)}.anbaryar-admin-tab.is-active{background:var(--anbaryar-primary-dark,#685dd8);color:var(--anb-btn-text,#fff);border-color:var(--anbaryar-primary-dark,#685dd8);box-shadow:var(--anb-menu-active-shadow,0 2px 6px rgba(115,103,240,0.48))}.anbaryar-admin-cell{padding:10px 8px;color:var(--anbaryar-text,#6f6b7d)}.anbaryar-admin-cell-label{padding:10px 8px;font-weight:700;color:var(--anbaryar-text-strong,#4b465c)}</style>
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 605–752 — کارت، جدول، فرم و دکمه عمومی ===== */
+/* ---------- ۶. کارت‌ها، جدول‌ها، فرم‌ها، تب‌ها و دکمه‌ها (روشن و تیره) ---------- */
+.fiche,
+.box,
+.boxtable,
+.anbaryar-card,
+.tabBar {
+    background: var(--anbaryar-card-bg) !important;
+    color: var(--anbaryar-text);
+    border: 1px solid var(--anbaryar-border-soft) !important;
+    border-radius: var(--anbaryar-radius-lg) !important;
+    box-shadow: var(--anbaryar-shadow);
+}
+
+.anbaryar-card {
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.box {
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+}
+
+.box .liste_titre,
+.box .boxtitre,
+table.liste tr.liste_titre th,
+table.liste tr.liste_titre td,
+table.noborder tr.liste_titre th,
+table.noborder tr.liste_titre td {
+    background: var(--anbaryar-surface-subtle) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border-bottom: 1px solid var(--anbaryar-border) !important;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.75rem 0.875rem;
+}
+
+table.liste,
+table.noborder {
+    background: var(--anbaryar-card-bg) !important;
+    color: var(--anbaryar-text) !important;
+    border-color: var(--anbaryar-border-soft) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+table.liste tr.oddeven td,
+table.noborder tr.oddeven td {
+    border-bottom: 1px solid var(--anbaryar-border-soft) !important;
+    color: var(--anbaryar-text);
+    padding: 0.7rem 0.875rem;
+}
+
+table.liste tr.oddeven:hover td,
+table.noborder tr.oddeven:hover td {
+    background: var(--colorbacklinepairhover) !important;
+}
+
+/* دکمه‌ها و ورودی‌های فرم ویکسی */
+.button,
+.butAction,
+input[type="submit"].button,
+button.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.5rem 1.125rem !important;
+    border-radius: var(--anbaryar-radius) !important;
+    border: 1px solid var(--anbaryar-primary-dark) !important;
+    background: var(--anbaryar-primary-dark) !important;
+    color: var(--anb-btn-text, #ffffff) !important;
+    font-family: inherit;
+    font-weight: 600;
+    box-shadow: 0 2px 4px var(--anb-primary-shadow, rgba(115, 103, 240, 0.35));
+    transition: background-color var(--anbaryar-transition), transform var(--anbaryar-transition), box-shadow var(--anbaryar-transition);
+}
+
+.button:hover,
+.butAction:hover {
+    background: var(--anb-btn-hover, #5a50c4) !important;
+    border-color: var(--anb-btn-hover, #5a50c4) !important;
+    color: var(--anb-btn-text, #ffffff) !important;
+}
+
+.butActionDelete {
+    background: var(--anbaryar-danger-aa) !important;
+    border-color: var(--anbaryar-danger-aa) !important;
+    color: #ffffff !important;
+    border-radius: var(--anbaryar-radius) !important;
+}
+
+.button-cancel,
+.butActionRefused {
+    background: var(--anbaryar-surface-subtle) !important;
+    border-color: var(--anbaryar-border) !important;
+    color: var(--anbaryar-text-strong) !important;
+    box-shadow: none !important;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea,
+.select2-container--default .select2-selection--single {
+    background: var(--anbaryar-input-bg) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border: 1px solid var(--anbaryar-border) !important;
+    border-radius: var(--anbaryar-radius) !important;
+    min-height: 38px;
+    padding: 0.4rem 0.75rem;
+    font-family: inherit;
+    transition: border-color var(--anbaryar-transition), box-shadow var(--anbaryar-transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--anbaryar-primary) !important;
+    box-shadow: 0 0 0 3px var(--anbaryar-primary-light) !important;
+    outline: none;
+}
+
+/* تب‌های ویکسی */
+div.tabs {
+    border-bottom: 1px solid var(--anbaryar-border) !important;
+    margin-bottom: 1rem;
+}
+
+div.tab a.tab,
+div.tab a.tabactive {
+    border-radius: var(--anbaryar-radius) var(--anbaryar-radius) 0 0 !important;
+    padding: 0.55rem 1rem !important;
+    color: var(--anbaryar-text) !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+div.tab a.tabactive {
+    color: var(--anbaryar-primary) !important;
+    border-bottom: 2px solid var(--anbaryar-primary) !important;
+    font-weight: 700;
+}
+
+
+/* ===== مبدأ: admin/appearance.php — سبک درون‌خطی خود صفحه (کلاس‌های .anb-app-*) ===== */
+.anb-app-wrap{display:flex;flex-direction:column;gap:1.25rem;max-width:860px;width:100%;box-sizing:border-box}.anb-app-card{background:var(--anbaryar-card-bg,#fff);border:1px solid var(--anbaryar-border-soft,#ebe9f1);border-radius:var(--anbaryar-radius-lg,0.5rem);padding:1.25rem;box-shadow:var(--anbaryar-shadow,0 0.25rem 1.125rem rgba(75,70,92,0.08));box-sizing:border-box;max-width:100%}.anb-app-field{margin-bottom:1.15rem}.anb-app-label{display:block;font-weight:700;margin-bottom:0.45rem;color:var(--anbaryar-text-strong,#4b465c)}.anb-app-help{margin:0.35rem 0 0;font-size:0.8125rem;color:var(--anbaryar-text-muted,#6f6b7d);line-height:1.6}.anb-app-select{min-height:44px;width:100%;max-width:340px;padding:0.45rem 0.75rem;border-radius:var(--anbaryar-radius,0.375rem);border:1px solid var(--anbaryar-border,#dbdade);background:var(--anbaryar-input-bg,#fff);color:var(--anbaryar-text-strong,#4b465c);box-sizing:border-box}.anb-app-color-row{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap}.anb-app-color-picker{width:54px;height:44px;padding:2px;border-radius:var(--anbaryar-radius,0.375rem);border:1px solid var(--anbaryar-border,#dbdade);background:var(--anbaryar-input-bg,#fff);cursor:pointer;box-sizing:border-box}.anb-app-hex-input{min-height:44px;width:150px;max-width:100%;padding:0.45rem 0.75rem;border-radius:var(--anbaryar-radius,0.375rem);border:1px solid var(--anbaryar-border,#dbdade);background:var(--anbaryar-input-bg,#fff);color:var(--anbaryar-text-strong,#4b465c);font-family:monospace;font-size:0.95rem;box-sizing:border-box}.anb-app-actions{display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;margin-top:1.25rem}.anb-app-swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.75rem;margin-top:0.85rem}.anb-app-swatch{border:1px solid var(--anbaryar-border-soft,#ebe9f1);border-radius:0.5rem;padding:0.65rem 0.75rem;background:var(--anbaryar-surface-subtle,#f8f7fa);display:flex;align-items:center;gap:0.6rem;min-width:0;box-sizing:border-box}.anb-app-dot{width:22px;height:22px;border-radius:6px;flex:0 0 22px;border:1px solid rgba(0,0,0,0.12)}.anb-app-swatch-meta{min-width:0;display:flex;flex-direction:column;gap:0.1rem}.anb-app-swatch-name{font-size:0.75rem;color:var(--anbaryar-text-muted,#6f6b7d)}.anb-app-swatch-val{font-size:0.78rem;font-weight:700;font-family:monospace;color:var(--anbaryar-text-strong,#4b465c);direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.anb-app-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:0.75rem}@media (max-width:640px){.anb-app-preview-grid{grid-template-columns:1fr}.anb-app-actions{flex-direction:column;align-items:stretch}}</style>

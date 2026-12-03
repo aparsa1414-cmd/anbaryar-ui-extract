@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<!--
+  بسته استخراج UI — سفارش‌ها و فاکتورها
+  ============================================================================
+  این بخش سه لایه دارد:
+  ۱) صفحه ماژول «فاکتور مرحله‌ای» — htdocs/anbaryar/partialinvoice.php
+     ساختار زیر عین سورس است (برچسب‌ها از langs/fa_IR/anbaryar.lang خط‌های ۹۲–۱۱۶).
+     فقط در ویرایش «پخش» (pakhshin) و با حق‌های facture/lire + facture/creer +
+     commande/lire در دسترس است؛ وگرنه accessforbidden هسته می‌آید.
+  ۲) کارت سفارش مشتری — هسته (htdocs/commande/card.php) + جعبه خلاصه مانده
+     ارسال که قلاب formObjectOptions ماژول (زمینه ordercard) تزریق می‌کند:
+     div.anbaryar-stock-card — عین رشته خروجی قلاب در
+     htdocs/anbaryar/class/actions_anbaryar.class.php خط‌های ۱۰۶–۱۱۲.
+  ۳) کارت فاکتور — هسته (htdocs/compta/facture/card.php)؛ مقصد بازگشت صفحه
+     فاکتور مرحله‌ای پس از ساخت موفق هم همین کارت است.
+  قاب کامل عین بسته پایلوت داشبورد است؛ اسکلت فشرده قاب آمده است.
+-->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>{{page_title}}</title>
+<!-- سبک‌ها: تم هسته + <style id="anbaryar-theme-tokens"> (قلاب addHtmlHeader) + css/anbaryar-shell.css -->
+</head>
+<body>
+<div id="id-container">
+
+  <!-- ===== قاب: نوبار بالا ===== -->
+  <header id="id-top" class="side-nav-vert">
+    <ul class="tmenu">
+      <li class="tmenu">{{top_menu_item}}</li>
+      <li class="tmenusel">{{top_menu_item_active}}</li>
+    </ul>
+    <div class="login_block">
+      <span class="anbaryar-vx-nav-tools"><!-- دکمه موبایل و سوئیچر دارک‌مود؛ تزریق JS پوسته --></span>
+      <span>{{dolibarr_version}}</span>
+      <a href="{{url_user_card}}">{{user_login}}</a>
+      <a href="{{url_logout}}">{{label_logout}}</a>
+    </div>
+  </header>
+
+  <!-- ===== قاب: سایدبار ===== -->
+  <div class="side-nav">
+    <div id="id-left">
+      <div class="anbaryar-vx-brand"><!-- برند پوسته؛ تزریق JS --></div>
+      <div class="blockvmenusearch">
+        <form method="post" action="{{search_action}}">
+          <input type="text" name="search_menu" placeholder="{{search_placeholder}}">
+        </form>
+      </div>
+      <div class="vmenu">
+        <div class="blockvmenu"><div class="menu_titre"><a class="vsmenu" href="{{url_menu_item}}">{{menu_item_label}}</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="id-right">
+    <div class="fiche">
+
+      <!-- ================================================================
+           صفحه ماژول — فاکتور مرحله‌ای: htdocs/anbaryar/partialinvoice.php
+           ================================================================ -->
+      <section data-module-page="partialinvoice">
+        <div class="titre"><!-- load_fiche_titre با آیکن bill -->فاکتور مرحله‌ای</div>
+
+        <!-- فقط وقتی خطای اعتبارسنجی/ساخت هست (متغیر $errorKey در سورس) -->
+        <div class="error">{{error_message}}</div>
+
+        <div class="fichecenter">
+          <table class="border centpercent">
+            <tr><td>سفارش</td><td>{{order_ref}}</td></tr>
+            <tr><td>مشتری</td><td>{{customer_name}}</td></tr>
+          </table>
+          <p>در این روش فقط مقدار ارسال‌شده در فاکتور منظور می‌شود.</p>
+        </div>
+
+        <!-- فقط وقتی هیچ ردیف قابل فاکتوری نیست (eligibleLines خالی) -->
+        <div class="warning">برای این سفارش مقدار ارسال‌شده و قابل فاکتور وجود ندارد.</div>
+
+        <form method="POST" action="{{form_action}}?order_id={{order_id}}">
+          <input type="hidden" name="token" value="{{csrf_token}}">
+          <input type="hidden" name="action" value="create">
+
+          <table class="liste centpercent">
+            <tr class="liste_titre">
+              <th>کالا / خدمت</th>
+              <th>مقدار سفارش</th>
+              <th>ارسال‌شده</th>
+              <th>قبلاً فاکتور شده</th>
+              <th>لغوشده</th>
+              <th>مانده قابل فاکتور</th>
+              <th>قابل فاکتور از ارسال‌ها</th>
+              <th>مقدار این فاکتور</th>
+            </tr>
+            <!-- ردیف داده؛ به‌ازای هر ردیف سفارش تکرار می‌شود.
+                 ورودی مقدار برای ردیف‌های بدون مانده قابل انتخاب disabled است. -->
+            <tr class="oddeven">
+              <td>{{line_label}}</td>
+              <td class="right">{{ordered_qty}}</td>
+              <td class="right">{{shipped_qty}}</td>
+              <td class="right">{{invoiced_qty}}</td>
+              <td class="right">{{cancelled_qty}}</td>
+              <td class="right">{{remaining_qty}}</td>
+              <td class="right">{{shipment_eligible_qty}}</td>
+              <td>
+                <input type="number" name="qty[{{line_id}}]" value="{{qty_value}}" min="0" max="{{selectable_qty}}" step="{{qty_step}}">
+              </td>
+            </tr>
+          </table>
+
+          <div class="fichecenter">
+            <div class="fichehalfleft">
+              <label for="invoice_date">تاریخ فاکتور</label>
+              <input type="text" id="invoice_date" name="invoice_date" value="{{invoice_date_jalali}}" required>
+            </div>
+          </div>
+
+          <div class="center">
+            <button class="button button-save" type="submit">ایجاد و تأیید فاکتور</button>
+            <a class="button button-cancel" href="/commande/card.php?id={{order_id}}">بازگشت</a>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================================================================
+           کارت سفارش مشتری — htdocs/commande/card.php (هسته)
+           + جعبه تزریقی ماژول (قلاب formObjectOptions، زمینه ordercard)
+           ================================================================ -->
+      <section data-core-page="order-card">
+        <div class="tabs">
+          <a class="tab" href="{{url_tab_card}}">{{tab_card_label}}</a>
+          <a class="tab" href="{{url_tab}}">{{tab_label}}</a>
+        </div>
+
+        <div class="tabBar">
+          <div class="arearef">
+            <div class="refid">{{order_ref}}</div>
+            <div class="refidno">{{customer_name}}</div>
+            <span class="badge badge-status{{status_code}}">{{status_label}}</span>
+          </div>
+
+          <!-- جعبه ماژول: خلاصه مانده ارسال (فقط وقتی جریان ارسال فعال و ردیف هست؛
+               برچسب پایانی یکی از: در انتظار ارسال / ارسال جزئی در انتظار /
+               تکمیل‌شده / لغوشده) -->
+          <div class="anbaryar-stock-card" dir="rtl">
+            <strong>{{backorder_title}}</strong>
+            <div>سفارش: {{backorder_ordered}}</div>
+            <div>ارسال‌شده: {{backorder_shipped}}</div>
+            <div>مانده: {{backorder_remaining}}</div>
+            <div>{{backorder_status_label}}</div>
+          </div>
+
+          <div class="fichecenter">
+            <div class="fichehalfleft">
+              <table class="border centpercent">
+                <tr>
+                  <td class="titlefield">{{field_label}}</td>
+                  <td>{{field_value}}</td>
+                </tr>
+              </table>
+            </div>
+            <div class="fichehalfright">
+              <table class="border centpercent">
+                <tr>
+                  <td class="titlefield">{{field_label}}</td>
+                  <td>{{field_value}}</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- جدول اقلام سفارش (هسته)؛ مهار افقی ستون «جمع کل» در section.css
+               (بازه ۲۱۲۸–۲۲۱۰ پوسته) پوشش داده شده است -->
+          <table class="liste centpercent">
+            <tr class="liste_titre">
+              <th>{{line_column_label}}</th>
+            </tr>
+            <tr class="oddeven">
+              <td>{{line_label}}</td>
+              <td class="right">{{line_total}}</td>
+            </tr>
+          </table>
+
+          <div class="tabsAction">
+            <a class="butAction" href="{{url_action}}">{{action_label}}</a>
+            <!-- پیوند «فاکتور مرحله‌ای» به صفحه ماژول بالا از همین کارت باز می‌شود:
+                 /anbaryar/partialinvoice.php?order_id={{order_id}} -->
+            <a class="butActionDelete" href="{{url_delete_action}}">{{delete_label}}</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           کارت فاکتور — htdocs/compta/facture/card.php (هسته)
+           اسکلت هم‌خانواده کارت سفارش است: زبانه‌ها + .arearef + جدول
+           مشخصات .border + جدول اقلام .liste + نوار عملیات .tabsAction.
+           فهرست سفارش‌ها و فاکتورها نیز صفحه‌های فهرست هسته‌اند
+           (commande/list.php و compta/facture/list.php) با همان اسکلت
+           فهرست بسته محصولات (عنوان + فیلتر + جدول liste + صفحه‌بندی).
+           ================================================================ -->
+      <section data-core-page="invoice-card">
+        <div class="tabs">
+          <a class="tab" href="{{url_tab_card}}">{{tab_card_label}}</a>
+          <a class="tab" href="{{url_tab}}">{{tab_label}}</a>
+        </div>
+        <div class="tabBar">
+          <div class="arearef">
+            <div class="refid">{{invoice_ref}}</div>
+            <div class="refidno">{{customer_name}}</div>
+            <span class="badge badge-status{{status_code}}">{{status_label}}</span>
+          </div>
+          <div class="fichecenter">
+            <div class="fichehalfleft">
+              <table class="border centpercent">
+                <tr>
+                  <td class="titlefield">{{field_label}}</td>
+                  <td>{{field_value}}</td>
+                </tr>
+              </table>
+            </div>
+            <div class="fichehalfright">
+              <table class="border centpercent">
+                <tr>
+                  <td class="titlefield">{{field_label}}</td>
+                  <td>{{field_value}}</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <table class="liste centpercent">
+            <tr class="liste_titre">
+              <th>{{line_column_label}}</th>
+            </tr>
+            <tr class="oddeven">
+              <td>{{line_label}}</td>
+              <td class="right">{{line_total}}</td>
+            </tr>
+          </table>
+          <div class="tabsAction">
+            <a class="butAction" href="{{url_action}}">{{action_label}}</a>
+            <a class="butActionDelete" href="{{url_delete_action}}">{{delete_label}}</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div id="id-footer">{{dolibarr_footer}}</div>
+</div>
+</body>
+</html>

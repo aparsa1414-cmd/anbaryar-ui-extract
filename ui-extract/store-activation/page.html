@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<!-- store-activation — بازسازی ساختار از activation.php + includes/header.php + includes/footer.php (شاخه store)
+     قاب: عمومی سایت. سند اصلی: واریانت انباریار؛ واریانت اسکایدو در قالب template انتهای سند است.
+     پارامترهای اختیاری ?token=&key= اگر معتبر باشند، بالای راهنما دکمه دانلود هم می‌آید. -->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page_title}}</title>
+<meta name="description" content="{{page_description}}">
+<meta name="robots" content="index, follow">
+<!-- شرطی: اگر canonical ساخته شود (store_base_url معتبر)، این بلوک هم می‌آید:
+<link rel="canonical" href="{{canonical_url}}">
+<meta property="og:title" content="{{page_title}}">
+<meta property="og:description" content="{{page_description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{canonical_url}}">
+<meta property="og:locale" content="fa_IR"> -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{css_href}}">
+<!-- صفحه خانه JSON-LD ندارد؛ فقط صفحه‌های محصول ($product_ld) و FAQ ($faq_ld) و مقاله‌ها ($article_ld) در هدر اسکیما می‌گیرند. -->
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.php" aria-label="اسکایدو — صفحه اصلی">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="38" height="38" focusable="false">
+          <path d="M20 22a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H30l-7 6v-6h-3a6 6 0 0 1-6-6V22z" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="27" cy="28" r="2.8" fill="#ffffff"/>
+          <circle cx="35" cy="28" r="2.8" fill="#ff9f43"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">اسکایدو</span><br>
+        <span class="brand-sub">فروشگاه نرم‌افزار ایرانی — شرکت زاگرس</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="ناوبری اصلی">
+      <!-- این صفحه active_nav ندارد؛ هیچ آیتم ناوبری فعال نیست -->
+      <a href="index.php">خانه</a>
+      <a href="skydo.php">اسکایدو</a>
+      <a href="anbarin.php">انبارین</a>
+      <a href="pakhshin.php">پخشین</a>
+      <a href="bazargan.php">بازرگان</a>
+      <a href="compare.php">مقایسه قیمت‌ها</a>
+      <a href="faq.php">پرسش‌های متداول</a>
+      <a href="install.php">راهنمای نصب</a>
+      <a href="contact.php">تماس با ما</a>
+      <a href="search.php">جست‌وجو</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="compare.php">مشاهده قیمت‌ها</a>
+  </div>
+</header>
+
+<main>
+
+<!-- شرطی: فقط حالت تست — بنر test_mode_banner() (در این صفحه بیرون از .box و پیش از هیرو چاپ می‌شود) -->
+<div class="test-banner">⚠ حالت تست — هیچ پرداخت واقعی انجام نمی‌شود و هیچ پول واقعی جابه‌جا نمی‌شود.</div>
+
+<section class="hero product-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه"><a href="index.php">خانه</a> <span class="sep">/</span> راهنمای فعال‌سازی انباریار</nav>
+    <h1>راهنمای فعال‌سازی انباریار</h1>
+    <p class="callout">فروش و پرداخت فعال نیست؛ بسته و مراحل این راهنما نیازمند راستی‌آزمایی‌اند.</p>
+    <p class="lead">این راهنما قدم‌به‌قدم نشان می‌دهد چطور بسته خریداری‌شده را دانلود کنید، روی هاست خود نصب کنید و با کلید لایسنس فعال کنید. کلید لایسنس آفلاین است؛ نرم‌افزار را قفل نمی‌کند و فقط دسترسی به به‌روزرسانی و پشتیبانی را باز می‌کند.</p>
+    <div class="hero-chips"><span class="chip">ویزارد وب ۴ مرحله‌ای بدون SSH</span><span class="chip">نصب روی هاست اشتراکی ایرانی</span><span class="chip">کلید لایسنس ۲۶ کاراکتری آفلاین</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="box">
+
+      <!-- شرطی: اگر token+key معتبر باشد (سفارش پرداخت‌شده و کلید همان سفارش): -->
+      <div class="success" role="status">سفارش شما تأیید شد (ویرایش {{edition_name}}).</div>
+      <p><a class="btn btn-primary" href="{{download_url}}">دانلود بسته ویرایش</a></p>
+      <!-- وگرنه:
+      <p class="muted">در صورت فعال‌شدن فروش و تأیید پرداخت، صفحه موفقیت وضعیت کلید و دانلود را نشان می‌دهد؛ ارسال ایمیل و پیامک به پیکربندی کانال‌ها بستگی دارد. اگر از آنجا آمده‌اید، دکمه دانلود همین‌جا هم نشان داده می‌شود.</p> -->
+
+      <h2>پیش از شروع — چه چیزی لازم دارید</h2>
+      <div class="summary">
+        <div><span>کلید لایسنس</span><strong>۲۶ کاراکتر؛ تحویل پیامکی و ایمیلی به پیکربندی بستگی دارد</strong></div>
+        <div><span>هاست اشتراکی</span><strong>PHP نسخه ۸٫۲ یا بالاتر + MySQL/MariaDB</strong></div>
+        <div><span>دامنه یا زیردامنه</span><strong>انباریار روی آن نصب می‌شود</strong></div>
+        <div><span>دسترسی به پنل هاست</span><strong>سی‌پنل یا دایرکت‌ادمین</strong></div>
+      </div>
+
+      <h2>مرحله ۱ — دانلود بسته ویرایش</h2>
+      <p>روی لینک دانلود در ایمیل یا پیامک (یا دکمه دانلود در صفحه موفقیت پرداخت) بزنید. در صورت انتشار بسته، فایل ZIP ویرایش خریداری‌شده دانلود می‌شود؛ نام آن یکی از این‌هاست: <span dir="ltr">anbarin-v1.zip</span> (انبارین)، <span dir="ltr">pakhshin-v1.zip</span> (پخشین)، <span dir="ltr">bazargan-v1.zip</span> (بازرگان). فایل را تا پایان نصب نگه دارید.</p>
+      <p class="shot">«تصویر واقعی — پس از آماده‌شدن نسخه اول جایگزین می‌شود»</p>
+
+      <h2>مرحله ۲ — آپلود بسته روی هاست</h2>
+      <p>وارد پنل هاست خود شوید و File Manager را باز کنید. به پوشه عمومی سایت بروید (<span dir="ltr">public_html</span> برای دامنه اصلی، یا پوشه زیردامنه)، فایل ZIP را همان‌جا آپلود کنید و با <strong>Extract</strong> (استخراج) آن را در همان پوشه باز کنید.</p>
+      <p class="shot">«تصویر واقعی — پس از آماده‌شدن نسخه اول جایگزین می‌شود»</p>
+
+      <h2>مرحله ۳ — ساخت دیتابیس</h2>
+      <p>در پنل هاست، بخش <strong>MySQL Databases</strong> (یا <strong>Database Wizard</strong>) را باز کنید. یک دیتابیس تازه بسازید، یک کاربر دیتابیس با رمز قوی بسازید و کاربر را با دسترسی کامل (All Privileges) به دیتابیس وصل کنید. نام دیتابیس، نام کاربر و رمز را نگه دارید؛ در مرحله بعد لازم‌شان دارید.</p>
+      <p class="shot">«تصویر واقعی — پس از آماده‌شدن نسخه اول جایگزین می‌شود»</p>
+
+      <h2>مرحله ۴ — فعال‌سازی ویرایش (ویزارد وب)</h2>
+      <p>نصب با <strong>ویزارد وب</strong> انجام می‌شود؛ بدون SSH و بدون خط فرمان. پس از آپلود بسته (مرحله ۲)، در مرورگر به آدرس <span dir="ltr">https://دامنه-خودش/anbaryar/wizard/</span> بروید و ویزارد ۴ مرحله‌ای را بروید: (۱) بررسی پیش‌نیازها؛ (۲) اتصال دیتابیس (نام دیتابیس، کاربر و رمز مرحله ۳) + ساخت حساب مدیر — دکمه «بررسی اتصال» اتصال را پیش از ادامه می‌سنجد؛ (۳) انتخاب ویرایش؛ (۴) نصب و راستی‌آزمایی. در مرحله پایانی ویزارد، راهنمای کرون سی‌پنل هم هست؛ پس از پایان نصب، ویزارد قفل می‌شود تا نصب دوباره اجرا نشود. اگر بازرگان خریده‌اید، در نسخه اول ویرایش <span dir="ltr">pakhshin</span> را انتخاب کنید؛ پرتال بازارین در نسخه ۱٫۱ فعال می‌شود. اگر به خط فرمان دسترسی دارید و ترجیح می‌دهید، همان نصب با دستور <span dir="ltr">php install.php --edition=anbarin</span> هم انجام می‌شود و اجرای دوباره نصب‌کننده بی‌خطر است. اگر نمی‌خواهید خودتان نصب کنید، خدمت نصب ما ({{install_service_price}}، مقطوع) نصب را برای شما انجام می‌دهد؛ از <a href="install-service.php">فرم خدمت نصب</a> درخواست بدهید.</p>
+      <p class="shot">«تصویر واقعی — پس از آماده‌شدن نسخه اول جایگزین می‌شود»</p>
+
+      <h2>مرحله ۵ — واردکردن کلید لایسنس</h2>
+      <p>پس از پایان نصب، وارد پنل انباریار شوید (با حساب مدیری که ساختید)، به بخش <strong>تنظیمات ← لایسنس</strong> بروید، کلید لایسنس ۲۶ کاراکتری خود را وارد کنید (خط‌تیره‌ها مهم نیستند؛ می‌توانید کلید را کپی و جای‌گذاری کنید) و <strong>ثبت و بررسی</strong> را بزنید.</p>
+      <p class="shot">«تصویر واقعی — پس از آماده‌شدن نسخه اول جایگزین می‌شود»</p>
+
+      <h2>مرحله ۶ — بررسی فعال‌سازی</h2>
+      <p>اگر کلید درست باشد، پنل ویرایش شما، تاریخ خرید و تاریخ پایان پشتیبانی و به‌روزرسانی (یک سال بعد از خرید) را نشان می‌دهد.</p>
+      <div class="summary">
+        <div><span>«قالب کلید درست نیست»</span><strong>کلید را دوباره کپی کنید؛ ۲۶ کاراکتر و ۵ گروه با خط‌تیره باید باشد</strong></div>
+        <div><span>«امضای کلید معتبر نیست»</span><strong>کلیدی را وارد کنید که در ایمیل همین خرید آمده است</strong></div>
+        <div><span>«این کلید به خریدار دیگری تعلق دارد»</span><strong>موبایل و ایمیل حساب مدیر باید همان موبایل و ایمیلی باشد که با آن خرید کرده‌اید</strong></div>
+      </div>
+      <p class="shot">«تصویر واقعی — پس از آماده‌شدن نسخه اول جایگزین می‌شود»</p>
+
+      <h2>مرحله ۷ — اولین ورود و شروع کار</h2>
+      <p>از منوی پنل، <strong>داشبورد</strong> را باز کنید؛ داده نمایشی عمده‌فروش نمونه را می‌بینید. اولین انبار خود را بسازید، اولین کالا را اضافه کنید و اولین فاکتور را صادر کنید. <strong>پشتیبان‌گیری یک‌کلیکه</strong> را از پنل امتحان کنید تا مطمئن شوید نسخه پشتیبان سالم ساخته می‌شود.</p>
+
+      <h2>اگر کلید لایسنس را گم کردید</h2>
+      <p>از پشتیبانی بخواهید با ایمیل یا موبایلی که با آن خرید کرده‌اید، کلید سفارش شما را دوباره بفرستد. کلید فقط مال یک نصب/دامنه است.</p>
+
+      <h2>عیب‌یابی سریع</h2>
+      <div class="summary">
+        <div><span>صفحه نصب باز نمی‌شود (خطای ۵۰۰)</span><strong>نسخه PHP هاست را روی ۸٫۲ یا بالاتر بگذارید</strong></div>
+        <div><span>خطای اتصال به دیتابیس</span><strong>نام دیتابیس، کاربر و رمز مرحله ۳ را دوباره چک کنید</strong></div>
+        <div><span>لینک دانلود کار نمی‌کند</span><strong>لینک فقط با همان کلید لایسنس خرید کار می‌کند</strong></div>
+        <div><span>ایمیل یا پیامک تحویل نرسید</span><strong>کلید و لینک دانلود روی صفحه موفقیت پرداخت هم هست</strong></div>
+      </div>
+
+      <h2>کمک و پشتیبانی</h2>
+      <p>پیام پشتیبانی را از <a href="support.php">صفحه پشتیبانی و تیکت</a> بفرستید؛ شماره تیکت را نگه دارید تا پاسخ را پیگیری کنید.</p>
+      <p>نسخه اول فاکتور رسمی سامانه مودیان ندارد؛ اتصال مودیان در نسخه دوم (حداکثر ۳ ماه بعد) می‌آید.</p>
+      <p>در پیام پشتیبانی این‌ها را بنویسید: شماره سفارش/رسید پرداخت، ویرایش خریداری‌شده، و متن دقیق خطایی که می‌بینید.</p>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">اسکایدو</p>
+        <p>فروشگاه نرم‌افزارهای ایرانی کسب‌وکار — عرضه‌کننده: شرکت زاگرس: <a href="skydo.php">اسکایدو</a> (چت آنلاین و ارتباط با مشتری) و <a href="index.php">انباریار</a> (نرم‌افزار انبارداری عمده‌فروشی). مدل اعلام‌شده پرداخت یک‌باره است؛ فروش فعلاً متوقف است.</p>
+        <p>نسخه اول فاکتور رسمی سامانه مودیان ندارد؛ اتصال مودیان در نسخه دوم (حداکثر ۳ ماه بعد) می‌آید. زمان ذکرشده نیازمند تأیید است؛ پیش از تصمیم‌گیری از پشتیبانی استعلام کنید. اسکایدو {{price_skydo}}، پرداخت یک‌باره.</p>
+      </div>
+      <div>
+        <h4>محصول‌ها</h4>
+        <ul>
+          <li><a href="skydo.php">اسکایدو — چت آنلاین — {{price_skydo}}</a></li>
+          <li><a href="anbarin.php">انبارین — {{price_anbarin}}</a></li>
+          <li><a href="pakhshin.php">پخشین — {{price_pakhshin}}</a></li>
+          <li><a href="bazargan.php">بازرگان — {{price_bazargan}}</a></li>
+          <li><a href="bazarin.php">بازارین — پرتال سفارش B2B</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>راهنما</h4>
+        <ul>
+          <li><a href="compare.php">مقایسه قیمت انباریار با سپیدار و هلو</a></li>
+          <li><a href="install.php">راهنمای نصب روی هاست اشتراکی</a></li>
+          <li><a href="install-service.php">خدمت نصب ({{install_service_price}}، مقطوع)</a></li>
+          <li><a href="activation.php">راهنمای فعال‌سازی پس از خرید</a></li>
+          <li><a href="faq.php">پرسش‌های متداول</a></li>
+          <li><a href="customer.php">حساب مشتری و خریدهای من</a></li>
+          <li><a href="support.php">پشتیبانی و ارسال تیکت</a></li>
+          <li><a href="refund.php">سیاست بازگشت وجه</a></li>
+          <li><a href="terms.php">شرایط خرید و حریم خصوصی</a></li>
+          <li><a href="blog/behtarin-narmafzar-anbardari.php">بهترین نرم‌افزار انبارداری برای عمده‌فروش</a></li>
+          <li><a href="blog/jaygozin-sepidar.php">جایگزین سپیدار برای عمده‌فروش</a></li>
+          <li><a href="blog/moghayeseh-sepidar-va-holo.php">مقایسه سپیدار، هلو و انباریار</a></li>
+          <li><a href="blog/anbargardani-ba-narmafzar.php">آموزش انبارگردانی با نرم‌افزار</a></li>
+          <li><a href="blog/nasb-chat-online-rooye-site.php">نصب چت آنلاین روی سایت</a></li>
+          <li><a href="blog/moghayeseh-raychat-va-goftino.php">مقایسه رایچت، گفتینو و اسکایدو</a></li>
+          <li><a href="customer-addresses.php">نشانی‌های من</a></li>
+          <li><a href="index.php">صفحه اصلی</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تماس با ما</h4>
+        <ul>
+          <li>اطلاعات تماس و ساعات پاسخ‌گویی هنوز اعلام نشده‌اند.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <p>قیمت‌های انباریار به تومان و پرداخت یک‌باره است. جزئیات نصب در <a href="install.php">راهنمای نصب</a> توضیح داده شده است. جزئیات پشتیبانی هنگام عرضه اعلام می‌شود. اسکایدو {{price_skydo}}، پرداخت یک‌باره؛ پشتیبانی سالانه اختیاری آن {{support_skydo}} است. قیمت رقبا در صفحه مقایسه از منابع رسمی در آذر ۱۴۰۵ برداشته شده و ممکن است تغییر کرده باشد؛ پیش از تصمیم نهایی، پیش‌فاکتور روز را بگیرید.</p>
+      <p>© {{current_jalali_year}} اسکایدو — عرضه‌کننده: شرکت زاگرس. همه حقوق محفوظ است.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+
+<!-- واریانت اسکایدو همین فایل (وقتی سفارش اسکایدو با token+key معتبر برسد):
+     هیرو: بردکرامب «خانه / راهنمای نصب اسکایدو»، h1 «راهنمای نصب اسکایدو»، همان کال‌اوت وضعیت،
+     lead نصب اسکایدو، چیپ‌ها: «ویزارد وب ۳ مرحله‌ای» · «نصب روی هاست اشتراکی سی‌پنل» · «کلید لایسنس آفلاین».
+     بدنه .box: (در صورت دانلود معتبر) success «سفارش شما تأیید شد (اسکایدو — چت آنلاین).» + دکمه «دانلود بسته اسکایدو»،
+     «پیش از شروع» با همان جدول (هاست: PHP + MySQL/MariaDB)، ۶ مرحله:
+     ۱ دانلود بسته اسکایدو (skydo-v1.zip) · ۲ آپلود روی هاست · ۳ ساخت دیتابیس · ۴ نصب با ویزارد وب (۳ مرحله: بررسی، دیتابیس، حساب مدیر) ·
+     ۵ گرفتن کد ویجت و گذاشتن روی سایت (یا افزونه وردپرس) · ۶ تست گفت‌وگو؛
+     بعد «کلید لایسنس شما» (+ .license اگر key در URL باشد)، «عیب‌یابی سریع» (۳ ردیف)، «کمک و پشتیبانی» + پیوند مقاله وبلاگ نصب چت آنلاین.
+     هر مرحله یک p.shot جای تصویر دارد. -->

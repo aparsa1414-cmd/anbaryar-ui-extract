@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آمار بازدید و فروش — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="index.php">خانه</a>
+    <a href="support.php">پشتیبانی</a>
+    <a href="faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+<!-- store-admin-stats — مبدأ: admin-stats.php (شاخه store). قاب: page_head.
+     حالت‌های «مدیریت غیرفعال» و «فرم ورود» در templateهای انتها؛ سند اصلی: حالت واردشده با آمار فعال.
+     نمودار ستونی SVG با تابع stats_render_svg_chart() در lib/stats.php ساخته می‌شود (کلاس‌های .stats-*). -->
+<!-- شرطی: فقط حالت تست -->
+<div class="test-banner">⚠ حالت تست — هیچ پرداخت واقعی انجام نمی‌شود و هیچ پول واقعی جابه‌جا نمی‌شود.</div>
+
+<main class="box checkout-page">
+<h1>آمار بازدید و فروش</h1>
+
+<div class="admin-topbar">
+  <div class="admin-topbar-links">
+    <a class="admin-nav-pill" href="admin-prices.php">مدیریت قیمت‌ها</a>
+    <a class="admin-nav-pill" href="admin-gateways.php">تنظیمات درگاه‌ها</a>
+    <a class="admin-nav-pill" href="support-admin.php">مدیریت تیکت‌ها</a>
+    <a class="admin-nav-pill" href="admin-club.php">باشگاه مشتریان</a>
+  </div>
+  <form method="post" action="admin-stats.php">
+    <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+    <input type="hidden" name="logout" value="1">
+    <button type="submit" class="link-button">خروج</button>
+  </form>
+</div>
+
+<!-- فیلتر بازه: ?range=7|30|90|month — بازه فعال کلاس is-active می‌گیرد -->
+<div class="admin-filter-pills">
+  <a class="admin-pill" href="admin-stats.php?range=7">۷ روز اخیر</a>
+  <a class="admin-pill is-active" href="admin-stats.php?range=30">۳۰ روز اخیر</a>
+  <a class="admin-pill" href="admin-stats.php?range=90">۹۰ روز اخیر</a>
+  <a class="admin-pill" href="admin-stats.php?range=month">این ماه شمسی</a>
+</div>
+
+<div class="stats-kpi-grid">
+  <article class="stats-kpi-card">
+    <h2 class="stats-kpi-title">امروز</h2>
+    <p class="stats-kpi-sub">{{today_jalali}} ({{today_weekday}})</p>
+    <p class="stats-kpi-views"><strong>{{today_views}}</strong> <span>بازدید</span></p>
+    <p class="stats-kpi-unique"><strong>{{today_unique}}</strong> <span>بازدیدکننده یکتا</span></p>
+  </article>
+  <article class="stats-kpi-card">
+    <h2 class="stats-kpi-title">این ماه شمسی</h2>
+    <p class="stats-kpi-sub">{{jalali_month_name}} {{jalali_year}}</p>
+    <p class="stats-kpi-views"><strong>{{month_views}}</strong> <span>بازدید</span></p>
+    <p class="stats-kpi-unique"><strong>{{month_unique}}</strong> <span>بازدیدکننده یکتای روزانه</span></p>
+  </article>
+  <article class="stats-kpi-card">
+    <h2 class="stats-kpi-title">{{range_label}}</h2>
+    <p class="stats-kpi-sub">بازه انتخاب‌شده</p>
+    <p class="stats-kpi-views"><strong>{{range_views}}</strong> <span>بازدید</span></p>
+    <p class="stats-kpi-unique"><strong>{{range_unique}}</strong> <span>بازدیدکننده یکتای روزانه</span></p>
+  </article>
+</div>
+
+<div class="summary">
+  <div><span>بازدید ({{range_label}})</span><strong>{{range_views}}</strong></div>
+  <div><span>بازدیدکننده یکتا (روزانه)</span><strong>{{range_unique}}</strong></div>
+  <div><span>سفارش پرداخت‌شده</span><strong>{{range_orders}}</strong></div>
+  <div><span>فروش</span><strong>{{range_revenue}}</strong></div>
+</div>
+
+<section class="admin-section-card" id="stats-chart">
+  <h2>نمودار ستونی بازدید روزانه — {{range_label}}</h2>
+  <!-- نمودار SVG سروری: .stats-svg-wrap > svg.stats-svg با .stats-grid-line / .stats-base-line / .stats-bar (روز صفر: .stats-bar-zero) / .stats-axis-text / .stats-x-text -->
+  <div class="stats-svg-wrap">{{daily_chart_svg}}</div>
+  <!-- شرطی: اگر بازدید بازه صفر باشد -->
+  <p class="stats-empty muted">داده‌ای برای این بازه ثبت نشده است.</p>
+</section>
+
+<section class="admin-section-card" id="stats-top-products">
+  <h2>پربازدیدترین محصولات</h2>
+  <p class="muted">بازه انتخاب‌شده: {{range_label}}</p>
+  <!-- حالت خالی: <p class="stats-empty muted">داده‌ای برای محصولات در این بازه ثبت نشده است.</p> -->
+  <table class="admin-table">
+    <thead><tr><th scope="col">رتبه</th><th scope="col">محصول</th><th scope="col">شناسه</th><th scope="col">بازدید</th><th scope="col">بازدیدکننده یکتا</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>{{rank}}</td>
+        <td>{{product_title}}</td>
+        <td dir="ltr">{{product_id}}</td>
+        <td>{{product_views}}</td>
+        <td>{{product_unique}}</td>
+      </tr>
+      <!-- × {{top_products_count}} ردیف -->
+    </tbody>
+  </table>
+</section>
+
+<div class="admin-section-card">
+  <h2>جدول روزانه (تاریخ جلالی، منطقه زمانی تهران)</h2>
+  <table class="admin-table">
+    <thead><tr><th scope="col">تاریخ</th><th scope="col">بازدید</th><th scope="col">بازدیدکننده یکتا</th><th scope="col">سفارش</th><th scope="col">فروش</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>{{day_date_jalali}}</td>
+        <td>{{day_views}}</td>
+        <td>{{day_unique}}</td>
+        <td>{{day_orders}}</td>
+        <td>{{day_revenue}}</td>
+      </tr>
+      <!-- × {{days_count}} ردیف (نزولی بر اساس تاریخ) -->
+    </tbody>
+  </table>
+</div>
+</main>
+</body>
+</html>
+
+<!-- حالت: آمار غیرفعال (گیت salt — fail-closed): به‌جای داشبورد فقط این هشدار و نمونه ساخت مقدار می‌آید -->
+<template data-state="stats-disabled">
+<main class="box checkout-page"><h1>آمار بازدید و فروش</h1>
+<!-- نوبار ادمین این‌جا هم هست (عین سند اصلی) -->
+<p class="error" role="alert"><strong>آمار غیرفعال است.</strong> متغیر محیطی <code dir="ltr">ANBARYAR_STATS_SALT</code> یا کلید <code dir="ltr">stats_salt</code> در config.php هنوز خالی یا جای‌نگه‌دار است؛ تا وقتی یک مقدار تصادفی واقعی در آن نگذارید، هیچ بازدیدی ثبت نمی‌شود (گردآوری fail-closed خاموش است، نه خطا).</p>
+<p>نمونه ساخت مقدار تصادفی در ترمینال: <code dir="ltr">php -r "echo bin2hex(random_bytes(16)), PHP_EOL;"</code></p>
+</main>
+</template>
+
+<!-- حالت: جدول آمار هنوز ساخته نشده (پس از نوبار و پیش از فیلترها) -->
+<template data-state="stats-table-missing">
+<p class="muted">جدول آمار (<code dir="ltr">page_views</code>) هنوز مقداردهی اولیه نشده است؛ برای ساخت جدول با ابزار CLI اجرا کنید: <code dir="ltr">php includes/stats-prune.php --init</code></p>
+</template>
+
+<!-- حالت: مدیریت هنوز فعال نشده -->
+<template data-state="admin-disabled">
+<main class="box checkout-page"><h1>آمار بازدید و فروش</h1>
+<p><strong>مدیریت هنوز فعال نشده است.</strong></p>
+<p>رمز مدیریت پشتیبانی (support_admin_password) در config.php هنوز جای‌نگه‌دار است؛ رمز واقعی را بگذارید تا ورود باز شود.</p>
+</main>
+</template>
+
+<!-- حالت: فرم ورود مدیریت -->
+<template data-state="admin-login">
+<main class="box checkout-page"><h1>آمار بازدید و فروش</h1>
+<!-- شرطی: خطای ورود -->
+<p class="error" role="alert">{{login_error}}</p>
+<form method="post" action="admin-stats.php">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <label for="admin_password">رمز مدیریت</label>
+  <input id="admin_password" name="password" type="password" required dir="ltr" autocomplete="current-password">
+  <p><button class="btn" type="submit">ورود</button></p>
+</form>
+</main>
+</template>

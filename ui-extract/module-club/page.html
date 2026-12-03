@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  بسته استخراج UI — باشگاه مشتریان (بخش ادمین ماژول انباریار)
+  ----------------------------------------------------------------------------
+  این فایل دو صفحه مستقل را پشت سر هم دارد (در اجرا هرکدام صفحه جدا هستند):
+    صفحه ۱ «فهرست باشگاه»: htdocs/anbaryar/admin/customer_club_list.php (۴۳ خط)
+    صفحه ۲ «تعدیل امتیاز»: htdocs/anbaryar/admin/customer_club_adjust.php (۳۹ خط)
+  مبدأ: شاخه p1/installer، سرشاخه 07fd7fed.
+  زنجیره رندر هر دو صفحه (دقیق، از سورس):
+    require ../../main.inc.php  →  llxHeader('', عنوان) قاب هسته دولیبار را می‌سازد
+    require admin/_anbaryar_admin.php → تابع anbaryar_admin_tabs('<کلید>')
+      اول anbaryar_theme_print_styles() (lib/theme.php) بلوک <style
+      id="anbaryar-theme-tokens"> توکن‌ها را چاپ می‌کند، بعد یک <style>
+      درون‌خطیِ سبک‌های ناوبری ادمین (خط‌های ۶۶–۷۳ همان فایل) و سپس
+      <nav class="anbaryar-admin-nav"> با تب‌ها را چاپ می‌کند.
+    بدنه را خود فایل صفحه با print می‌سازد (load_fiche_titre + HTML خام)؛
+    lib/customer_club.php فقط داده/منطق می‌دهد (anbaryar_club_tier برای ستون
+    سطح در فهرست و anbaryar_club_adjust برای ثبت تعدیل) و هیچ HTMLای ندارد.
+    پایان: llxFooter() هسته دولیبار.
+  کلاس‌ها، idها، نام فیلدها و اکشن فرم‌ها عین سورس‌اند؛ مقادیر پویا {{...}}.
+  ============================================================================
+-->
+<html lang="fa" dir="rtl" data-anbaryar-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باشگاه مشتریان — انباریار</title>
+<link rel="stylesheet" href="section.css">
+</head>
+<body>
+
+<!-- ================================================================
+     صفحه ۱ از ۲ — فهرست باشگاه (customer_club_list.php)
+     کلید تب جاری: club-list
+     ================================================================ -->
+
+<!-- ناوبری مدیریت انباریار — خروجی anbaryar_admin_tabs('club-list')
+     در admin/_anbaryar_admin.php؛ پیشوند hrefها در سورس DOL_URL_ROOT است -->
+<nav class="anbaryar-admin-nav" aria-label="ناوبری مدیریت انباریار">
+  <!-- تب‌های زیر فقط وقتی $user->admin است رندر می‌شوند -->
+  <a href="/anbaryar/admin/health.php" class="anbaryar-admin-tab">سلامت سیستم</a>
+  <a href="/anbaryar/admin/backup.php" class="anbaryar-admin-tab">پشتیبان</a>
+  <a href="/anbaryar/admin/update.php" class="anbaryar-admin-tab">به‌روزرسانی</a>
+  <a href="/anbaryar/admin/changelog.php" class="anbaryar-admin-tab">تغییرات نسخه</a>
+  <a href="/anbaryar/admin/roles.php" class="anbaryar-admin-tab">نقش‌ها و روش ورود</a>
+  <a href="/anbaryar/admin/sms.php" class="anbaryar-admin-tab">پیامک‌ها</a>
+  <a href="/anbaryar/admin/appearance.php" class="anbaryar-admin-tab">ظاهر و رنگبندی</a>
+  <a href="/anbaryar/admin/sms-log.php" class="anbaryar-admin-tab">گزارش پیامک‌ها</a>
+  <a href="/anbaryar/admin/abandoned_carts.php" class="anbaryar-admin-tab">سبدهای رهاشده</a>
+  <a href="/anbaryar/admin/cart_reminder_settings.php" class="anbaryar-admin-tab">تنظیمات یادآوری سبد</a>
+  <a href="/anbaryar/credit/requests.php" class="anbaryar-admin-tab">اعتبار و مانده‌ها</a>
+  <!-- سه تب باشگاه وقتی admin یا حق anbaryar/admin باشد اضافه می‌شوند -->
+  <a href="/anbaryar/admin/customer_club.php" class="anbaryar-admin-tab">تنظیمات باشگاه</a>
+  <a href="/anbaryar/admin/customer_club_list.php" class="anbaryar-admin-tab is-active" aria-current="page">فهرست باشگاه</a>
+  <a href="/anbaryar/admin/customer_club_adjust.php" class="anbaryar-admin-tab">تعدیل امتیاز</a>
+</nav>
+
+<!-- عنوان صفحه — خروجی load_fiche_titre('باشگاه مشتریان') هسته دولیبار -->
+<h1>باشگاه مشتریان</h1>
+
+<!-- فرم جست‌وجو (GET، بدون اکشن صریح = همان صفحه؛ customer_club_list.php خط ۳۶) -->
+<form method="get"><input name="search" value="{{search}}"><input class="button" type="submit" value="جست‌وجو"></form>
+
+<!-- جدول اعضا؛ در سورس حلقه while روی نتیجه کوئری است و سطرها تکرار می‌شوند.
+     صفحه‌بندی در سورس هست (LIMIT با page×25) ولی هیچ پیوند صفحه‌بندی در
+     خروجی چاپ نمی‌شود — صفحه‌های بعد از اول از راه UI دسترس ندارند. -->
+<table class="liste"><tr class="liste_titre"><th>مشتری</th><th>موجودی امتیاز</th><th>امتیاز کسب‌شده در طول عمر</th><th>سطح</th></tr>
+<!-- سطر تکرارشونده به‌ازای هر مشتری -->
+<tr><td>{{customer_name}}</td><td>{{points_balance}}</td><td>{{points_lifetime}}</td><td>{{tier_name}}</td></tr>
+</table>
+
+<!-- ================================================================
+     صفحه ۲ از ۲ — تعدیل امتیاز (customer_club_adjust.php)
+     کلید تب جاری: club-adjust
+     ================================================================ -->
+
+<!-- همان ناوبری بالا، با تب جاری club-adjust -->
+<nav class="anbaryar-admin-nav" aria-label="ناوبری مدیریت انباریار">
+  <a href="/anbaryar/admin/health.php" class="anbaryar-admin-tab">سلامت سیستم</a>
+  <a href="/anbaryar/admin/backup.php" class="anbaryar-admin-tab">پشتیبان</a>
+  <a href="/anbaryar/admin/update.php" class="anbaryar-admin-tab">به‌روزرسانی</a>
+  <a href="/anbaryar/admin/changelog.php" class="anbaryar-admin-tab">تغییرات نسخه</a>
+  <a href="/anbaryar/admin/roles.php" class="anbaryar-admin-tab">نقش‌ها و روش ورود</a>
+  <a href="/anbaryar/admin/sms.php" class="anbaryar-admin-tab">پیامک‌ها</a>
+  <a href="/anbaryar/admin/appearance.php" class="anbaryar-admin-tab">ظاهر و رنگبندی</a>
+  <a href="/anbaryar/admin/sms-log.php" class="anbaryar-admin-tab">گزارش پیامک‌ها</a>
+  <a href="/anbaryar/admin/abandoned_carts.php" class="anbaryar-admin-tab">سبدهای رهاشده</a>
+  <a href="/anbaryar/admin/cart_reminder_settings.php" class="anbaryar-admin-tab">تنظیمات یادآوری سبد</a>
+  <a href="/anbaryar/credit/requests.php" class="anbaryar-admin-tab">اعتبار و مانده‌ها</a>
+  <a href="/anbaryar/admin/customer_club.php" class="anbaryar-admin-tab">تنظیمات باشگاه</a>
+  <a href="/anbaryar/admin/customer_club_list.php" class="anbaryar-admin-tab">فهرست باشگاه</a>
+  <a href="/anbaryar/admin/customer_club_adjust.php" class="anbaryar-admin-tab is-active" aria-current="page">تعدیل امتیاز</a>
+</nav>
+
+<!-- عنوان صفحه — load_fiche_titre('تعدیل امتیاز') -->
+<h1>تعدیل امتیاز</h1>
+
+<!-- شرطی: فقط پس از POST موفق/ناموفق؛ متن یکی از دو پیام ثابت سورس است:
+     «تعدیل ثبت شد.» یا «برای ثبت تعدیل، دلیل را وارد کنید.» -->
+<div class="ok">{{message}}</div>
+
+<!-- فرم تعدیل (customer_club_adjust.php خط‌های ۳۱–۳۸)؛ اکشن در سورس
+     $_SERVER['PHP_SELF'] است (همان صفحه) -->
+<form method="post" action="{{self_url}}">
+<input type="hidden" name="token" value="{{csrf_token}}">
+<input type="hidden" name="action" value="adjust">
+<table class="noborder">
+<tr><td>مشتری</td><td><input required type="number" min="1" name="socid"></td></tr>
+<tr><td>افزایش یا کاهش امتیاز</td><td><input required type="number" name="points"></td></tr>
+<tr><td>دلیل (اجباری)</td><td><textarea required name="reason"></textarea></td></tr>
+</table><input class="button" type="submit" value="ثبت تعدیل"></form>
+
+</body>
+</html>

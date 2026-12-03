@@ -1,0 +1,172 @@
+/* بسته frontend-checkout — استایل‌های مؤثر بر صفحه تسویه
+   مبدأ همه بلوک‌ها: apps/bazarin/src/style.css (CheckoutPage.vue استایل scoped ندارد) */
+
+.bz-page {
+  display: grid;
+  gap: var(--zag-space-6);
+  font-family: var(--zag-font-sans);
+  color: var(--zag-text-primary);
+}
+
+.bz-stack {
+  display: grid;
+  gap: var(--zag-space-4);
+}
+
+.bz-stack--tight {
+  gap: var(--zag-space-1);
+}
+
+.bz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zag-space-2);
+}
+
+.bz-muted {
+  margin: var(--zag-space-0);
+  color: var(--zag-text-secondary);
+  font-size: var(--zag-font-size-sm);
+  line-height: var(--zag-line-height-normal);
+}
+
+.bz-price {
+  font-weight: var(--zag-font-weight-semibold);
+  color: var(--zag-text-primary);
+  white-space: nowrap;
+}
+
+.bz-price-diff {
+  color: var(--zag-warning);
+}
+
+.bz-catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--zag-space-3);
+}
+
+.bz-catalog-header__title-group {
+  display: grid;
+  gap: var(--zag-space-1);
+}
+
+.bz-catalog-header__title {
+  margin: var(--zag-space-0);
+  font-size: var(--zag-font-size-lg);
+  font-weight: var(--zag-font-weight-semibold);
+  line-height: var(--zag-line-height-tight);
+  color: var(--zag-text-primary);
+}
+
+/* بنرها: گیت اعتبار (پیش‌فرض هشدار) و موفقیت ثبت سفارش */
+.bz-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--zag-space-3);
+  padding-inline: var(--zag-space-5);
+  padding-block: var(--zag-space-4);
+  border: 1px solid var(--zag-border);
+  border-inline-start: var(--zag-space-1) solid var(--zag-warning);
+  border-radius: var(--zag-radius-lg);
+  background-color: var(--zag-bg-surface);
+  color: var(--zag-text-primary);
+}
+
+.bz-banner--success {
+  border-inline-start-color: var(--zag-success);
+}
+
+.bz-banner__content {
+  display: grid;
+  gap: var(--zag-space-1);
+}
+
+.bz-detail-list {
+  display: grid;
+  gap: var(--zag-space-3);
+  margin: var(--zag-space-0);
+}
+
+.bz-detail-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--zag-space-2);
+  padding-block-end: var(--zag-space-2);
+  border-block-end: 1px solid var(--zag-border);
+}
+
+.bz-detail-row:last-child {
+  padding-block-end: var(--zag-space-0);
+  border-block-end: 0;
+}
+
+.bz-detail-row dt {
+  color: var(--zag-text-secondary);
+  font-size: var(--zag-font-size-sm);
+}
+
+.bz-detail-row dd {
+  margin: var(--zag-space-0);
+  font-weight: var(--zag-font-weight-medium);
+}
+
+.bz-fieldset {
+  display: grid;
+  gap: var(--zag-space-3);
+  margin: var(--zag-space-0);
+  padding: var(--zag-space-4);
+  border: 1px solid var(--zag-border);
+  border-radius: var(--zag-radius-lg);
+  background-color: var(--zag-bg-raised);
+}
+
+.bz-fieldset legend {
+  padding-inline: var(--zag-space-2);
+  color: var(--zag-text-primary);
+  font-size: var(--zag-font-size-sm);
+  font-weight: var(--zag-font-weight-semibold);
+}
+
+.bz-radio-list {
+  display: grid;
+  gap: var(--zag-space-2);
+}
+
+.bz-radio-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--zag-space-3);
+  padding: var(--zag-space-3);
+  border: 1px solid var(--zag-border);
+  border-radius: var(--zag-radius-md);
+  background-color: var(--zag-bg-surface);
+  color: var(--zag-text-primary);
+  cursor: pointer;
+}
+
+.bz-radio-option--selected {
+  border-color: var(--zag-primary);
+  background-color: var(--zag-menu-active-bg);
+}
+
+.bz-radio-option:has(input:focus-visible) {
+  outline: 2px solid var(--zag-primary);
+  outline-offset: 2px;
+}
+
+.bz-radio-option input[type='radio'] {
+  margin-block-start: var(--zag-space-1);
+  accent-color: var(--zag-primary);
+}
+
+.bz-radio-option__content {
+  display: grid;
+  gap: var(--zag-space-1);
+}

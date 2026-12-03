@@ -1,0 +1,97 @@
+<!-- صفحه ورود بازارین — بازسازی رندرشده از apps/bazarin/src/pages/LoginPage.vue
+     سه فرم دارد که هرگز هم‌زمان دیده نمی‌شوند: الف) رمز عبور، ب) OTP گام موبایل، ج) OTP گام کد.
+     حالت چهارم: کاربر واردشده (به‌جای فرم‌ها). هر چهار حالت پایین آمده است. -->
+<section class="bz-page" data-testid="page-login" aria-labelledby="login-title">
+  <article class="zag-card zag-card--data bz-login-card">
+    <header class="zag-card__header"><h2 class="zag-card__title">ورود به بازارین</h2></header>
+    <div class="zag-card__body">
+      <div class="bz-stack">
+
+        <!-- تب‌های روش ورود (فقط وقتی وارد نشده) -->
+        <div class="bz-mode-tabs" role="group" aria-label="روش ورود">
+          <button type="button" class="bz-mode-tab bz-mode-tab--active" aria-pressed="true">ورود با رمز عبور</button>
+          <button type="button" class="bz-mode-tab" aria-pressed="false">ورود با رمز یک‌بارمصرف</button>
+        </div>
+
+        <!-- بنر خطای کلی فرم (formError) — فقط وقتی خطا هست:
+        <div class="bz-banner bz-banner--danger" role="alert"><span>{{form_error}}</span></div> -->
+
+        <!-- ===== حالت الف: فرم ورود با رمز عبور ===== -->
+        <form class="bz-form" novalidate>
+          <h1 id="login-title" class="bz-login-heading">ورود با رمز عبور</h1>
+
+          <!-- ZagInput: موبایل -->
+          <div class="zag-input">
+            <label class="zag-input__label" for="login-mobile"><span>شماره موبایل</span><span class="zag-input__required" aria-hidden="true">*</span></label>
+            <div class="zag-input__control">
+              <input id="login-mobile" class="zag-input__field" name="mobile" type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required value="{{mobile}}">
+            </div>
+            <!-- خطای فیلد: <p class="zag-input__error" role="alert">{{mobile_error}}</p> -->
+          </div>
+
+          <!-- ZagInput: رمز عبور -->
+          <div class="zag-input">
+            <label class="zag-input__label" for="login-password"><span>رمز عبور</span><span class="zag-input__required" aria-hidden="true">*</span></label>
+            <div class="zag-input__control">
+              <input id="login-password" class="zag-input__field" name="password" type="password" placeholder="رمز عبور خود را وارد کنید" required>
+            </div>
+            <!-- خطای فیلد: <p class="zag-input__error" role="alert">{{password_error}}</p> -->
+          </div>
+
+          <div class="bz-actions">
+            <!-- هنگام ارسال: برچسب «در حال ارسال...» و غیرفعال -->
+            <button type="submit" class="zag-button zag-button--primary"><span class="zag-button__content">ورود به حساب</span></button>
+          </div>
+        </form>
+
+        <!-- ===== حالت ب: OTP — گام شماره موبایل (step=mobile) ===== -->
+        <form class="bz-form" novalidate hidden>
+          <h1 id="login-title" class="bz-login-heading">ورود به بازارین</h1>
+          <div class="zag-input">
+            <label class="zag-input__label" for="otp-mobile"><span>شماره موبایل</span><span class="zag-input__required" aria-hidden="true">*</span></label>
+            <div class="zag-input__control">
+              <input id="otp-mobile" class="zag-input__field" name="mobile" type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required value="{{mobile}}">
+            </div>
+          </div>
+          <div class="bz-actions">
+            <button type="submit" class="zag-button zag-button--primary"><span class="zag-button__content">دریافت کد تأیید</span></button>
+          </div>
+        </form>
+
+        <!-- ===== حالت ج: OTP — گام واردکردن کد (step=code) ===== -->
+        <form class="bz-form" novalidate hidden>
+          <h1 id="login-title" class="bz-login-heading">تأیید شماره موبایل</h1>
+          <p class="bz-muted">کد ۵ رقمی به شماره {{mobile_fa}} ارسال شد.</p>
+          <div class="zag-input">
+            <label class="zag-input__label" for="otp-code"><span>کد تأیید</span><span class="zag-input__required" aria-hidden="true">*</span></label>
+            <div class="zag-input__control">
+              <input id="otp-code" class="zag-input__field" name="code" type="text" placeholder="کد پنج رقمی" required value="{{otp_code}}">
+            </div>
+            <!-- خطای فیلد: <p class="zag-input__error" role="alert">{{code_error}}</p> -->
+          </div>
+          <div class="bz-actions">
+            <button type="submit" class="zag-button zag-button--primary"><span class="zag-button__content">ورود به کاتالوگ</span></button>
+            <!-- ارسال دوباره: تا پایان شمارش معکوس غیرفعال؛ برچسب «ارسال دوباره (ن ثانیه)» -->
+            <button type="button" class="zag-button zag-button--secondary" disabled><span class="zag-button__content">ارسال دوباره ({{resend_seconds_fa}} ثانیه)</span></button>
+            <button type="button" class="zag-button zag-button--ghost"><span class="zag-button__content">تغییر شماره موبایل</span></button>
+          </div>
+        </form>
+
+        <!-- ===== حالت د: کاربر هم‌اکنون وارد است (به‌جای همه فرم‌ها و تب‌ها) ===== -->
+        <div class="bz-stack" hidden>
+          <p class="bz-muted">
+            هم‌اکنون با عنوان <strong>{{user.name}}</strong>
+            ({{user.mobile_fa}})
+            — {{user.organization}}
+            وارد شده‌اید.
+          </p>
+          <div class="bz-actions">
+            <button type="button" class="zag-button zag-button--primary"><span class="zag-button__content">رفتن به کاتالوگ کالاها</span></button>
+            <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">خروج از حساب</span></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </article>
+</section>

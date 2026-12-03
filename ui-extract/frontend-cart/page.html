@@ -1,0 +1,107 @@
+<!-- صفحه سبد خرید — بازسازی رندرشده از apps/bazarin/src/pages/CartPage.vue
+     ZagCard state: empty (اسلات خالی) / loading / error (اسلات خطا) / data (جدول + فوتر) -->
+<section class="bz-page" data-testid="page-cart">
+  <article class="zag-card zag-card--data">
+    <header class="zag-card__header">
+      <div class="bz-catalog-header">
+        <div class="bz-catalog-header__title-group">
+          <h2 class="bz-catalog-header__title">سبد خرید</h2>
+        </div>
+        <span class="zag-badge zag-badge--neutral" role="status" data-testid="cart-updated-date">به‌روزرسانی: {{today_jalali}}</span>
+      </div>
+    </header>
+
+    <div class="zag-card__body">
+      <!-- حالت خالی (اسلات empty کارت):
+      <div class="bz-stack" data-testid="cart-empty">
+        <p class="bz-muted">سبد خرید شما خالی است.</p>
+        <div class="bz-actions"><button class="zag-button zag-button--primary">مشاهده کاتالوگ</button></div>
+      </div> -->
+      <!-- حالت خطا (اسلات error کارت):
+      <div class="bz-stack">
+        <p class="bz-muted">{{error_message}}</p>
+        <div class="bz-actions">
+          <button class="zag-button zag-button--secondary">تلاش دوباره</button> (اگر retryable)
+          <button class="zag-button zag-button--primary">بازگشت به کاتالوگ</button>
+        </div>
+      </div> -->
+      <div class="bz-stack">
+        <div class="zag-table-wrapper">
+          <table class="zag-table" role="table" aria-label="اقلام سبد خرید">
+            <thead>
+              <tr role="row">
+                <th scope="col" role="columnheader">کالا</th>
+                <th scope="col" role="columnheader">قیمت واحد</th>
+                <th scope="col" role="columnheader">تعداد</th>
+                <th scope="col" role="columnheader">جمع جزء</th>
+                <th scope="col" role="columnheader">عملیات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- تکرار برای هر قلم سبد (row-key: productId) -->
+              <tr class="zag-table__row" role="row" tabindex="0">
+                <td role="cell">
+                  <div class="bz-stack bz-stack--tight">
+                    <strong>{{item.name}}</strong>
+                    <span class="bz-muted">{{item.unit}}</span>
+                  </div>
+                </td>
+                <td role="cell">
+                  <div class="bz-stack bz-stack--tight">
+                    <span class="bz-price" data-testid="cart-unit-price-{{item.product_id}}">{{item.price_at_addition_formatted}}</span>
+                    <!-- فقط وقتی قیمت فعلی با قیمت زمان افزودن فرق دارد: -->
+                    <span class="bz-muted bz-price-diff" data-testid="cart-current-price-{{item.product_id}}">قیمت فعلی: {{item.current_price_formatted}}</span>
+                  </div>
+                </td>
+                <td role="cell">
+                  <div class="bz-stack bz-stack--tight">
+                    <div class="bz-qty-control">
+                      <button type="button" class="zag-button zag-button--secondary" aria-label="کاهش تعداد"><span class="zag-button__content">−</span></button>
+                      <span class="bz-qty-value" data-testid="cart-qty-{{item.product_id}}">{{item.quantity_fa}}</span>
+                      <button type="button" class="zag-button zag-button--secondary" aria-label="افزایش تعداد"><span class="zag-button__content">+</span></button>
+                    </div>
+                    <!-- وقتی تعداد به سقف موجودی مؤثر رسیده: -->
+                    <span class="bz-muted" data-testid="cart-stock-cap-{{item.product_id}}">به سقف موجودی رسید</span>
+                  </div>
+                </td>
+                <td role="cell"><span class="bz-price" data-testid="cart-subtotal-{{item.product_id}}">{{item.subtotal_formatted}}</span></td>
+                <td role="cell">
+                  <button type="button" class="zag-button zag-button--danger"><span class="zag-button__content">حذف</span></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- فوتر کارت (فقط در حالت data یا empty) -->
+    <footer class="zag-card__footer">
+      <div class="bz-cart-footer">
+        <div class="bz-summary-total">
+          <span class="zag-badge zag-badge--primary" role="status">تعداد کل: {{total_count_fa}} قلم</span>
+          <strong class="bz-price" data-testid="cart-total">جمع کل: {{total_formatted}}</strong>
+        </div>
+
+        <!-- بنر تأیید پاک‌کردن سبد (confirmingClear) — جای ردیف اقدام‌ها را نمی‌گیرد ولی بالای آن می‌آید:
+        <div class="bz-banner" role="status" data-testid="cart-clear-confirm">
+          <div class="bz-banner__content">
+            <strong>تأیید پاک‌کردن سبد</strong>
+            <p class="bz-muted">آیا از پاک‌کردن همه اقلام سبد خرید مطمئن هستید؟</p>
+          </div>
+          <div class="bz-actions">
+            <button class="zag-button zag-button--danger">تأیید پاک‌کردن</button>
+            <button class="zag-button zag-button--secondary">انصراف</button>
+          </div>
+        </div> -->
+
+        <div class="bz-actions">
+          <!-- «پاک‌کردن سبد» (ghost) فقط وقتی قلم هست و بنر تأیید باز نیست -->
+          <button type="button" class="zag-button zag-button--ghost"><span class="zag-button__content">پاک‌کردن سبد</span></button>
+          <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">ادامه خرید</span></button>
+          <button type="button" class="zag-button zag-button--primary" data-testid="cart-checkout-button"><span class="zag-button__content">تسویه</span></button>
+        </div>
+      </div>
+    </footer>
+  </article>
+</section>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنظیمات نقشه — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="index.php">خانه</a>
+    <a href="support.php">پشتیبانی</a>
+    <a href="faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+<!-- store-admin-map — مبدأ: admin-map-settings.php (شاخه store). قاب: page_head.
+     این صفحه فرم ورود خودش را ندارد: نشست مدیریت (از admin-gateways.php) لازم است؛
+     حالت بدون نشست در template انتها آمده. سند اصلی: حالت واردشده.
+     کلیدهای نشان هرگز در خروجی برنمی‌گردند — فقط برچسب «ذخیره‌شده/خالی» دیده می‌شود. -->
+<!-- شرطی: فقط حالت تست -->
+<div class="test-banner">⚠ حالت تست — هیچ پرداخت واقعی انجام نمی‌شود و هیچ پول واقعی جابه‌جا نمی‌شود.</div>
+
+<main class="box checkout-page">
+<h1>نقشه نشان</h1>
+
+<div class="admin-topbar">
+  <div class="admin-topbar-links">
+    <a class="admin-nav-pill" href="admin-gateways.php">بازگشت به تنظیمات فروشگاه</a>
+    <a class="admin-nav-pill" href="admin-prices.php">مدیریت قیمت‌ها</a>
+    <a class="admin-nav-pill" href="support-admin.php">مدیریت تیکت‌ها</a>
+    <a class="admin-nav-pill" href="admin-stats.php">آمار بازدید و فروش</a>
+    <a class="admin-nav-pill" href="admin-club.php">باشگاه مشتریان</a>
+  </div>
+</div>
+
+<!-- شرطی: خطا -->
+<p class="error" role="alert">{{error_message}}</p>
+<!-- شرطی: پس از ذخیره موفق -->
+<p role="status">{{notice}}</p>
+
+<p>هنگام ساخت کلید وب در پنل نشان دامنه را وارد کنید تا درخواست‌ها فقط از دامنه شما مجاز باشند؛ موقع ساخت کلید سرویس همه سرویس‌ها را تیک بزنید.</p>
+
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <input type="hidden" name="action" value="settings">
+  <!-- برای هر کلید (نمونه map_key): برچسب پسوند وضعیت دارد (« — ذخیره‌شده» یا « — خالی») و مقدار فعلی هرگز در value نمی‌آید -->
+  <label for="map_key">کلید وب نقشه — {{map_key_state}}</label>
+  <input type="password" id="map_key" name="map_key" autocomplete="new-password">
+  <label><input type="checkbox" name="clear_map_key"> پاک‌کردن کلید</label>
+  <label for="service_key">کلید سرویس — {{service_key_state}}</label>
+  <input type="password" id="service_key" name="service_key" autocomplete="new-password">
+  <label><input type="checkbox" name="clear_service_key"> پاک‌کردن کلید</label>
+  <label><input type="checkbox" name="active" checked> وضعیت فعال بودن نقشه</label>
+
+  <h2>موقعیت فروشگاه</h2>
+  <label for="address">نشانی</label>
+  <input id="address" name="address" value="{{store_address}}">
+  <label for="lat">عرض جغرافیایی</label>
+  <input id="lat" name="lat" value="{{store_lat}}">
+  <label for="lng">طول جغرافیایی</label>
+  <input id="lng" name="lng" value="{{store_lng}}">
+  <button type="submit">ذخیره تنظیمات</button>
+</form>
+
+<h2>آدرس مراکز و انبارها</h2>
+<!-- برای هر مرکز (بلوک نمونه): -->
+<p>{{warehouse_name}} — {{warehouse_address}}</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <input type="hidden" name="action" value="delete">
+  <input type="hidden" name="index" value="{{warehouse_index}}">
+  <button type="submit">حذف مرکز</button>
+</form>
+<!-- × {{warehouses_count}} مرکز -->
+
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <input type="hidden" name="action" value="add">
+  <label for="name">نام مرکز</label>
+  <input id="name" name="name" required>
+  <label for="warehouse_address">نشانی مرکز</label>
+  <input id="warehouse_address" name="warehouse_address" required>
+  <label for="warehouse_lat">عرض جغرافیایی مرکز</label>
+  <input id="warehouse_lat" name="warehouse_lat" required>
+  <label for="warehouse_lng">طول جغرافیایی مرکز</label>
+  <input id="warehouse_lng" name="warehouse_lng" required>
+  <button type="submit">افزودن مرکز</button>
+</form>
+</main>
+</body>
+</html>
+
+<!-- حالت: بدون نشست مدیریت -->
+<template data-state="not-logged-in">
+<main class="box"><p>برای تنظیم نقشه ابتدا وارد مدیریت شوید.</p><a href="admin-gateways.php">ورود به مدیریت</a></main>
+</template>

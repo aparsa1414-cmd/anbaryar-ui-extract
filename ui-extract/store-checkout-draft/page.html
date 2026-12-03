@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیش‌نویس تسویه — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="../index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="../index.php">خانه</a>
+    <a href="../support.php">پشتیبانی</a>
+    <a href="../faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+<!-- store-checkout-draft — مبدأ: checkout/address-preview.php (شاخه store). قاب: page_head با base_path='../'
+     فقط برای مشتری واردشده؛ مهمان با ریدایرکت 303 به ../customer.php می‌رود (چیزی رندر نمی‌شود).
+     این صفحه پرداخت نیست: فقط پیش‌نویس غیرقابل‌پرداختِ نشانی را ذخیره می‌کند. -->
+<main class="box">
+<h1>پیش‌نویس تسویه</h1>
+<p>فروش و پرداخت فعال نیست. این فرم فقط پیش‌نویس غیرقابل‌پرداخت را با نشانی شما ذخیره می‌کند؛ خریدی انجام نمی‌شود و لایسنسی صادر نمی‌شود.</p>
+
+<!-- شرطی: خطا -->
+<p class="error" role="alert">{{error_message}}</p>
+<!-- شرطی: پس از ذخیره موفق پیش‌نویس -->
+<p role="status">پیش‌نویس شماره {{draft_id}} ذخیره شد؛ پرداخت انجام نشده است.</p>
+<p><a href="checkout.php?edition={{edition}}">ادامه به تسویه</a></p>
+
+<!-- شرطی: اگر ویرایش انتخاب نشده یا نوع سفارش خرید نباشد، به‌جای فرم فقط این متن می‌آید:
+<p>برای ثبت پیش‌نویس، ابتدا یکی از صفحات معرفی محصول را انتخاب کنید. پیش‌نویس ارتقا و تمدید پشتیبانی هنوز در دسترس نیست.</p> -->
+
+<form method="post" action="address-preview.php?edition={{edition}}">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <input type="hidden" name="draft_token" value="{{draft_form_token}}">
+  <input type="hidden" name="action" value="draft">
+  <label for="draft-mobile">موبایل</label>
+  <input id="draft-mobile" name="mobile" type="tel" dir="ltr" required maxlength="20" value="{{mobile}}">
+  <label for="addr-province">استان</label>
+  <input id="addr-province" name="province" required maxlength="75" value="{{province}}">
+  <label for="addr-city">شهر</label>
+  <input id="addr-city" name="city" required maxlength="75" value="{{city}}">
+  <label for="addr-address">نشانی</label>
+  <input id="addr-address" name="address" required maxlength="500" value="{{address}}">
+  <label for="addr-latitude">عرض جغرافیایی (اختیاری)</label>
+  <input id="addr-latitude" name="latitude" type="number" step="any" dir="ltr" value="{{latitude}}">
+  <label for="addr-longitude">طول جغرافیایی (اختیاری)</label>
+  <input id="addr-longitude" name="longitude" type="number" step="any" dir="ltr" value="{{longitude}}">
+  <!-- شرطی: اگر نقشه نشان آماده باشد (neshan_map_ready)، این بلوک می‌آید — توجه: SDK نشان از CDN خارجی static.neshan.org بارگذاری می‌شود (تنها وابستگی خارجی فروشگاه؛ در SPEC ثبت شده): -->
+  <p>روی نقشه بزنید یا نشانگر را جابه‌جا کنید. نشانی پیشنهادی را پیش از ذخیره بررسی کنید.</p>
+  <link rel="stylesheet" href="https://static.neshan.org/sdk/leaflet/v1.9.4/neshan-sdk/v1.0.8/index.css">
+  <div id="address-map" data-map-key="{{neshan_map_key}}" data-csrf="{{csrf_token}}" data-reverse-url="../geo-reverse.php" style="height:300px;max-width:100%" aria-label="انتخاب موقعیت نشانی"></div>
+  <p id="address-map-status" role="status" aria-live="polite"></p>
+  <script src="https://static.neshan.org/sdk/leaflet/v1.9.4/neshan-sdk/v1.0.8/index.js" defer></script>
+  <script src="../assets/js/neshan-address-picker.js" defer></script>
+  <!-- وگرنه:
+  <p>نقشه در دسترس نیست؛ می‌توانید نشانی را دستی وارد کنید.</p> -->
+  <button type="submit">ذخیره پیش‌نویس بدون پرداخت</button>
+</form>
+<p><a href="../customer-addresses.php">نشانی‌های من</a> · <a href="../index.php">بازگشت به فروشگاه</a></p>
+</main>
+</body>
+</html>

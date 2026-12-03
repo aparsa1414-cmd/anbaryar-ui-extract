@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حساب مشتری — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="index.php">خانه</a>
+    <a href="support.php">پشتیبانی</a>
+    <a href="faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+<!-- store-account — مبدأ: customer.php (شاخه store). قاب: page_head (بدون base_path).
+     سه حالت دارد: مهمان (فرم‌های ورود + ثبت‌نام)، واردشده (پیوندها + فرم خروج)، و پیام/خطای بالای صفحه. -->
+<main class="box">
+<h1>حساب مشتری</h1>
+
+<!-- شرطی: پیام موفقیت (مثلاً پس از ثبت‌نام) -->
+<p role="status">{{message}}</p>
+<!-- شرطی: خطا -->
+<p class="error" role="alert">{{error_message}}</p>
+
+<!-- حالت واردشده: -->
+<p><a href="purchases.php">خریدهای من</a> · <a href="purchases.php#club-card">باشگاه مشتریان</a></p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <input type="hidden" name="action" value="logout">
+  <button type="submit">خروج</button>
+</form>
+
+<!-- حالت مهمان — فرم ورود: -->
+<h2>ورود</h2>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <input type="hidden" name="action" value="login">
+  <label for="login-email">ایمیل</label>
+  <input id="login-email" name="email" type="email" dir="ltr" required maxlength="254" autocomplete="email">
+  <label for="login-password">رمز عبور</label>
+  <input id="login-password" name="password" type="password" dir="ltr" required maxlength="72" autocomplete="current-password">
+  <button type="submit">ورود</button>
+</form>
+
+<!-- حالت مهمان — فرم ثبت‌نام: -->
+<h2>ثبت‌نام</h2>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <input type="hidden" name="action" value="register">
+  <label for="reg-name">نام</label>
+  <input id="reg-name" name="name" required maxlength="120" autocomplete="name">
+  <label for="register-email">ایمیل</label>
+  <input id="register-email" name="email" type="email" dir="ltr" required maxlength="254" autocomplete="email">
+  <label for="register-password">رمز عبور</label>
+  <input id="register-password" name="password" type="password" dir="ltr" required maxlength="72" autocomplete="new-password">
+  <p>رمز عبور باید دست‌کم ۱۲ نویسه باشد. بازیابی رمز فعلاً در دسترس نیست.</p>
+  <button type="submit">ثبت‌نام</button>
+</form>
+</main>
+</body>
+</html>

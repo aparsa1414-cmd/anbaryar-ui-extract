@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نتیجه پرداخت — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="../index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="../index.php">خانه</a>
+    <a href="../support.php">پشتیبانی</a>
+    <a href="../faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+<!-- store-checkout-result — مبدأ: checkout/verify.php (شاخه store). قاب: page_head با base_path='../'
+     حالت اصلی سند: موفقیت پرداخت (show_success). بقیه حالت‌ها در قالب‌های template انتهای سند آمده‌اند. -->
+<!-- شرطی: فقط حالت تست — بنر test_mode_banner() -->
+<div class="test-banner">⚠ حالت تست — هیچ پرداخت واقعی انجام نمی‌شود و هیچ پول واقعی جابه‌جا نمی‌شود.</div>
+
+<main class="box">
+<h1>پرداخت با موفقیت انجام شد ✓</h1>
+<div class="success">سفارش شما ثبت شد. رسید پرداخت: <strong dir="ltr">{{ref_id}}</strong></div>
+<div class="summary">
+  <div><span>{{edition_label}}</span><strong>{{edition_name}}</strong></div>
+  <!-- شرطی: فقط اگر تخفیف باشگاه روی سفارش ثبت شده باشد -->
+  <div><span>تخفیف باشگاه مشتریان</span><strong>−{{club_discount}}</strong></div>
+  <div><span>مبلغ پرداختی</span><strong>{{order_amount}}</strong></div>
+  <div><span>خریدار</span><strong>{{buyer_name}}</strong></div>
+  <div><span>تاریخ خرید</span><strong>{{purchase_date_jalali}}</strong></div>
+  <div><span>پایان پشتیبانی</span><strong>{{support_expiry_jalali}}</strong></div>
+</div>
+
+<!-- باکس وضعیت تحویل (delivery_status_box) — یکی از این دو حالت:
+     الف) همه کانال‌ها سالم یا حالت تست: -->
+<div class="success">{{delivery_status_text}}</div>
+<!-- ب) تحویل ناقص/نامطمئن:
+<div class="error" role="alert">{{delivery_status_text}}</div> -->
+
+<h2>کلید لایسنس شما</h2>
+<p class="muted">این کلید را نگه دارید. کلید آفلاین است و فقط دسترسی به به‌روزرسانی و پشتیبانی را باز می‌کند؛ نرم‌افزار را قفل نمی‌کند.</p>
+<div class="license">{{license_key}}</div>
+
+<h2>دانلود بسته {{edition_label}}</h2>
+<p><a class="btn btn-primary btn-block" href="download.php?token={{order_token}}&amp;key={{license_key}}">دانلود {{package_file}}</a></p>
+<p class="muted">لینک دانلود مستقیم همین‌جا روی این صفحه با همین کلید لایسنس کار می‌کند؛ پس این کلید و لینک را نزد خودتان ذخیره کنید. ارسال خودکار لینک دانلود و کلید از راه ایمیل و پیامک فقط در صورت پیکربندی واقعی کانال‌های ارسال در فروشگاه انجام می‌شود. اگر بسته هنوز منتشر نشده باشد، صفحه دانلود این را صریح می‌گوید.</p>
+
+<!-- برای انباریار: -->
+<h2>راهنمای فعال‌سازی</h2>
+<p>قدم‌به‌قدم: دانلود، نصب روی هاست، واردکردن کلید لایسنس و بررسی فعال‌سازی.</p>
+<p><a class="btn btn-secondary btn-block" href="../activation.php?token={{order_token}}&amp;key={{license_key}}">راهنمای فعال‌سازی</a></p>
+<!-- برای اسکایدو به‌جای بلوک بالا:
+<h2>راهنمای نصب اسکایدو</h2>
+<p>قدم‌به‌قدم: دانلود، نصب یک‌کلیکه روی هاست اشتراکی، ساخت حساب اپراتور و گرفتن کد ویجت چت.</p>
+<p><a class="btn btn-secondary btn-block" href="../blog/nasb-chat-online-rooye-site.php">راهنمای نصب چت آنلاین روی سایت</a></p> -->
+</main>
+</body>
+</html>
+
+<!-- حالت: سفارش پیدا نشد -->
+<template data-state="order-not-found">
+<div class="box"><h1>نتیجه پرداخت</h1><div class="error" role="alert">سفارش پیدا نشد.</div>
+<p><a href="../index.php">بازگشت به فروشگاه</a></p></div>
+</template>
+
+<!-- حالت: سفارش پرداخت‌شده ولی بدون اثبات مالکیت (HTTP 403 — AUD-PB-F32) -->
+<template data-state="paid-no-proof">
+<div class="box"><h1>نتیجه پرداخت</h1><div class="error" role="alert">دسترسی به اطلاعات این سفارش نیازمند لینک معتبر بازگشت از درگاه یا لینک تحویل است.</div>
+<p><a href="../index.php">بازگشت به فروشگاه</a></p></div>
+</template>
+
+<!-- حالت: سفارش دیگر قابل پرداخت نیست (وضعیت failed/reversed/paid بدون کلید) -->
+<template data-state="not-payable">
+<div class="box"><h1>نتیجه پرداخت</h1><div class="error" role="alert">این سفارش دیگر قابل پرداخت نیست (وضعیت: {{order_status_fa}}).</div>
+<p><a href="checkout.php?edition={{edition}}">تلاش دوباره</a></p></div>
+</template>
+
+<!-- حالت: تأیید پرداخت نامشخص (ارتباط با درگاه قطع؛ سفارش pending می‌ماند — B-04) -->
+<template data-state="inconclusive">
+<div class="box"><h1>تأیید پرداخت نامشخص است</h1>
+<div class="error" role="alert">{{inconclusive_message}}</div>
+<p>ارتباط با درگاه برای تأیید پرداخت برقرار نشد؛ ممکن است پرداخت شما انجام شده باشد. سفارش شما همچنان باز است؛ وضعیت وجه را با بانک یا درگاه بررسی کنید. چند دقیقه دیگر دوباره امتحان کنید؛ اگر باز هم تأیید نشد، با پشتیبانی تماس بگیرید و شماره سفارش {{order_id}} را بگویید.</p>
+<p><a class="btn btn-primary btn-block" href="{{retry_url}}">تلاش دوباره برای تأیید</a></p>
+</div>
+</template>
+
+<!-- حالت: پرداخت ناموفق (سفارش failed می‌شود، مگر خطای جعل/عدم‌انطباق) -->
+<template data-state="failed">
+<div class="box"><h1>پرداخت ناموفق بود</h1>
+<div class="error" role="alert">{{error_message}}</div>
+<p>وضعیت برداشت و بازگشت احتمالی وجه را از بانک یا درگاه پیگیری کنید؛ در صورت نیاز شماره سفارش را به پشتیبانی بدهید.</p>
+<p><a href="checkout.php?edition={{edition}}&amp;type={{order_type}}"><button class="secondary" type="button">تلاش دوباره</button></a></p>
+</div>
+</template>
+
+<!-- حالت: پرداخت تأیید شد ولی صدور خودکار کلید لایسنس به‌خاطر پیکربندی فروشگاه ناموفق بود (B-13) -->
+<template data-state="license-issue-failed">
+<div class="box"><h1>پرداخت شما تأیید شد</h1>
+<div class="error" role="alert">پرداخت با موفقیت تأیید شد (رسید: <strong dir="ltr">{{ref_id}}</strong>)، اما صدور خودکار کلید لایسنس به‌خاطر یک مشکل پیکربندی فروشگاه انجام نشد. لطفاً با همین شماره رسید از پشتیبانی وضعیت صدور کلید را پیگیری کنید.</div>
+<p><a class="btn btn-secondary btn-block" href="../support.php">پیگیری از پشتیبانی</a></p>
+</div>
+</template>

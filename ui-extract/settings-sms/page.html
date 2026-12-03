@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  بسته پنل‌های پیامک — settings-sms
+  بازسازی ایستای بخش الف صفحه admin/sms.php (شاخه p1/installer، سرشاخه 07fd7fed):
+  نوار خلاصه + کارت‌های کاوه‌نگار و ملی پیامک + جعبه اعتبار و تست اتصال + کارت کرون.
+  بخش ب (قالب‌ها) در بسته settings-sms-templates است. مقادیر پویا با {{...}}.
+  ============================================================================
+-->
+<html lang="fa" dir="rtl" data-anbaryar-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنظیمات پیامک — انباریار</title>
+<link rel="stylesheet" href="section.css">
+</head>
+<body class="mod-admin page-anbaryar-sms">
+
+<!-- ================= قاب پوسته: نوبار بالایی دولیبار (llxHeader) ================= -->
+<header id="id-top" class="side-nav-vert">
+  <div id="tmenu_tooltip" class="tmenu">
+    <div class="tmenudiv">
+      <ul class="tmenu">
+        <!-- آیتم‌های منوی بالایی هسته دولیبار؛ فقط «انباریار» مال این ماژول است -->
+        <li class="tmenu"><a class="tmenulabel" href="{{url_home}}">خانه</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_thirdparties}}">شخص‌سوم‌ها</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_products}}">محصولات</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_agenda}}">دستور کار</a></li>
+        <li class="tmenu tmenusel"><a class="tmenulabel" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">انباریار</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_tools}}">ابزارها</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="login_block usedropdown">
+    <!-- ابزارک‌های تزریق‌شده با js/anbaryar-shell.js: دکمه موبایل و سوئیچر دارک‌مود -->
+    <div class="anbaryar-vx-nav-tools">
+      <button type="button" class="anbaryar-vx-mobile-btn anbaryar-vx-icon-btn" aria-label="منو">{{icon_menu}}</button>
+      <button type="button" class="anbaryar-vx-icon-btn" id="anbaryar-theme-toggle" aria-label="تغییر تم روشن/تیره">{{icon_theme_toggle}}</button>
+    </div>
+    <div class="login_block_tools valignmiddle">
+      <span class="opacitymedium">{{dolibarr_version}}</span>
+      <a class="atoplogin valignmiddle" href="{{url_user_card}}">{{user_login}}</a>
+      <a accesskey="l" href="{{url_logout}}">{{icon_logout}}</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= قاب پوسته: بدنه (سایدبار + محتوا) ================= -->
+<div id="id-container" class="id-container">
+
+  <!-- سایدبار دولیبار (در RTL سمت راست دیده می‌شود) — منوی ماژول از
+       core/modules/modAnbaryar.class.php؛ بلوک برند و نشانه آیتم جاری
+       (anbaryar-current) با js/anbaryar-shell.js تزریق/نشانه‌گذاری می‌شوند -->
+  <div class="side-nav">
+    <div id="id-left">
+      <div class="anbaryar-vx-brand">
+        <a class="anbaryar-vx-brand-link" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">
+          <span class="anbaryar-vx-logo-mark">ا</span>
+          <span class="anbaryar-vx-brand-name">انباریار</span>
+        </a>
+        <button type="button" class="anbaryar-vx-pin" aria-label="جمع‌کردن منو">{{icon_pin}}</button>
+      </div>
+      <div class="blockvmenusearch">
+        <form method="post" action="{{search_action}}">
+          <input type="text" name="search_keyword" placeholder="جستجو">
+        </form>
+      </div>
+      <div class="vmenu">
+        <div class="blockvmenu blockvmenufirst">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">پیشخوان</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/new-invoice.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_invoice">فاکتور جدید</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/balance.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_balance">مانده مشتری</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/report.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report">گزارش سررسید و مانده</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/groups.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_groups">گروه‌های قیمت</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/requests.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_requests">درخواست‌های افزایش اعتبار</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/stock/history.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_stocklog">تاریخچه موجودی</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/reports/expiry.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_expiry">گزارش انقضای لات‌ها</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/reports/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_reports">گزارش‌ها</a></div>
+          <div class="menu_contenu">
+            <a class="vsmenu" href="/anbaryar/reports/inventory-value.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_invvalue">ارزش موجودی</a>
+            <a class="vsmenu" href="/anbaryar/reports/best-sellers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_bestsellers">پرفروش‌ترین‌ها</a>
+            <a class="vsmenu" href="/anbaryar/reports/slow-moving.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_slowmoving">کالاهای کم‌گردش</a>
+            <a class="vsmenu" href="/anbaryar/reports/profit.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_profit">سود کالا و مشتری</a>
+          </div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/stock/labels.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_labels">چاپ لیبل کالا</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/stock/low-stock.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_low_stock">کم‌موجودی‌ها</a></div>
+        </div>
+        <!-- آیتم‌های مدیریتی زیر فقط برای کاربر مدیر (admin) رندر می‌شوند -->
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/appearance.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_appearance">ظاهر و رنگبندی</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/health.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_health">سلامت سیستم</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/backup.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_backup">پشتیبان</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/update.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_update">به‌روزرسانی</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/changelog.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_changelog">تغییرات نسخه</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/roles.php">نقش‌ها و روش ورود</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu anbaryar-current" href="/anbaryar/admin/sms.php">تنظیمات پیامک</a></div>
+        </div>
+        <div class="blockvmenu blockvmenulast">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/sms-log.php">گزارش پیامک‌ها</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- محتوای اصلی -->
+  <div id="id-right">
+    <div class="fiche">
+
+<!-- ================= بدنه تنظیمات پیامک، بخش الف: پنل‌ها — htdocs/anbaryar/admin/sms.php =================
+     حالت نمونه این بازسازی: کاوه‌نگار ارائه‌دهنده فعال است و هیچ اعتبارنامه‌ای تنظیم نشده (حالت آزمایشی).
+     بخش ب همین صفحه (قالب‌ها و مودال راهنما) در بسته settings-sms-templates آمده است. -->
+<h2>تنظیمات پیامک</h2>
+<p style="color:var(--anbaryar-text-muted, #6f6b7d);margin:0 0 0.75rem;">اتصال پنل‌های پیامک و مدیریت کدها و قالب‌های پیامک مشتری</p>
+
+<!-- پیام‌های نتیجه عملیات (setEventMessages) بالای بدنه رندر می‌شوند -->
+
+<!-- ناوبری مدیریت انباریار — خروجی تابع anbaryar_admin_tabs($current) در admin/_anbaryar_admin.php.
+     بالای همه صفحه‌های مدیریت ماژول چاپ می‌شود. تب جاری کلاس is-active و aria-current="page" می‌گیرد
+     (در این نمونه، تب «پیامک‌ها» فعال فرض شده است). فهرست اول (سلامت تا اعتبار) فقط برای کاربر
+     admin کامل دیده می‌شود؛ سه تب باشگاه برای admin یا دارنده حق anbaryar->admin اضافه می‌شوند. -->
+<nav class="anbaryar-admin-nav" aria-label="ناوبری مدیریت انباریار">
+  <a href="/anbaryar/admin/health.php" class="anbaryar-admin-tab">سلامت سیستم</a>
+  <a href="/anbaryar/admin/backup.php" class="anbaryar-admin-tab">پشتیبان</a>
+  <a href="/anbaryar/admin/update.php" class="anbaryar-admin-tab">به‌روزرسانی</a>
+  <a href="/anbaryar/admin/changelog.php" class="anbaryar-admin-tab">تغییرات نسخه</a>
+  <a href="/anbaryar/admin/roles.php" class="anbaryar-admin-tab">نقش‌ها و روش ورود</a>
+  <a href="/anbaryar/admin/sms.php" class="anbaryar-admin-tab is-active" aria-current="page">پیامک‌ها</a>
+  <a href="/anbaryar/admin/appearance.php" class="anbaryar-admin-tab">ظاهر و رنگبندی</a>
+  <a href="/anbaryar/admin/sms-log.php" class="anbaryar-admin-tab">گزارش پیامک‌ها</a>
+  <a href="/anbaryar/admin/abandoned_carts.php" class="anbaryar-admin-tab">سبدهای رهاشده</a>
+  <a href="/anbaryar/admin/cart_reminder_settings.php" class="anbaryar-admin-tab">تنظیمات یادآوری سبد</a>
+  <a href="/anbaryar/credit/requests.php" class="anbaryar-admin-tab">اعتبار و مانده‌ها</a>
+  <!-- سه تب زیر فقط برای admin یا دارنده حق anbaryar->admin رندر می‌شوند -->
+  <a href="/anbaryar/admin/customer_club.php" class="anbaryar-admin-tab">تنظیمات باشگاه</a>
+  <a href="/anbaryar/admin/customer_club_list.php" class="anbaryar-admin-tab">فهرست باشگاه</a>
+  <a href="/anbaryar/admin/customer_club_adjust.php" class="anbaryar-admin-tab">تعدیل امتیاز</a>
+</nav>
+
+
+<div class="anb-sms-wrap">
+
+  <!-- نوار خلاصه وضعیت فعلی -->
+  <section class="anbaryar-card anb-sms-summary">
+    <div class="anb-sms-summary-main">
+      <span class="anb-sms-summary-title">ارائه‌دهنده فعال: {{active_provider_label}}</span>
+      <!-- دو حالت نشان: اعتبارنامه کامل ⇒ pill سبز «متصل (ارسال واقعی)» و متن «خط فرستنده فعال: …»؛
+           وگرنه pill زرد زیر و متن حالت آزمایشی -->
+      <span class="anbaryar-pill anbaryar-pill-warn">حالت آزمایشی (بدون ارسال واقعی)</span>
+      <span class="anb-sms-summary-desc">بدون اعتبارنامه معتبر، پیامک‌ها فقط در لاگ ثبت می‌شوند و تماس خارجی گرفته نمی‌شود.</span>
+    </div>
+    <a class="anb-sms-summary-link" href="/anbaryar/admin/sms-log.php">مشاهده لاگ پیامک‌ها</a>
+  </section>
+
+  <!-- کارت‌های پنل پیامک -->
+  <section class="anb-sms-providers" aria-label="پنل‌های پیامکی">
+
+    <!-- کارت ۱: کاوه‌نگار — نمونه در حالت «فعال»؛ کلید در خروجی هرگز چاپ نمی‌شود -->
+    <article class="anbaryar-card anb-sms-panel-card is-active">
+      <div class="anb-sms-card-head">
+        <div class="anb-sms-panel-title-wrap">
+          <h3 class="anb-sms-panel-title">کاوه‌نگار</h3>
+          <span class="anb-sms-panel-sub">api.kavenegar.com</span>
+        </div>
+        <div class="anb-sms-pills">
+          <span class="anb-sms-state-pill is-on"><span class="anb-sms-dot" aria-hidden="true"></span>فعال</span>
+          <!-- اگر کلید تنظیم شده باشد: pill سبز «کلید تنظیم شده» -->
+          <span class="anbaryar-pill anbaryar-pill-warn">کلید تنظیم نشده</span>
+        </div>
+      </div>
+
+      <div class="anb-sms-meta-strip">
+        <span class="anb-sms-meta-item">وضعیت اتصال: <strong>حالت آزمایشی (ثبت در لاگ)</strong></span>
+        <span class="anb-sms-meta-item">خط فرستنده: <strong>{{sender_display}}</strong></span>
+      </div>
+
+      <form method="POST" action="{{self_url}}">
+        <input type="hidden" name="token" value="{{csrf_token}}">
+        <input type="hidden" name="action" value="save_connection">
+
+        <div class="anb-sms-field">
+          <label class="anb-sms-label" for="sms_api_key">کلید API کاوه‌نگار (برای جایگزینی؛ خالی = بدون تغییر)</label>
+          <input type="password" class="anb-sms-input" id="sms_api_key" name="sms_api_key" value="" autocomplete="new-password" placeholder="کلید API را وارد کنید" dir="ltr">
+          <!-- اگر کلید ذخیره باشد placeholder می‌شود: «کلید قبلی ذخیره است — برای تغییر بنویسید» -->
+          <label class="anb-sms-check"><input type="checkbox" name="sms_api_key_clear" value="1"> <span>پاک‌کردن کلید کاوه‌نگار (برگشت به حالت آزمایشی)</span></label>
+        </div>
+
+        <div class="anb-sms-field">
+          <label class="anb-sms-label" for="sms_sender">شماره خط فرستنده (خالی = بدون تغییر)</label>
+          <input type="text" class="anb-sms-input" id="sms_sender" name="sms_sender" value="" placeholder="مثلاً 10008663" dir="ltr">
+          <p class="anb-sms-help">شماره خط خدماتی یا اختصاصی؛ خالی بماند خط پیش‌فرض پنل تغییر نمی‌کند.</p>
+        </div>
+
+        <div class="anb-sms-actions">
+          <!-- حالت فعال: sms_provider مخفی است و فقط دکمه ذخیره می‌آید.
+               حالت غیرفعال: دو دکمه ارسال با name="sms_provider" — «فعال‌سازی کاوه‌نگار و ذخیره» (value="kavenegar") و «ذخیره بدون فعال‌سازی» (value=ارائه‌دهنده فعلی) -->
+          <input type="hidden" name="sms_provider" value="kavenegar">
+          <button type="submit" class="button">ذخیره تنظیمات کاوه‌نگار</button>
+        </div>
+      </form>
+
+      <!-- جعبه اعتبار — فقط روی کارت ارائه‌دهنده فعال رندر می‌شود -->
+      <div class="anb-sms-credit-box">
+        <div class="anb-sms-credit-info">
+          <span class="anb-sms-credit-label">اعتبار پنل کاوه‌نگار</span>
+          <!-- حالت‌ها: بدون کلید ⇒ «حالت آزمایشی (بدون تماس خارجی)»؛ با کلید و پیش از تست ⇒ «برای مشاهده، تست اتصال را بزنید»؛
+               پس از تست موفق ⇒ «{{credit_amount}} ریال»؛ پس از تست ناموفق ⇒ متن خطا با کلاس is-err -->
+          <span class="anb-sms-credit-val">حالت آزمایشی (بدون تماس خارجی)</span>
+        </div>
+        <form method="POST" action="{{self_url}}" style="margin:0;">
+          <input type="hidden" name="token" value="{{csrf_token}}">
+          <input type="hidden" name="action" value="test_connection">
+          <button type="submit" class="button button-cancel">تست اتصال (بدون ارسال پیامک)</button>
+        </form>
+      </div>
+    </article>
+
+    <!-- کارت ۲: ملی پیامک — نمونه در حالت «غیرفعال» -->
+    <article class="anbaryar-card anb-sms-panel-card">
+      <div class="anb-sms-card-head">
+        <div class="anb-sms-panel-title-wrap">
+          <h3 class="anb-sms-panel-title">ملی پیامک</h3>
+          <span class="anb-sms-panel-sub">rest.payamak-panel.com</span>
+        </div>
+        <div class="anb-sms-pills">
+          <span class="anb-sms-state-pill is-off"><span class="anb-sms-dot" aria-hidden="true"></span>غیرفعال</span>
+          <!-- اگر هر دو اعتبارنامه تنظیم شده باشند: pill سبز «اعتبارنامه تنظیم شده» -->
+          <span class="anbaryar-pill anbaryar-pill-warn">اعتبارنامه تنظیم نشده</span>
+        </div>
+      </div>
+
+      <div class="anb-sms-meta-strip">
+        <span class="anb-sms-meta-item">وضعیت اتصال: <strong>حالت آزمایشی (ثبت در لاگ)</strong></span>
+        <span class="anb-sms-meta-item">خط فرستنده: <strong>{{sender_display}}</strong></span>
+      </div>
+
+      <form method="POST" action="{{self_url}}">
+        <input type="hidden" name="token" value="{{csrf_token}}">
+        <input type="hidden" name="action" value="save_connection">
+
+        <div class="anb-sms-field">
+          <label class="anb-sms-label" for="sms_meli_username">نام کاربری ملی پیامک (برای جایگزینی؛ خالی = بدون تغییر)</label>
+          <input type="text" class="anb-sms-input" id="sms_meli_username" name="sms_meli_username" value="" autocomplete="off" placeholder="نام کاربری پنل را وارد کنید" dir="ltr">
+          <!-- اگر ذخیره باشد placeholder می‌شود: «نام کاربری ذخیره است — برای تغییر بنویسید» -->
+        </div>
+
+        <div class="anb-sms-field">
+          <label class="anb-sms-label" for="sms_meli_password">رمز ملی پیامک (برای جایگزینی؛ خالی = بدون تغییر)</label>
+          <input type="password" class="anb-sms-input" id="sms_meli_password" name="sms_meli_password" value="" autocomplete="new-password" placeholder="رمز وب‌سرویس را وارد کنید" dir="ltr">
+          <!-- اگر ذخیره باشد placeholder می‌شود: «رمز ذخیره است — برای تغییر بنویسید» -->
+          <label class="anb-sms-check"><input type="checkbox" name="sms_meli_clear" value="1"> <span>پاک‌کردن اعتبارنامه ملی پیامک (برگشت به حالت آزمایشی)</span></label>
+        </div>
+
+        <div class="anb-sms-field">
+          <!-- id این فیلد وقتی ملی پیامک فعال باشد sms_sender است و وقتی غیرفعال sms_sender_melipayamak؛ name در هر دو حالت sms_sender است -->
+          <label class="anb-sms-label" for="sms_sender_melipayamak">شماره خط فرستنده (خالی = بدون تغییر)</label>
+          <input type="text" class="anb-sms-input" id="sms_sender_melipayamak" name="sms_sender" value="" placeholder="مثلاً 50004000" dir="ltr">
+          <p class="anb-sms-help">خط خدماتی پنل؛ با هر دو ارائه‌دهنده مشترک است و برای ارسال تکی استفاده می‌شود.</p>
+        </div>
+
+        <div class="anb-sms-actions">
+          <!-- حالت غیرفعال: دکمه اصلی ارائه‌دهنده را فعال و ذخیره می‌کند؛ دکمه دوم بدون فعال‌سازی ذخیره می‌کند -->
+          <button type="submit" name="sms_provider" value="melipayamak" class="button">فعال‌سازی ملی پیامک و ذخیره</button>
+          <button type="submit" name="sms_provider" value="{{active_provider}}" class="button button-cancel">ذخیره بدون فعال‌سازی</button>
+        </div>
+      </form>
+      <!-- جعبه اعتبار این کارت فقط وقتی ملی پیامک فعال باشد رندر می‌شود (ساختارش عین کارت کاوه‌نگار است) -->
+    </article>
+
+  </section>
+
+  <!-- بخش ب همین صفحه (کدهای الگو و قالب‌ها + مودال راهنما) در بسته settings-sms-templates آمده است -->
+
+  <!-- کارت راهنمای کرون -->
+  <section class="anbaryar-card anb-sms-cron-card">
+    <strong>راهنمای کرون سی‌پنل</strong> — دستور دقیق، زمان‌بندی و سنجش اجرای کرون پیامک در سند «راهنمای تصویری» روی شاخه docs مخزن (مسیر <code dir="ltr">docs/runbooks/cpanel-cron-sms.md</code>) آمده است. کلید کرون را در تیکت یا چت نگذارید.
+  </section>
+
+</div>
+
+    </div><!-- /.fiche -->
+  </div><!-- /#id-right -->
+</div><!-- /#id-container -->
+
+<!-- فوتر دولیبار (llxFooter): خط نسخه/کپی‌رایت هسته؛ متن دقیق به پیکربندی نصب بستگی دارد -->
+<footer id="dolibarr-footer">{{dolibarr_footer}}</footer>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشانی‌های من — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="index.php">خانه</a>
+    <a href="support.php">پشتیبانی</a>
+    <a href="faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+<!-- store-addresses — مبدأ: customer-addresses.php (شاخه store). قاب: page_head.
+     فقط مشتری واردشده؛ مهمان ریدایرکت 303 به customer.php. -->
+<main class="box">
+<h1>نشانی‌های من</h1>
+<p><a href="customer.php">حساب مشتری</a></p>
+
+<!-- شرطی: خطا -->
+<p class="error" role="alert">{{error_message}}</p>
+
+<!-- برای هر نشانی ذخیره‌شده (بلوک نمونه): -->
+<section>
+  <h2>{{address_title}}</h2>
+  <p>{{address_province}}، {{address_city}}، {{address_text}}</p>
+  <a href="?edit={{address_id}}">ویرایش</a>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="delete">
+    <input type="hidden" name="id" value="{{address_id}}">
+    <button type="submit">حذف</button>
+  </form>
+</section>
+<!-- × {{addresses_count}} نشانی -->
+
+<!-- عنوان فرم در حالت ویرایش «ویرایش نشانی» و در حالت تازه «افزودن نشانی» است -->
+<h2>افزودن نشانی</h2>
+<form method="post" id="address-form">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <input type="hidden" name="action" value="save">
+  <input type="hidden" name="id" value="{{edit_id}}">
+  <label for="addr-title">عنوان نشانی</label>
+  <input id="addr-title" name="title" required value="{{title_value}}">
+  <label for="addr-province">استان</label>
+  <input id="addr-province" name="province" required value="{{province_value}}">
+  <label for="addr-city">شهر</label>
+  <input id="addr-city" name="city" required value="{{city_value}}">
+  <label for="addr-address">نشانی</label>
+  <input id="addr-address" name="address" required value="{{address_value}}">
+  <label for="addr-latitude">عرض جغرافیایی (اختیاری)</label>
+  <input id="addr-latitude" name="latitude" type="number" step="any" dir="ltr" value="{{latitude_value}}">
+  <label for="addr-longitude">طول جغرافیایی (اختیاری)</label>
+  <input id="addr-longitude" name="longitude" type="number" step="any" dir="ltr" value="{{longitude_value}}">
+  <!-- شرطی: اگر نقشه نشان آماده باشد — توجه: SDK نشان از CDN خارجی static.neshan.org بارگذاری می‌شود (تنها وابستگی خارجی فروشگاه؛ در SPEC ثبت شده): -->
+  <p>روی نقشه بزنید یا نشانگر را جابه‌جا کنید. اگر موقعیتی وارد نشده باشد، نقشه ابتدا تهران را نشان می‌دهد؛ نشانی دستی را نیز می‌توانید ویرایش کنید.</p>
+  <link rel="stylesheet" href="https://static.neshan.org/sdk/leaflet/v1.9.4/neshan-sdk/v1.0.8/index.css">
+  <div id="address-map" data-map-key="{{neshan_map_key}}" data-csrf="{{csrf_token}}" style="height:300px;max-width:100%" aria-label="انتخاب موقعیت نشانی"></div>
+  <p id="address-map-status" role="status" aria-live="polite"></p>
+  <script src="https://static.neshan.org/sdk/leaflet/v1.9.4/neshan-sdk/v1.0.8/index.js" defer></script>
+  <script src="assets/js/neshan-address-picker.js" defer></script>
+  <!-- وگرنه:
+  <p>نقشه در دسترس نیست؛ می‌توانید نشانی را دستی وارد کنید.</p> -->
+  <button type="submit">ذخیره نشانی</button>
+</form>
+</main>
+</body>
+</html>

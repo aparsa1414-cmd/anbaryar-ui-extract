@@ -1,0 +1,437 @@
+/* بسته module-reports — section.css — گزیده مبدأدار؛ فایل کامل پوسته css/anbaryar-shell.css ‏۶٬۸۶۳ خط است (شاخه p1/installer، سرشاخه 07fd7fed) */
+
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 9–102 — توکن‌های روشن ویکسی ===== */
+/* ---------- ۱. توکن‌های روشن ویکسی (Vuexy theme-default) ---------- */
+:root {
+    /* توکن‌های طرح رنگی پوسته (--anb-*): پیش‌فرض = پالت ویکسی فعلی */
+    --anb-primary: #7367f0;
+    --anb-primary-dark: #5a50c4;
+    --anb-accent: #00cfe8;
+    --anb-menu-active-bg: linear-gradient(270deg, #5a50c4 0%, #7367f0 100%);
+    --anb-menu-active-text: #ffffff;
+    --anb-hero-bg:
+        radial-gradient(circle at 12% 18%, rgba(115, 103, 240, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(0, 207, 232, 0.08) 0%, transparent 42%),
+        linear-gradient(135deg, #f4f2fc 0%, #f5f4f8 55%, #efedf7 100%);
+    --anb-chart-1: #7367f0;
+    --anb-chart-2: #00b8d4;
+    --anb-chart-3: #ff9f43;
+    --anb-btn-bg: #685dd8;
+    --anb-btn-hover: #5a50c4;
+    --anb-btn-text: #ffffff;
+    --anb-primary-deep: #2e2960;
+    --anb-primary-light: #eae8fd;
+    --anb-primary-soft: #f4f3fe;
+    --anb-primary-border: #c7c2f9;
+    --anb-primary-shadow: rgba(115, 103, 240, 0.35);
+    --anb-menu-active-shadow: 0 2px 6px rgba(115, 103, 240, 0.48);
+    --anb-row-hover: #f4f3fe;
+
+    --anbaryar-primary: var(--anb-primary);
+    --anbaryar-primary-dark: var(--anb-btn-bg);
+    --anbaryar-primary-deep: var(--anb-primary-deep);
+    --anbaryar-primary-light: var(--anb-primary-light);
+    --anbaryar-primary-soft: var(--anb-primary-soft);
+    --anbaryar-primary-border: var(--anb-primary-border);
+    --anbaryar-sidebar-bg: #ffffff;
+    --anbaryar-sidebar-text: #6f6b7d;
+    --anbaryar-sidebar-text-dim: #93909e;
+    --anbaryar-sidebar-hover: rgba(75, 70, 92, 0.04);
+    --anbaryar-navbar-bg: rgba(255, 255, 255, 0.95);
+    --anbaryar-body-bg: #f8f7fa;
+    --anbaryar-surface-subtle: #f3f2f7;
+    --anbaryar-card-bg: #ffffff;
+    --anbaryar-input-bg: #ffffff;
+    --anbaryar-border: #dbdade;
+    --anbaryar-border-soft: #ebe9f1;
+    --anbaryar-text: #6f6b7d;
+    --anbaryar-text-secondary: #5d596c;
+    --anbaryar-text-muted: #6f6b7d;
+    --anbaryar-text-strong: #4b465c;
+    --anbaryar-danger: #ea5455;
+    --anbaryar-danger-aa: #c62828;
+    --anbaryar-danger-bg: #fbdddd;
+    --anbaryar-danger-border: #f7bbbb;
+    --anbaryar-danger-text: #5e2222;
+    --anbaryar-success: #28c76f;
+    --anbaryar-success-bg: #d4f4e2;
+    --anbaryar-success-border: #a9e9c5;
+    --anbaryar-success-text: #10502c;
+    --anbaryar-warning: #ff9f43;
+    --anbaryar-warning-bg: #ffecd9;
+    --anbaryar-warning-border: #ffd9b4;
+    --anbaryar-warning-text: #66401b;
+    --anbaryar-info: var(--anb-accent);
+    --anbaryar-info-bg: #ccf5fa;
+    --anbaryar-info-border: #99ecf6;
+    --anbaryar-info-text: #00535d;
+    --anbaryar-menu-w: 260px;
+    --anbaryar-menu-collapsed-w: 78px;
+    --anbaryar-navbar-h: 62px;
+    --anbaryar-radius-sm: 0.25rem;
+    --anbaryar-radius: 0.375rem;
+    --anbaryar-radius-lg: 0.5rem;
+    --anbaryar-shadow-xs: 0 0.125rem 0.25rem rgba(165, 163, 174, 0.3);
+    --anbaryar-shadow: 0 0.25rem 1.125rem rgba(75, 70, 92, 0.1);
+    --anbaryar-shadow-lg: 0 0.625rem 1.25rem rgba(165, 163, 174, 0.4);
+    --anbaryar-menu-shadow: 0 0.125rem 0.25rem rgba(165, 163, 174, 0.3);
+    --anbaryar-menu-active-shadow: var(--anb-menu-active-shadow);
+    --anbaryar-transition: 180ms cubic-bezier(0.2, 0, 0, 1);
+    /* بازنویسی متغیرهای قالب eldy دولیبار */
+    --colorbackbody: #f8f7fa;
+    --colorbackvmenu1: #ffffff;
+    --colortextbackvmenu: #6f6b7d;
+    --colorbackhmenu1: #ffffff;
+    --colortextbackhmenu: #5d596c;
+    --colorbacktitle1: #f3f2f7;
+    --colortexttitle: #4b465c;
+    --colorbacktabcard1: #ffffff;
+    --colorbacklineimpair1: #ffffff;
+    --colorbacklineimpair2: #ffffff;
+    --colorbacklinepair1: #faf9fc;
+    --colorbacklinepair2: #faf9fc;
+    --colorbacklinepairhover: var(--anb-row-hover);
+    --colortext: #5d596c;
+    --colortextlink: var(--anb-primary-dark);
+}
+
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 103–183 — توکن‌های دارک (یزدینا) ===== */
+/* ---------- ۲. توکن‌های دارک‌مود پوسته (YZD-DARK-1 — پالت تیره یزدینا) ---------- */
+html[data-anbaryar-theme="dark"] {
+    color-scheme: dark;
+    --anb-primary: #0dcaf0;
+    --anb-primary-dark: #5ed4f3;
+    --anb-accent: #0dcaf0;
+    --anb-menu-active-bg: #0060ff;
+    --anb-menu-active-text: #ffffff;
+    --anb-hero-bg:
+        radial-gradient(circle at 12% 18%, rgba(13, 202, 240, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(0, 96, 255, 0.16) 0%, transparent 42%),
+        linear-gradient(135deg, #4f4d54 0%, #484752 50%, #414150 100%);
+    --anb-chart-1: #5080f0;
+    --anb-chart-2: #0dcaf0;
+    --anb-chart-3: #ff9f43;
+    --anb-btn-bg: #0060ff;
+    --anb-btn-hover: #0050d6;
+    --anb-btn-text: #ffffff;
+    --anb-primary-deep: #cff4fc;
+    --anb-primary-light: rgba(13, 202, 240, 0.2);
+    --anb-primary-soft: rgba(13, 202, 240, 0.14);
+    --anb-primary-border: rgba(13, 202, 240, 0.42);
+    --anb-primary-shadow: rgba(0, 96, 255, 0.34);
+    --anb-menu-active-shadow: 0 2px 8px rgba(0, 96, 255, 0.42);
+    --anb-row-hover: rgba(13, 202, 240, 0.1);
+
+    --anbaryar-primary: var(--anb-primary);
+    --anbaryar-primary-dark: var(--anb-btn-bg);
+    --anbaryar-primary-deep: var(--anb-primary-deep);
+    --anbaryar-primary-light: var(--anb-primary-light);
+    --anbaryar-primary-soft: var(--anb-primary-soft);
+    --anbaryar-primary-border: var(--anb-primary-border);
+    --anbaryar-sidebar-bg: #353542;
+    --anbaryar-sidebar-text: #e4e4ea;
+    --anbaryar-sidebar-text-dim: #b8b8c4;
+    --anbaryar-sidebar-hover: rgba(255, 255, 255, 0.06);
+    --anbaryar-navbar-bg: rgba(53, 53, 66, 0.95);
+    --anbaryar-body-bg: #262631;
+    --anbaryar-surface-subtle: #414150;
+    --anbaryar-card-bg: #353542;
+    --anbaryar-input-bg: #2b2b37;
+    --anbaryar-border: rgba(255, 255, 255, 0.14);
+    --anbaryar-border-soft: rgba(255, 255, 255, 0.06);
+    --anbaryar-text: #e4e4ea;
+    --anbaryar-text-secondary: #d7d7df;
+    --anbaryar-text-muted: #c9c9d1;
+    --anbaryar-text-strong: #ffffff;
+    --anbaryar-danger-bg: rgba(234, 84, 85, 0.18);
+    --anbaryar-danger-border: rgba(234, 84, 85, 0.42);
+    --anbaryar-danger-text: #ff9c9d;
+    --anbaryar-success-bg: rgba(40, 199, 111, 0.18);
+    --anbaryar-success-border: rgba(40, 199, 111, 0.42);
+    --anbaryar-success-text: #74e8a8;
+    --anbaryar-warning-bg: rgba(255, 159, 67, 0.18);
+    --anbaryar-warning-border: rgba(255, 159, 67, 0.42);
+    --anbaryar-warning-text: #ffc58f;
+    --anbaryar-info-bg: rgba(13, 202, 240, 0.18);
+    --anbaryar-info-border: rgba(13, 202, 240, 0.42);
+    --anbaryar-info-text: #7de9f7;
+    --anbaryar-shadow-xs: 0 0.125rem 0.25rem rgba(10, 10, 18, 0.42);
+    --anbaryar-shadow: 0 0.25rem 1.125rem rgba(10, 10, 18, 0.45);
+    --anbaryar-shadow-lg: 0 0.625rem 1.25rem rgba(10, 10, 18, 0.58);
+    --anbaryar-menu-shadow: 0 0.125rem 0.5rem rgba(10, 10, 18, 0.5);
+    /* بازنویسی متغیرهای eldy برای دارک‌مود یکدست */
+    --colorbackbody: #262631;
+    --colorbackvmenu1: #353542;
+    --colortextbackvmenu: #e4e4ea;
+    --colorbackhmenu1: #353542;
+    --colortextbackhmenu: #d7d7df;
+    --colorbacktitle1: #414150;
+    --colortexttitle: #ffffff;
+    --colorbacktabcard1: #353542;
+    --colorbacklineimpair1: #353542;
+    --colorbacklineimpair2: #353542;
+    --colorbacklinepair1: #30303c;
+    --colorbacklinepair2: #30303c;
+    --colorbacklinepairhover: var(--anb-row-hover);
+    --colortext: #e4e4ea;
+    --colortextlink: var(--anb-primary-dark);
+}
+
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 2414–2522 — نازک‌سازی تب‌های ناوبری (GEMINI-MIN-2؛ شامل .anbaryar-credit-nav و .anbaryar-admin-nav و نوار دکمه‌ای گزارش‌ها) ===== */
+
+/* ۱) ظرف نوار تب‌ها: فاصله و چیدمان مینیمال در صفحات اعتبار، انبار، مدیریت و گزارش‌ها */
+body#mainbody #id-right .anbaryar-credit-nav,
+body#mainbody #id-right .anbaryar-admin-nav,
+body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.375rem !important;
+    margin: 0.5rem 0 1.125rem !important;
+    padding: 0.25rem !important;
+    background: var(--anbaryar-card-bg) !important;
+    border: 1px solid var(--anbaryar-border-soft) !important;
+    border-radius: var(--anbaryar-radius-lg) !important;
+    box-shadow: none !important;
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* ۲) آیتم‌های تب غیرفعال: نازک، بدون سایه، بدون بوردر سنگین و با تایپوگرافی آرام (وزن 500) */
+body#mainbody #id-right .anbaryar-credit-nav .anbaryar-credit-navlink,
+body#mainbody #id-right .anbaryar-admin-nav .anbaryar-admin-tab,
+body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) > a.anbaryar-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 0.35rem 0.85rem !important;
+    border-radius: var(--anbaryar-radius) !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: var(--anbaryar-text-secondary) !important;
+    font-size: 0.84375rem !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+    transition: background-color var(--anbaryar-transition), color var(--anbaryar-transition) !important;
+}
+
+/* حالت هاور تب غیرفعال در روشن و دارک‌مود */
+body#mainbody #id-right .anbaryar-credit-nav .anbaryar-credit-navlink:hover:not(.active),
+body#mainbody #id-right .anbaryar-admin-nav .anbaryar-admin-tab:hover:not(.is-active),
+body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) > a.anbaryar-btn-secondary:hover {
+    background: var(--anbaryar-primary-soft) !important;
+    color: var(--colortextlink) !important;
+    border-color: transparent !important;
+}
+
+/* ۳) تب فعال: پیل بنفش ویکسی با متن سفید خالص (#ffffff) و کنتراست AA در روشن و دارک‌مود */
+body#mainbody #id-right .anbaryar-credit-nav .anbaryar-credit-navlink.active,
+body#mainbody #id-right .anbaryar-admin-nav .anbaryar-admin-tab.is-active,
+body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) > a.anbaryar-btn-primary {
+    background: var(--anbaryar-primary-dark) !important;
+    border-color: var(--anbaryar-primary-dark) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 6px rgba(115, 103, 240, 0.32) !important;
+}
+
+/* ۴) موبایل و تبلت کوچک (≤ 767.98px): نوار تب تک‌ردیفه با اسکرول افقی داخلی (تبدیل ۳ ردیف ۲۲۰px به ۱ ردیف ۴۴px) */
+@media (max-width: 767.98px) {
+    body#mainbody #id-right .anbaryar-credit-nav,
+    body#mainbody #id-right .anbaryar-admin-nav,
+    body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0.25rem !important;
+        gap: 0.25rem !important;
+    }
+
+    body#mainbody #id-right .anbaryar-credit-nav::-webkit-scrollbar,
+    body#mainbody #id-right .anbaryar-admin-nav::-webkit-scrollbar,
+    body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"])::-webkit-scrollbar {
+        display: none;
+    }
+
+    body#mainbody #id-right .anbaryar-credit-nav .anbaryar-credit-navlink,
+    body#mainbody #id-right .anbaryar-admin-nav .anbaryar-admin-tab,
+    body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) > a.anbaryar-btn {
+        flex: 0 0 auto !important;
+        min-height: 38px !important;
+        height: 38px !important;
+        padding: 0.35rem 0.75rem !important;
+        font-size: 0.8125rem !important;
+    }
+}
+
+/* پنهان ماندن نوار تب‌ها در چاپ */
+@media print {
+    body#mainbody #id-right .anbaryar-credit-nav,
+    body#mainbody #id-right .anbaryar-admin-nav,
+    body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) {
+        display: none !important;
+    }
+}/* ==========================================================================
+   ۱۵. بج‌های طبیعت هسته دولیبار (Nature Badges: *-back)
+   بازگرداندن رنگ متن سفید هسته (#ffffff) برای پیوندهای بج طبیعت در هر دو تم
+   (روشن و دارک). پس‌زمینه‌های هسته دست‌نخورده می‌مانند.
+
+   قیدهای ویژگی (Specificity):
+   ۱. بافت جدول کارت: سلکتور زیر با افزودن کلاس بج به زنجیره :not(...)،
+      دارای ویژگی (1,6,5) است و قاعده عمومی پیوندهای جدول کارت با ویژگی (1,5,5)
+      (#id-right table.border > tbody > tr > td a:not(...)) را مغلوب می‌کند.
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 2892–2973 — فهرست گزارش‌ها: .anbaryar-reports-grid و کارت گزارش ===== */
+/* ---------- ۱۷-۳: فهرست گزارش‌ها (reports/index.php) — هم‌ترازسازی دکمه‌های کارت‌ها ---------- */
+.anbaryar-reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+}
+
+.anbaryar-report-card,
+body.page-anbaryar-reports .anbaryar-reports-grid > .anbaryar-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin-bottom: 0 !important;
+    padding: 1.25rem 1.375rem;
+    border: 1px solid var(--anbaryar-border, #dbdade);
+    box-shadow: 0 0.125rem 0.5rem rgba(75, 70, 92, 0.06);
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.anbaryar-report-card-title {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--anbaryar-text-strong, #4b465c);
+}
+
+.anbaryar-report-card-desc {
+    margin: 0 0 1.25rem;
+    line-height: 1.75;
+    flex: 1 1 auto;
+}
+
+.anbaryar-report-card-actions {
+    margin-top: auto;
+    padding-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.anbaryar-report-card-actions .anbaryar-btn-primary {
+    background-color: var(--anbaryar-primary-dark, #685dd8);
+    border-color: var(--anbaryar-primary-dark, #685dd8);
+    color: #ffffff !important;
+    min-height: 44px;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.anbaryar-report-card-actions .anbaryar-btn-primary:hover {
+    background-color: var(--anbaryar-primary, #7367f0);
+    border-color: var(--anbaryar-primary, #7367f0);
+}
+
+html[data-anbaryar-theme="dark"] .anbaryar-report-card,
+html[data-anbaryar-theme="dark"] body.page-anbaryar-reports .anbaryar-reports-grid > .anbaryar-card {
+    background: var(--anbaryar-card-bg, #353542);
+    border-color: var(--anbaryar-border-soft, rgba(255, 255, 255, 0.06));
+    box-shadow: none;
+}
+
+html[data-anbaryar-theme="dark"] .anbaryar-report-card-title {
+    color: var(--anbaryar-text-strong, #ffffff);
+}
+
+@media (max-width: 480px) {
+    .anbaryar-reports-grid {
+        grid-template-columns: 1fr;
+        gap: 0.875rem;
+    }
+    .anbaryar-report-card-actions .anbaryar-btn-primary {
+        width: 100%;
+    }
+}
+
+/* ======================================================================
+ * GEMINI-MIN-4 (بخش الف) — نوبار بالا تک‌خطی، بدون سرریز و بدون چاپگر زائد
+
+/* ===== مبدأ: css/anbaryar-shell.css خط‌های 6263–6279 — دارک‌مود تب‌ها/دکمه‌های گزارش‌ها ===== */
+/* تب‌های مسیر A، تب‌های کارت و دکمه‌های اصلی در hover و focus دارک */
+html[data-anbaryar-theme="dark"] body#mainbody #id-right .anbaryar-credit-nav .anbaryar-credit-navlink.active,
+html[data-anbaryar-theme="dark"] body#mainbody #id-right .anbaryar-admin-nav .anbaryar-admin-tab.is-active,
+html[data-anbaryar-theme="dark"] body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) > a.anbaryar-btn-primary {
+    background: var(--anb-btn-bg, #0060ff) !important;
+    border-color: var(--anb-btn-bg, #0060ff) !important;
+    color: var(--anb-btn-text, #ffffff) !important;
+    box-shadow: var(--anb-menu-active-shadow, 0 2px 8px rgba(0, 96, 255, 0.42)) !important;
+}
+
+html[data-anbaryar-theme="dark"] body#mainbody #id-right .anbaryar-credit-nav .anbaryar-credit-navlink:hover:not(.active),
+html[data-anbaryar-theme="dark"] body#mainbody #id-right .anbaryar-admin-nav .anbaryar-admin-tab:hover:not(.is-active),
+html[data-anbaryar-theme="dark"] body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) > a.anbaryar-btn-secondary:hover {
+    background: var(--anbaryar-surface-subtle, #414150) !important;
+    color: var(--anbaryar-text-strong, #ffffff) !important;
+    border-color: var(--anbaryar-primary-border, rgba(13, 202, 240, 0.42)) !important;
+}
+
+/* ===== مبدأ: credit/_credit_head.php — تابع anbaryar_credit_styles() ===== */
+/* سبک‌های درون‌خطی تابع anbaryar_credit_styles() — credit/_credit_head.php */
+.anbaryar-credit-nav{display:flex;gap:8px;margin:12px 0 20px;flex-wrap:wrap}
+.anbaryar-credit-navlink{padding:0.6rem 1.25rem;border-radius:var(--anbaryar-radius,0.375rem);text-decoration:none;font-weight:500;background:var(--anbaryar-card-bg,#fff);color:var(--colortextlink,#5a50c4);border:1px solid var(--anbaryar-border,#dbdade);min-height:44px;display:inline-flex;align-items:center;box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+.anbaryar-credit-navlink:hover{background:var(--anbaryar-primary-soft,#f4f3fe);border-color:var(--anbaryar-primary-border,#c7c2f9)}
+.anbaryar-credit-navlink.active{background:var(--anbaryar-primary-dark,#685dd8);color:var(--anb-btn-text,#fff);border-color:var(--anbaryar-primary-dark,#685dd8);box-shadow:var(--anb-menu-active-shadow,0 2px 6px rgba(115,103,240,0.48))}
+.anbaryar-credit-navlink:focus-visible,.anbaryar-btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--anbaryar-primary,#7367f0);outline-offset:2px}
+.anbaryar-card{background:var(--anbaryar-card-bg,#fff);color:var(--anbaryar-text,#6f6b7d);border:1px solid var(--anbaryar-border-soft,#ebe9f1);border-radius:var(--anbaryar-radius-lg,0.5rem);box-shadow:var(--anbaryar-shadow,0 0.25rem 1.125rem rgba(75,70,92,0.1));padding:1.5rem;margin-bottom:1.5rem}
+.anbaryar-card-soft{background:var(--anbaryar-primary-soft,#f4f3fe);border-color:var(--anbaryar-primary-border,#c7c2f9);color:var(--anbaryar-text-strong,#4b465c)}
+.anbaryar-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0.6rem 1.25rem;border-radius:var(--anbaryar-radius,0.375rem);font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;font-size:0.9375rem;box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+a.anbaryar-btn-primary,button.anbaryar-btn-primary{background:var(--anbaryar-primary-dark,#685dd8);color:var(--anb-btn-text,#fff);border-color:var(--anbaryar-primary-dark,#685dd8)}
+a.anbaryar-btn-primary:hover,button.anbaryar-btn-primary:hover{background:var(--anb-btn-hover,#5a50c4);border-color:var(--anb-btn-hover,#5a50c4);color:var(--anb-btn-text,#fff)}
+.anbaryar-btn-secondary{background:var(--anbaryar-card-bg,#fff);color:var(--colortextlink,#5a50c4);border-color:var(--anbaryar-border,#dbdade)}
+.anbaryar-btn-secondary:hover{background:var(--anbaryar-primary-soft,#f4f3fe);border-color:var(--anbaryar-primary-border,#c7c2f9)}
+.anbaryar-btn-danger{background:var(--anbaryar-danger-aa,#c62828);color:#fff;border-color:var(--anbaryar-danger-aa,#c62828)}
+.anbaryar-btn[disabled]{background:var(--anbaryar-surface-subtle,#e2e1e6);color:var(--anbaryar-text-muted,#6f6b7d);cursor:not-allowed;border-color:var(--anbaryar-border,#dbdade);box-shadow:none}
+.anbaryar-banner{border-radius:var(--anbaryar-radius,0.375rem);padding:0.75rem 1rem;margin-bottom:16px;font-weight:500;line-height:1.8}
+.anbaryar-banner-danger{background:var(--anbaryar-danger-bg,#fbdddd);color:var(--anbaryar-danger-text,#5e2222);border:1px solid var(--anbaryar-danger-border,#f7bbbb)}
+.anbaryar-banner-warn{background:var(--anbaryar-warning-bg,#ffecd9);color:var(--anbaryar-warning-text,#66401b);border:1px solid var(--anbaryar-warning-border,#ffd9b4)}
+.anbaryar-banner-ok{background:var(--anbaryar-success-bg,#d4f4e2);color:var(--anbaryar-success-text,#10502c);border:1px solid var(--anbaryar-success-border,#a9e9c5)}
+.anbaryar-banner-info{background:var(--anbaryar-info-bg,#ccf5fa);color:var(--anbaryar-info-text,#00535d);border:1px solid var(--anbaryar-info-border,#99ecf6)}
+.anbaryar-pctbar{height:0.75rem;border-radius:3.125rem;background:var(--anbaryar-surface-subtle,#f1f0f2);overflow:hidden;margin:8px 0 4px}
+.anbaryar-pctbar>div{height:100%;border-radius:3.125rem}
+.anbaryar-kpi-big{font-size:1.5rem;font-weight:700;line-height:1.4;color:var(--anbaryar-text-strong,#5d596c);font-variant-numeric:tabular-nums}
+.anbaryar-muted{color:var(--anbaryar-text-muted,#6f6b7d);font-size:0.8125rem}
+.anbaryar-table{width:100%;border-collapse:collapse;background:var(--anbaryar-card-bg,#fff);color:var(--anbaryar-text,#6f6b7d);font-variant-numeric:tabular-nums}
+.anbaryar-table th{font-size:0.8125rem;color:var(--anbaryar-text-strong,#5d596c);background:var(--anbaryar-surface-subtle,#f3f2f7);font-weight:700;text-align:right;padding:0.65rem 1rem;border-bottom:1px solid var(--anbaryar-border,#dbdade)}
+.anbaryar-table td{padding:0.65rem 1rem;border-bottom:1px solid var(--anbaryar-border-soft,#ebe9f1);vertical-align:middle;color:var(--anbaryar-text,#6f6b7d)}
+.anbaryar-table tr:hover td{background:var(--colorbacklinepairhover,rgba(115,103,240,0.06))}
+.anbaryar-pill{display:inline-block;padding:0.38em 0.85em;border-radius:0.25rem;font-size:0.75rem;font-weight:600;border:1px solid transparent}
+.anbaryar-pill-ok{background:var(--anbaryar-success-bg,#dff7e9);color:var(--anbaryar-success-text,#10502c);border-color:var(--anbaryar-success-border,#a9e9c5)}
+.anbaryar-pill-warn{background:var(--anbaryar-warning-bg,#fff1e3);color:var(--anbaryar-warning-text,#66401b);border-color:var(--anbaryar-warning-border,#ffd9b4)}
+.anbaryar-pill-bad{background:var(--anbaryar-danger-bg,#fce5e6);color:var(--anbaryar-danger-text,#5e2222);border-color:var(--anbaryar-danger-border,#f7bbbb)}
+.anbaryar-pill-info{background:var(--anbaryar-info-bg,#d9f8fc);color:var(--anbaryar-info-text,#00535d);border-color:var(--anbaryar-info-border,#99ecf6)}
+.anbaryar-input{border:1px solid var(--anbaryar-border,#dbdade);border-radius:var(--anbaryar-radius,0.375rem);padding:0.422rem 0.875rem;font-size:16px;min-height:44px;width:100%;box-sizing:border-box;color:var(--anbaryar-text-strong,#4b465c);background:var(--anbaryar-input-bg,#fff)}
+.anbaryar-input:focus{outline:none;border-color:var(--anbaryar-primary,#7367f0);box-shadow:0 0 0 3px var(--anbaryar-primary-light,rgba(115,103,240,0.18))}
+.anbaryar-label{display:block;font-weight:600;margin-bottom:6px;font-size:0.875rem;color:var(--anbaryar-text-strong,#5d596c)}
+.anbaryar-sticky-cta{position:sticky;bottom:0;background:var(--anbaryar-card-bg,#fff);padding:12px 0;border-top:1px solid var(--anbaryar-border,#dbdade);display:flex;gap:8px;flex-wrap:wrap;z-index:10}
+@media (max-width:768px){.anbaryar-cards-table thead{display:none}.anbaryar-cards-table,.anbaryar-cards-table tbody,.anbaryar-cards-table tr,.anbaryar-cards-table td{display:block;width:100%;box-sizing:border-box}.anbaryar-cards-table tr{background:var(--anbaryar-card-bg,#fff);border:1px solid var(--anbaryar-border,#dbdade);border-radius:var(--anbaryar-radius,0.375rem);margin-bottom:12px;padding:8px 12px;box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3))}.anbaryar-cards-table tr:hover td{background:transparent}.anbaryar-cards-table td{border-bottom:1px solid var(--anbaryar-border-soft,#ebe9f1);display:flex;justify-content:space-between;gap:12px;padding:8px 0;overflow-wrap:anywhere}.anbaryar-cards-table td:last-child{border-bottom:none}.anbaryar-cards-table td::before{content:attr(data-label);font-weight:700;color:var(--anbaryar-text-muted,#6f6b7d);font-size:13px;flex-shrink:0}.anbaryar-cards-table td.anbaryar-actions-cell{justify-content:flex-start}.anbaryar-cards-table td.anbaryar-actions-cell::before{display:none}}
+@media print{#id-top,#id-left,#id-footer,.anbaryar-credit-nav,.anbaryar-btn,button,.anbaryar-sticky-cta,.anbaryar-noprint{display:none!important}#id-right{margin:0!important;padding:0!important;width:auto!important;float:none!important}.anbaryar-card{box-shadow:none!important;border:1px solid #dbdade;background:#fff!important;color:#111!important}}
+/* اسکریپت همراه (در سورس داخل همین تابع چاپ می‌شود): قفل فرم‌های دارای data-anbaryar-lock با تابع anbaryarLockForm — قلاب JS دست نخورد. */

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رسید سفارش {{order_ref}} — بازارین</title>
+  <link rel="stylesheet" href="bazarin.css">
+  <script src="../js/anbaryar-theme-toggle.js" defer></script>
+</head>
+<body>
+<!-- قاب مشترک پرتال — bazarin_header_html($soc, 'orders')؛ در چاپ با @media print پنهان می‌شود -->
+<header class="bazarin-header">
+  <a class="bazarin-brand" href="{{url_home}}"><span class="logo">ا</span><span class="brand-name">انباریار <small>بازارین</small></span></a>
+  <span class="bazarin-greeting">سلام، {{customer_name}}</span>
+  <span class="bazarin-actions">
+    <a class="nav-link" href="{{url_catalog}}">کاتالوگ</a>
+    <a class="nav-link active" href="{{url_orders}}">سفارش‌های من</a>
+    <a class="nav-link" href="{{url_club}}">باشگاه مشتریان</a>
+    <a class="cart cart-trigger" href="{{url_catalog}}?open_cart=1">سبد ({{cart_distinct_count_fa}})</a>
+    <form method="POST" action="{{url_logout}}" class="logout-form"><input type="hidden" name="token" value="{{csrf_token}}"><button type="submit" class="logout">خروج</button></form>
+  </span>
+</header>
+<!-- بدنه — مبدأ: htdocs/anbaryar/bazarin/receipt.php -->
+<div class="wrap receipt-wrap">
+  <div class="receipt-actions no-print">
+    <button type="button" class="btn" onclick="window.print()">چاپ / ذخیره PDF</button>
+    <a class="btn secondary" href="{{url_orders}}">بازگشت به سفارش‌های من</a>
+  </div>
+
+  <div class="card receipt-card" dir="rtl">
+    <header class="receipt-head">
+      <div class="brand"><div class="logo">ا</div><div><h1 class="receipt-title">رسید سفارش</h1><p class="muted">انباریار — پرتال بازارین</p></div></div>
+      <div class="receipt-meta">
+        <p><span class="muted">شماره سفارش:</span> <strong><span dir="ltr" style="unicode-bidi:isolate;">{{order_ref}}</span></strong></p>
+        <p><span class="muted">تاریخ ثبت:</span> {{order_date_text}}</p>
+        <p><span class="muted">خریدار:</span> {{customer_name}}</p>
+        <!-- شرطی: بج لغوشده -->
+        <p><span class="badge-out">لغوشده</span></p>
+      </div>
+    </header>
+
+    <div class="table-scroll">
+    <table class="receipt-table">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">کالا</th>
+          <th scope="col">تعداد</th>
+          <th scope="col">قیمت واحد (بدون مالیات)</th>
+          <th scope="col">تخفیف ٪</th>
+          <th scope="col">مالیات ٪</th>
+          <th scope="col">جمع خط</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- تکرار به‌ازای هر قلم سفارش -->
+        <tr>
+          <td>{{line_index_fa}}</td>
+          <td>{{line_label}}</td>
+          <td>{{line_qty_text}}</td>
+          <td>{{line_unit_price_text}}</td>
+          <td>{{line_discount_text}}</td>
+          <td>{{line_vat_text}}</td>
+          <td>{{line_total_text}}</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr><th colspan="6" scope="row">جمع پیش از مالیات</th><td>{{order_total_ht_text}}</td></tr>
+        <tr><th colspan="6" scope="row">مالیات کل</th><td>{{order_total_vat_text}}</td></tr>
+        <tr><th colspan="6" scope="row">جمع کل</th><td><strong>{{order_total_text}}</strong></td></tr>
+      </tfoot>
+    </table>
+    </div>
+    <!-- شرطی: وقتی سفارش هیچ قلمی ندارد (جدول خالی می‌ماند و این پاراگراف زیرش می‌آید) -->
+    <p class="muted">قلمی برای این سفارش ثبت نشده است.</p>
+
+    <p class="receipt-foot muted">این رسید توسط پرتال بازارین ساخته شده و مهر و امضای فروشنده ندارد؛ سند رسمی، فاکتور دولیبار است.</p>
+  </div>
+</div>
+</body>
+</html>
+
+<!--
+════════════════════════════════════════════════════════════════════
+حالت جایگزین همین صفحه: رسید یافت نشد (HTTP 404)
+وقتی id نامعتبر است یا سفارش متعلق به مشتری دیگری است — هدر پرتال با active خالی رندر می‌شود و به‌جای بدنه بالا فقط این بلوک می‌آید:
+<div class="wrap"><div class="banner red">رسید یافت نشد — این سفارش به حساب شما تعلق ندارد.</div><p><a class="btn secondary" href="{{url_orders}}">بازگشت به سفارش‌های من</a></p></div>
+════════════════════════════════════════════════════════════════════
+-->

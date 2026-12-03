@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- store-checkout — مبدأ: checkout/checkout.php (شاخه store)
+     وضعیت فعلی سورس: فایل در همان ابتدای اجرا با HTTP 503 و صفحه «تسویه در دسترس نیست» exit می‌کند؛
+     پس تنها چیزی که امروز رندر می‌شود همین سند ساده زیر است (بدون هیچ CSS/قاب).
+     فرم کامل تسویه در ادامه همان فایل هست ولی دست‌نیافتنی (dead code) است — در انتهای این سند
+     داخل یک قالب template آمده تا بازنویس هر دو را ببیند. ورودی ریشه checkout.php فقط ریدایرکت 302 به این فایل است. -->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تسویه در دسترس نیست</title>
+</head>
+<body>
+<main>
+<h1>تسویه در دسترس نیست</h1>
+<p>ثبت سفارش و پرداخت در حال حاضر فعال نیست.</p>
+<p>فروش انباریار فعال نیست و زمان عرضه هنوز تأیید نشده است.</p>
+<p><a href="../index.php">بازگشت به فروشگاه</a></p>
+</main>
+</body>
+</html>
+
+<!-- ============================================================================
+     فرم کامل تسویه — در سورس زیر exit قرار دارد و فعلاً رندر نمی‌شود.
+     وقتی فروش باز شود، صفحه با قاب page_head (lib/helpers.php) و همین فرم رندر می‌شود.
+     قرارداد URL: checkout.php?edition=anbarin|pakhshin|bazargan|skydo
+                  &type=purchase|upgrade|support &from={edition}
+     مبلغ هرگز از فرم خوانده نمی‌شود؛ همیشه از lib/prices.php (سرور) می‌آید.
+============================================================================= -->
+<template id="checkout-form-unreachable">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسویه — {{order_title}} — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="../index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="../index.php">خانه</a>
+    <a href="../support.php">پشتیبانی</a>
+    <a href="../faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+
+<!-- شرطی: فقط حالت تست — بنر test_mode_banner() -->
+<div class="test-banner">⚠ حالت تست — هیچ پرداخت واقعی انجام نمی‌شود و هیچ پول واقعی جابه‌جا نمی‌شود.</div>
+
+<main class="box">
+<h1>تسویه {{product_name}}</h1>
+
+<!-- شرطی: اگر خطای اعتبارسنجی باشد؛ خطاها با <br> به هم می‌چسبند و فیلد خطادار aria-invalid و aria-describedby="checkout-errors" می‌گیرد -->
+<div class="error" id="checkout-errors" role="alert">{{checkout_errors}}</div>
+
+<div class="summary">
+  <div><span>سفارش</span><strong>{{order_title}}</strong></div>
+  <div><span>{{edition_label}}</span><strong>{{edition_name}}</strong></div>
+  <!-- شرطی: فقط اگر تخفیف باشگاه اعمال شده باشد، دو ردیف «جمع کل» و «تخفیف باشگاه» هم پیش از مبلغ قابل پرداخت می‌آیند -->
+  <div><span>مبلغ قابل پرداخت</span><strong>{{payable_amount}}</strong></div>
+  <div><span>مدل لایسنس</span><span>پرداخت یک‌بار؛ کلید لایسنس فقط دسترسی به به‌روزرسانی و پشتیبانی را باز می‌کند و نرم‌افزار را قفل نمی‌کند.</span></div>
+</div>
+
+<form method="post" action="checkout.php?edition={{edition}}&amp;type={{order_type}}{{from_param}}">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <input type="hidden" name="form_token" value="{{form_token}}">
+
+  <!-- شرطی: فقط برای مشتری واردشده با مانده امتیاز ≥ ۱۰۰ — بخش بازخرید امتیاز باشگاه -->
+  <section class="admin-section-card" id="club-redeem">
+    <h2>باشگاه مشتریان — بازخرید امتیاز</h2>
+    <p>مانده امتیاز شما: <strong>{{club_balance}} امتیاز</strong> (قابل استفاده در این سفارش تا <strong>{{club_max_points}} امتیاز</strong>)</p>
+    <label for="redeem_points">تعداد امتیاز برای بازخرید</label>
+    <input id="redeem_points" name="redeem_points" type="text" inputmode="numeric" dir="ltr" value="{{redeem_points_value}}" placeholder="مثلاً ۱۰۰">
+    <p class="muted">هر ۱۰۰ امتیاز = ۱۰٬۰۰۰ تومان، حداکثر ۲۰٪</p>
+    <p><button type="submit" name="action" value="apply_redeem" formnovalidate class="secondary">اعمال</button></p>
+  </section>
+
+  <label for="buyer_name">نام و نام خانوادگی <span class="required" aria-hidden="true">*</span></label>
+  <input id="buyer_name" name="buyer_name" type="text" required maxlength="120" autocomplete="name" value="{{buyer_name}}">
+  <label for="buyer_mobile">موبایل <span class="required" aria-hidden="true">*</span></label>
+  <input id="buyer_mobile" name="buyer_mobile" type="tel" dir="ltr" required maxlength="15" placeholder="۰۹۱۲۳۴۵۶۷۸۹" inputmode="tel" autocomplete="tel" value="{{buyer_mobile}}">
+  <label for="buyer_email">ایمیل <span class="required" aria-hidden="true">*</span></label>
+  <input id="buyer_email" name="buyer_email" type="email" dir="ltr" required maxlength="160" autocomplete="email" value="{{buyer_email}}">
+
+  <h2>درگاه پرداخت</h2>
+  <!-- یک رادیو برای هر درگاه پیکربندی‌شده و فعال از gateway_registry() (زرین‌پال / زیبال / سپ)؛ درگاه انتخاب‌شده checked است -->
+  <label class="gateway"><input type="radio" name="gateway" value="{{gateway_key}}" checked> {{gateway_label}}</label>
+  <!-- شرطی: اگر هیچ درگاهی پیکربندی نشده و حالت تست نیست:
+  <div class="error" role="alert">هیچ درگاه پرداختی پیکربندی نشده است.</div> -->
+  <!-- شرطی: فقط حالت تست:
+  <label class="gateway"><input type="radio" name="gateway" value="test_sim"> شبیه‌سازی پرداخت موفق — فقط برای تست، بدون درگاه</label> -->
+
+  <button type="submit">پرداخت {{payable_amount}}</button>
+</form>
+<p class="muted">با پرداخت، کلید لایسنس آفلاین و لینک دانلود بسته {{product_name}} برای شما صادر می‌شود. نسخه اول فاکتور رسمی سامانه مودیان ندارد؛ اتصال مودیان در نسخه دوم (حداکثر ۳ ماه بعد) می‌آید. <strong>بازگشت وجه نداریم — فروش نهایی است.</strong> <a href="../refund.php">سیاست بازگشت وجه</a> · <a href="../terms.php">شرایط خرید و حریم خصوصی</a></p>
+</main>
+<!-- اسکریپت درون‌خطی عین سورس (U08): هنگام ارسال فرم، دکمه submit غیرفعال و متنش «در حال ارسال…» می‌شود — قلاب: همه formها -->
+<script>document.querySelectorAll("form").forEach(function (f) { f.addEventListener("submit", function (e) { var b = e.submitter || f.querySelector("button[type=submit]"); if (b) { b.disabled = true; b.textContent = "در حال ارسال…"; } }); });</script>
+</body>
+</html>
+</template>

@@ -1,0 +1,69 @@
+/* بسته frontend-club — استایل‌های مؤثر بر صفحه باشگاه مشتریان
+   مبدأ همه بلوک‌ها: apps/bazarin/src/style.css (ClubPage.vue استایل scoped ندارد)
+   استایل ZagTable/ZagCard/ZagBadge: بسته frontend-shell، بخش C */
+
+.bz-page {
+  display: grid;
+  gap: var(--zag-space-6);
+  font-family: var(--zag-font-sans);
+  color: var(--zag-text-primary);
+}
+
+.bz-stack {
+  display: grid;
+  gap: var(--zag-space-4);
+}
+
+.bz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zag-space-2);
+}
+
+.bz-muted {
+  margin: var(--zag-space-0);
+  color: var(--zag-text-secondary);
+  font-size: var(--zag-font-size-sm);
+  line-height: var(--zag-line-height-normal);
+}
+
+.bz-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--zag-space-4);
+}
+
+.bz-catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--zag-space-3);
+}
+
+.bz-catalog-header__title-group {
+  display: grid;
+  gap: var(--zag-space-1);
+}
+
+.bz-catalog-header__title {
+  margin: var(--zag-space-0);
+  font-size: var(--zag-font-size-lg);
+  font-weight: var(--zag-font-weight-semibold);
+  line-height: var(--zag-line-height-tight);
+  color: var(--zag-text-primary);
+}
+
+.bz-summary-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--zag-space-3);
+}
+
+.bz-club-progress {
+  inline-size: 100%;
+  accent-color: var(--zag-primary);
+}

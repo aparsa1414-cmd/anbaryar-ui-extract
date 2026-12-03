@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  بسته module-sms-log — page.html — صفحه «آخرین پیامک‌های ارسالی» (گزارش پیامک‌ها)
+  مبدأ: شاخه p1/installer، سرشاخه 07fd7fed — htdocs/anbaryar/admin/sms-log.php (۱۴۲ خط)
+  وابستگی‌های نمایشی: admin/_anbaryar_admin.php (anbaryar_admin_tabs) + credit/_credit_head.php (anbaryar_credit_styles)
+  داده: جدول llx_anbaryar_sms_log از راه کوئری مستقیم در خود صفحه؛ سقف ۱۰۰ ردیف آخر (ORDER BY rowid DESC).
+  قرارداد: کلاس/id/نام فیلد/اکشن فرم عین سورس؛ مقادیر پویا {{...}}؛ نقشه در SPEC.md
+  کلاس بدنه: mod-anbaryar page-anbaryar-smslog — قاب llxHeader()/llxFooter() هسته دولیبار تکرار نشده؛ فقط بدنه آمده.
+-->
+<html lang="fa" dir="rtl" data-anbaryar-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آخرین پیامک‌های ارسالی — انباریار</title>
+<link rel="stylesheet" href="section.css">
+</head>
+<body class="mod-anbaryar page-anbaryar-smslog">
+<div id="id-right"><div class="fiche">
+
+<!-- تب‌های مدیریت: anbaryar_admin_tabs('sms-log') در admin/_anbaryar_admin.php — برای مدیر ۱۱ تب + ۳ تب باشگاه (با حق admin ماژول هم باشگاه می‌آید). تب جاری is-active + aria-current -->
+<nav class="anbaryar-admin-nav" aria-label="ناوبری مدیریت انباریار">
+<a href="/anbaryar/admin/health.php" class="anbaryar-admin-tab">سلامت سیستم</a>
+<a href="/anbaryar/admin/backup.php" class="anbaryar-admin-tab">پشتیبان</a>
+<a href="/anbaryar/admin/update.php" class="anbaryar-admin-tab">به‌روزرسانی</a>
+<a href="/anbaryar/admin/changelog.php" class="anbaryar-admin-tab">تغییرات نسخه</a>
+<a href="/anbaryar/admin/roles.php" class="anbaryar-admin-tab">نقش‌ها و روش ورود</a>
+<a href="/anbaryar/admin/sms.php" class="anbaryar-admin-tab">پیامک‌ها</a>
+<a href="/anbaryar/admin/appearance.php" class="anbaryar-admin-tab">ظاهر و رنگبندی</a>
+<a href="/anbaryar/admin/sms-log.php" class="anbaryar-admin-tab is-active" aria-current="page">گزارش پیامک‌ها</a>
+<a href="/anbaryar/admin/abandoned_carts.php" class="anbaryar-admin-tab">سبدهای رهاشده</a>
+<a href="/anbaryar/admin/cart_reminder_settings.php" class="anbaryar-admin-tab">تنظیمات یادآوری سبد</a>
+<a href="/anbaryar/credit/requests.php" class="anbaryar-admin-tab">اعتبار و مانده‌ها</a>
+<a href="/anbaryar/admin/customer_club.php" class="anbaryar-admin-tab">تنظیمات باشگاه</a>
+<a href="/anbaryar/admin/customer_club_list.php" class="anbaryar-admin-tab">فهرست باشگاه</a>
+<a href="/anbaryar/admin/customer_club_adjust.php" class="anbaryar-admin-tab">تعدیل امتیاز</a>
+</nav>
+
+<h2>آخرین پیامک‌های ارسالی</h2>
+<p class="anbaryar-muted">{{rows_count}} ردیف از آخرین {{limit}} پیامک. حالت آزمایشی یعنی هیچ پیامکی واقعاً نرفته (بدون کلید کاوه‌نگار) و فقط در همین لاگ ثبت شده است.</p>
+
+<!-- حالت خطای پایگاه‌داده (fail-closed): فقط وقتی $dbError — جدول و فرم همچنان رندر می‌شوند ولی جدول داده نمی‌آید -->
+<div class="anbaryar-banner anbaryar-banner-danger">خواندن لاگ پیامک ممکن نشد — جدول llx_anbaryar_sms_log موجود نیست یا خطای پایگاه‌داده دارد. نصب/به‌روزرسانی ماژول را از نصب‌کننده اجرا کنید.</div>
+
+<div class="anbaryar-card"><form method="GET" action="{{form_action}}" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
+<div><label class="anbaryar-label" for="sl-status">وضعیت</label><select name="status" id="sl-status" class="anbaryar-input"><option value="">همه</option><option value="sent">ارسال‌شده</option><option value="sending">در حال ارسال</option><option value="failed">ناموفق</option></select></div>
+<div><label class="anbaryar-label" for="sl-mobile">موبایل</label><input type="text" name="mobile" id="sl-mobile" class="anbaryar-input" value="{{mobile_filter}}" placeholder="۰۹۱۲..."></div>
+<button type="submit" class="anbaryar-btn anbaryar-btn-primary">فیلتر</button>
+</form></div>
+
+<!-- حالت خالی (بدون خطا و صفر ردیف): <div class="anbaryar-card"><p class="anbaryar-muted">هنوز پیامکی ثبت نشده است. با کلید کاوه‌نگار (تنظیمات پیامک) یا حالت آزمایشی، یک یادآوری سررسید دستی بزنید تا اولین ردیف اینجا بیاید.</p></div> -->
+
+<!-- جدول: کلاس noborder هسته دولیبار + سبک درون‌خطی؛ سلول‌ها data-label ندارند (در موبایل کارت نمی‌شوند) -->
+<div class="anbaryar-card" style="overflow-x:auto;"><table class="noborder" style="width:100%;border-collapse:collapse;"><thead><tr>
+<th style="text-align:right;padding:8px;">زمان</th><th style="text-align:right;padding:8px;">نوع</th><th style="text-align:right;padding:8px;">موبایل</th><th style="text-align:right;padding:8px;">وضعیت</th><th style="text-align:right;padding:8px;">حالت</th><th style="text-align:right;padding:8px;">پیام</th><th style="text-align:right;padding:8px;">شناسه پیامک</th><th style="text-align:right;padding:8px;">تحویل</th><th style="text-align:right;padding:8px;">خطا</th>
+</tr></thead><tbody>
+<tr>
+<td style="padding:8px;white-space:nowrap;">{{sms_time}}</td>
+<td style="padding:8px;">{{sms_kind_label}}</td>
+<td style="padding:8px;">{{sms_mobile}}</td>
+<td style="padding:8px;">{{sms_status_label}}</td>
+<td style="padding:8px;">{{sms_mode_label}}</td>
+<td style="padding:8px;">{{sms_message_excerpt}}</td>
+<td style="padding:8px;" dir="ltr">{{sms_message_id}}</td>
+<td style="padding:8px;">{{sms_delivery_label}}</td>
+<td style="padding:8px;color:var(--anbaryar-danger-text, #d63939);">{{sms_error_excerpt}}</td>
+</tr>
+</tbody></table></div>
+<!-- یادداشت سورس: متن پیام و خطا هرکدام به ۱۲۰ نویسه بریده می‌شوند (mb_substr)؛ برچسب نوع از نقشه kindLabels می‌آید (due_reminder=یادآوری سررسید، low_stock=کم‌موجودی، expiry=سررسید لات، limit_warn=هشدار سقف اعتبار، order=سفارش، otp=کد ورود؛ نوع ناشناخته عین کد خام چاپ می‌شود). وضعیت تحویل با anbaryar_sms_delivery_label بر اساس ارائه‌دهنده فعال ساخته می‌شود. در سورس، متغیر $delivery محاسبه می‌شود ولی در چاپ، تابع مستقیم صدا زده می‌شود — رفتار خروجی یکی است. -->
+<!-- نکته: انتهای فایل سورس llxFooter()/$db->close() در ۱۴۲ خط خوانده‌شده دیده نمی‌شود؛ اگر در اجرا فوتر هسته بیاید، جزو قاب است نه بدنه. -->
+
+</div></div>
+</body>
+</html>

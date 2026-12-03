@@ -1,0 +1,58 @@
+/* بسته frontend-profile — استایل‌های مؤثر بر صفحه حساب کاربری
+   مبدأ همه بلوک‌ها: apps/bazarin/src/style.css (ProfilePage.vue استایل scoped ندارد) */
+
+.bz-page {
+  display: grid;
+  gap: var(--zag-space-6);
+  font-family: var(--zag-font-sans);
+  color: var(--zag-text-primary);
+}
+
+.bz-stack {
+  display: grid;
+  gap: var(--zag-space-4);
+}
+
+.bz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zag-space-2);
+}
+
+.bz-muted {
+  margin: var(--zag-space-0);
+  color: var(--zag-text-secondary);
+  font-size: var(--zag-font-size-sm);
+  line-height: var(--zag-line-height-normal);
+}
+
+.bz-detail-list {
+  display: grid;
+  gap: var(--zag-space-3);
+  margin: var(--zag-space-0);
+}
+
+.bz-detail-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--zag-space-2);
+  padding-block-end: var(--zag-space-2);
+  border-block-end: 1px solid var(--zag-border);
+}
+
+.bz-detail-row:last-child {
+  padding-block-end: var(--zag-space-0);
+  border-block-end: 0;
+}
+
+.bz-detail-row dt {
+  color: var(--zag-text-secondary);
+  font-size: var(--zag-font-size-sm);
+}
+
+.bz-detail-row dd {
+  margin: var(--zag-space-0);
+  font-weight: var(--zag-font-weight-medium);
+}

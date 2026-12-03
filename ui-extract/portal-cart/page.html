@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سبد خرید و ثبت سفارش — بازارین</title>
+  <link rel="stylesheet" href="bazarin.css">
+  <script src="../js/anbaryar-theme-toggle.js" defer></script>
+</head>
+<body>
+<!--
+  این بسته یک صفحه مستقل نیست: کشوی سبد در انتهای فایل catalog.php رندر می‌شود و روی همان صفحه باز می‌شود.
+  دکمه بازکننده در هدر کاتالوگ است: <button type="button" class="cart cart-trigger" id="bazarin-cart-open" aria-label="باز کردن سبد خرید" aria-controls="bazarin-cart-drawer">سبد ({{cart_distinct_count_fa}})</button>
+  در صفحه‌های دیگر پرتال همان دکمه پیوند به catalog.php?open_cart=1 است.
+  حالت‌های باز/بسته: کلاس is-open روی backdrop و drawer + صفت hidden/inert/aria-hidden؛ این‌جا حالت «باز» نشان داده شده.
+  مبدأ: htdocs/anbaryar/bazarin/catalog.php (از <div class="cart-backdrop"> تا انتهای فایل)
+-->
+<div class="cart-backdrop is-open" id="bazarin-cart-backdrop"></div>
+<aside class="cart-drawer is-open" id="bazarin-cart-drawer" tabindex="-1" role="dialog" aria-modal="true" aria-label="سبد خرید و ثبت سفارش" aria-hidden="false">
+  <div class="cart-drawer-head">
+    <h2>سبد خرید ({{cart_distinct_count_fa}})</h2>
+    <button type="button" class="cart-close" id="bazarin-cart-close" aria-label="بستن سبد خرید">×</button>
+  </div>
+
+  <!-- حالت شرطی: فهرست اقلام حذف‌شده از سبد (ناموجود/بدون قیمت/حذف‌شده) با دلیل هرکدام -->
+  <div class="banner red" role="alert">
+    <p>{{removed_count_fa}} قلم از سبد شما حذف شد:</p>
+    <ul>
+      <!-- تکرار به‌ازای هر قلم حذف‌شده -->
+      <li>
+        {{removed_label}} — {{removed_reason_text}}
+        <form method="POST" action="{{url_catalog}}{{filter_query}}" class="inline-qty-form">
+          <input type="hidden" name="token" value="{{csrf_token}}">
+          <input type="hidden" name="action" value="set_qty">
+          <input type="hidden" name="product_id" value="{{removed_product_id}}">
+          <button type="submit" name="qty" value="0" class="cart-remove">حذف</button>
+        </form>
+      </li>
+    </ul>
+  </div>
+
+  <!-- حالت خالی: وقتی سبد قلمی ندارد (به‌جای دو گام زیر فقط همین بلوک می‌آید) -->
+  <div class="cart-empty">
+    <p class="muted">سبد خرید شما خالی است. از کاتالوگ کالا اضافه کنید.</p>
+  </div>
+
+  <!-- ===== گام ۱: اقلام و جمع سبد ===== -->
+  <div class="cart-step" id="cart-step-1">
+    <ul class="cart-items">
+      <!-- تکرار به‌ازای هر قلم سبد -->
+      <li class="cart-item">
+        <div class="cart-item-info">
+          <strong>{{item_label}}</strong>
+          <!-- شرطی: کد کالا -->
+          <span class="muted">کد: <span dir="ltr">{{item_ref}}</span></span>
+          <!-- شرطی: بج «قیمت جدید» وقتی قیمت کالا از زمان افزودن عوض شده (مثلاً با تکرار سفارش) -->
+          <span class="badge-new-price">قیمت جدید</span>
+          <span class="muted">قیمت تو: {{item_unit_price_text}} · جمع: {{item_line_total_text}}</span>
+          <!-- شرطی: هشدار زیرکارتن‌شدن موجودی -->
+          <span class="muted">موجودی این کالا حالا کمتر از یک کارتن است.</span>
+          <!-- شرطی: هشدار کمبود موجودی نسبت به تعداد انتخابی -->
+          <span class="cart-stock-warn" role="alert">هشدار: موجودی فعلی فقط {{item_max_qty_fa}} {{item_unit}} است — تعداد را کاهش دهید.</span>
+        </div>
+        <div class="cart-item-actions">
+          <form method="POST" action="{{url_catalog}}{{filter_query}}" class="inline-qty-form">
+            <input type="hidden" name="token" value="{{csrf_token}}">
+            <input type="hidden" name="action" value="set_qty">
+            <input type="hidden" name="product_id" value="{{item_product_id}}">
+            <button type="submit" name="qty" value="{{item_qty_minus_1}}" class="qty-btn" aria-label="کاهش تعداد">−</button>
+            <span class="qty-val">{{item_qty_fa}} {{item_unit}}</span>
+            <button type="submit" name="qty" value="{{item_qty_plus_1}}" class="qty-btn" aria-label="افزایش تعداد">+</button>
+            <!-- شرطی: فقط هنگام هشدار موجودی — دکمه تنظیم تعداد به سقف موجودی -->
+            <button type="submit" name="qty" value="{{item_max_qty}}" class="cart-adjust-btn">تنظیم به {{item_max_qty_fa}}</button>
+            <button type="submit" name="qty" value="0" class="cart-remove" aria-label="حذف کالا">حذف</button>
+          </form>
+        </div>
+      </li>
+    </ul>
+    <div class="cart-summary">
+      <!-- شرطی: بنر جمع‌بندی هشدار موجودی -->
+      <div class="banner red" role="alert">موجودی برخی اقلام سبد کمتر از تعداد انتخابی شماست — پیش از ثبت سفارش تعداد را اصلاح کنید.</div>
+      <div class="cart-total-row">
+        <span>جمع کل سبد</span>
+        <strong>{{cart_subtotal_text}}</strong>
+      </div>
+      <button type="button" class="btn btn-block" id="cart-next-step">ادامه به مرحله ۲: نشانی تحویل</button>
+    </div>
+  </div>
+
+  <!-- ===== گام ۲: نشانی تحویل و ثبت نهایی (در آغاز hidden است؛ با دکمه گام ۱ جابه‌جا می‌شود) ===== -->
+  <div class="cart-step" id="cart-step-2" hidden>
+    <form method="POST" action="{{url_catalog}}{{filter_query}}" class="cart-checkout-form">
+      <input type="hidden" name="token" value="{{csrf_token}}">
+      <input type="hidden" name="action" value="place_order">
+      <label for="delivery_address">نشانی تحویل سفارش</label>
+      <textarea id="delivery_address" name="delivery_address" rows="3" required placeholder="نشانی دقیق فروشگاه یا انبار تحویل…">{{customer_address}}</textarea>
+      <label for="order_note">یادداشت سفارش (اختیاری)</label>
+      <input type="text" id="order_note" name="order_note" placeholder="مثلاً زمان مناسب تحویل بار…">
+      <div class="cart-total-row">
+        <span>مبلغ نهایی سفارش</span>
+        <strong>{{cart_subtotal_text}}</strong>
+      </div>
+      <!-- حالت شرطی: مسدودی اعتبار — جعبه هشدار می‌آید و دکمه ثبت نهایی disabled می‌شود؛ متن فقط مانده خود مشتری را می‌گوید و سقف را افشا نمی‌کند -->
+      <div class="credit-blocked-box" role="alert">{{credit_blocked_message}}</div>
+      <button type="submit" class="btn btn-block">تأیید و ثبت نهایی سفارش</button>
+      <button type="button" class="btn secondary btn-block" id="cart-prev-step">بازگشت به سبد</button>
+    </form>
+  </div>
+</aside>
+
+<script>
+/* اسکریپت درون‌خطی عین سورس catalog.php: باز/بستن کشو (فوکوس‌ترپ، Escape، backdrop) و جابه‌جایی دو گام */
+(function () {
+  var openBtn = document.getElementById('bazarin-cart-open');
+  var closeBtn = document.getElementById('bazarin-cart-close');
+  var drawer = document.getElementById('bazarin-cart-drawer');
+  var backdrop = document.getElementById('bazarin-cart-backdrop');
+  var step1 = document.getElementById('cart-step-1');
+  var step2 = document.getElementById('cart-step-2');
+  var nextBtn = document.getElementById('cart-next-step');
+  var prevBtn = document.getElementById('cart-prev-step');
+  function openDrawer() {
+    if (!drawer || !backdrop) return;
+    drawer.classList.add('is-open');
+    drawer.removeAttribute('inert');
+    drawer.setAttribute('aria-hidden', 'false');
+    backdrop.classList.add('is-open');
+    backdrop.hidden = false;
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeDrawer() {
+    if (!drawer || !backdrop) return;
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('inert', '');
+    drawer.setAttribute('aria-hidden', 'true');
+    backdrop.classList.remove('is-open');
+    backdrop.hidden = true;
+    if (openBtn) openBtn.focus();
+  }
+  if (openBtn) openBtn.addEventListener('click', openDrawer);
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (event) {
+    if (!drawer || !drawer.classList.contains('is-open')) return;
+    if (event.key === 'Escape') { closeDrawer(); return; }
+    if (event.key !== 'Tab') return;
+    var focusable = Array.from(drawer.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function (el) {
+      return el.getClientRects().length > 0 && !el.closest('[hidden]');
+    });
+    if (!focusable.length) { event.preventDefault(); drawer.focus(); return; }
+    var first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) {
+      event.preventDefault(); first.focus();
+    }
+  });
+  if (drawer && drawer.classList.contains('is-open') && closeBtn) closeBtn.focus();
+  if (nextBtn && step1 && step2) {
+    nextBtn.addEventListener('click', function () { step1.hidden = true; step2.hidden = false; var address = document.getElementById('delivery_address'); if (address) address.focus(); });
+  }
+  if (prevBtn && step1 && step2) {
+    prevBtn.addEventListener('click', function () { step2.hidden = true; step1.hidden = false; nextBtn.focus(); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باشگاه مشتریان (ادمین) — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="index.php">خانه</a>
+    <a href="support.php">پشتیبانی</a>
+    <a href="faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+<!-- store-admin-club — مبدأ: admin-club.php (شاخه store). قاب: page_head.
+     پنل فقط‌خواندنی باشگاه (هیچ عملیات نوشتنی ندارد). ورود: همان رمز مدیریت پشتیبانی + قفل IP.
+     حالت‌های «مدیریت غیرفعال» و «فرم ورود» در templateهای انتها؛ سند اصلی: حالت واردشده. -->
+<!-- شرطی: فقط حالت تست -->
+<div class="test-banner">⚠ حالت تست — هیچ پرداخت واقعی انجام نمی‌شود و هیچ پول واقعی جابه‌جا نمی‌شود.</div>
+
+<main class="box checkout-page">
+<h1>باشگاه مشتریان</h1>
+
+<div class="admin-topbar">
+  <div class="admin-topbar-links">
+    <a class="admin-nav-pill" href="admin-prices.php">مدیریت قیمت‌ها</a>
+    <a class="admin-nav-pill" href="admin-gateways.php">تنظیمات درگاه‌ها</a>
+    <a class="admin-nav-pill" href="admin-stats.php">آمار بازدید و فروش</a>
+    <a class="admin-nav-pill" href="support-admin.php">مدیریت تیکت‌ها</a>
+  </div>
+  <form method="post" action="admin-club.php">
+    <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+    <input type="hidden" name="logout" value="1">
+    <button type="submit" class="link-button">خروج</button>
+  </form>
+</div>
+
+<div class="summary">
+  <div><span>جمع کل امتیازهای صادره</span><strong>{{total_issued}} امتیاز</strong></div>
+  <div><span>جمع کل امتیازهای بازخریدشده</span><strong>{{total_redeemed}} امتیاز ({{total_redeem_discount}})</strong></div>
+  <div><span>جمع کل امتیازهای منقضی‌شده</span><strong>{{total_expired}} امتیاز</strong></div>
+  <div><span>تعداد مشتریان</span><strong>{{customers_count}}</strong></div>
+  <div><span>نرخ کسب</span><strong>۱ امتیاز به‌ازای هر {{club_toman_per_point}}</strong></div>
+  <div><span>نرخ بازخرید</span><strong>هر {{club_redeem_min_points}} امتیاز = {{club_redeem_min_value}} (حداکثر {{club_redeem_max_percent}}٪)</strong></div>
+  <div><span>آستانه سطوح</span><strong>{{tier_rule_text}}</strong></div>
+</div>
+
+<section class="admin-section-card" id="admin-club-customers">
+  <h2>مشتریان و مانده امتیاز</h2>
+  <!-- حالت خالی: <p class="muted">هنوز مشتری ثبت‌شده‌ای وجود ندارد.</p> -->
+  <table class="admin-table">
+    <thead><tr><th scope="col">شناسه</th><th scope="col">نام مشتری</th><th scope="col">ایمیل</th><th scope="col">مانده امتیاز</th><th scope="col">منقضی‌شده</th><th scope="col">سطح</th><th scope="col">سفارش‌های امتیازی</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>{{customer_id}}</td>
+        <td>{{customer_name}}</td>
+        <td dir="ltr">{{customer_email}}</td>
+        <td>{{customer_balance}}</td>
+        <td>{{customer_expired}}</td>
+        <td>{{customer_tier_label}}</td>
+        <td>{{customer_orders_count}}</td>
+      </tr>
+      <!-- × {{customers_count}} ردیف -->
+    </tbody>
+  </table>
+</section>
+
+<section class="admin-section-card" id="admin-club-history">
+  <h2>تاریخچه باشگاه</h2>
+  <!-- حالت خالی: <p class="muted">هنوز رویدادی در باشگاه مشتریان ثبت نشده است.</p> -->
+  <table class="admin-table">
+    <thead><tr><th scope="col">تاریخ</th><th scope="col">مشتری</th><th scope="col">رویداد</th><th scope="col">سفارش</th><th scope="col">امتیاز</th><th scope="col">تخفیف</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>{{entry_date_jalali}}</td>
+        <td>{{entry_customer_name}} (<span dir="ltr">{{entry_customer_email}}</span>)</td>
+        <td>{{entry_label}}</td>
+        <td>#{{entry_order_id}}</td>
+        <td>{{entry_points_text}}</td>
+        <td>{{entry_discount_text}}</td>
+      </tr>
+      <!-- × {{history_count}} ردیف -->
+    </tbody>
+  </table>
+</section>
+</main>
+</body>
+</html>
+
+<!-- حالت: مدیریت هنوز فعال نشده -->
+<template data-state="admin-disabled">
+<main class="box checkout-page"><h1>باشگاه مشتریان</h1>
+<p><strong>مدیریت هنوز فعال نشده است.</strong></p>
+<p>رمز مدیریت پشتیبانی (support_admin_password) در config.php هنوز جای‌نگه‌دار است؛ رمز واقعی را بگذارید تا ورود باز شود.</p>
+</main>
+</template>
+
+<!-- حالت: فرم ورود مدیریت -->
+<template data-state="admin-login">
+<main class="box checkout-page"><h1>باشگاه مشتریان</h1>
+<!-- شرطی: خطای ورود -->
+<p class="error" role="alert">{{login_error}}</p>
+<form method="post" action="admin-club.php">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <label for="admin_password">رمز مدیریت</label>
+  <input id="admin_password" name="password" type="password" required dir="ltr" autocomplete="current-password">
+  <p><button class="btn" type="submit">ورود</button></p>
+</form>
+</main>
+</template>

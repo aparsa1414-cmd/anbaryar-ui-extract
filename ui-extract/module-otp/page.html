@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  بسته استخراج UI — ورود با پیامک (OTP) انباریار — صفحه عمومی
+  ----------------------------------------------------------------------------
+  مبدأ: htdocs/anbaryar/otp/index.php (۲۵۰ خط)، شاخه p1/installer، سرشاخه 07fd7fed
+  قاب: این صفحه قاب پنل دولیبار (llxHeader) را ندارد؛ سند HTML مستقل است و
+  فقط master.inc.php را برای $db/$conf می‌خواند (بدون ورود). سبک‌ها همه
+  درون‌خطی در همان فایل‌اند (در این بسته: section.css). بدون هیچ جاوااسکریپت.
+  صفحه چهار حالت انحصاری دارد (متغیر $state در PHP): form | sent | disabled |
+  invalid — در اجرا دقیقاً یکی رندر می‌شود؛ اینجا هر چهار حالت با برچسب
+  data-state پشت سر هم آمده‌اند تا بازنویس هر چهار را ببیند.
+  کلاس‌ها، نام فیلدها و اکشن فرم عین سورس؛ مقادیر پویا {{...}}.
+  ============================================================================
+-->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7367F0">
+<title>ورود با پیامک — انباریار</title>
+<link rel="stylesheet" href="section.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">ا</div>
+    <h1>انباریار</h1>
+    <p>ورود با پیامک</p>
+  </div>
+
+  <!-- حالت sent: پس از هر POSTای که به پیام عمومی ختم شود (موبایل ثبت‌شده،
+       ثبت‌نشده، نامعتبر یا سقف ساعتی — عمداً از هم قابل تشخیص نیستند) -->
+  <section data-state="sent">
+    <div class="banner green" role="status">اگر این موبایل در انباریار ثبت شده باشد، کد ۶ رقمی برای آن ارسال می‌شود. کد را در صفحه ورود، به‌جای رمز عبور وارد کنید — کد ۱۰ دقیقه اعتبار دارد.</div>
+    <div class="actions"><a class="btn" href="{{url_login}}">رفتن به صفحه ورود</a><a class="btn secondary" href="{{url_bazarin_login}}">بازگشت به ورود بازارین</a></div>
+  </section>
+
+  <!-- حالت disabled: OTP خاموش است یا اعتبار پیامک تنظیم نشده -->
+  <section data-state="disabled">
+    <div class="banner red" role="alert">ورود با پیامک در این نصب در دسترس نیست. برای ورود از نام کاربری یا موبایل و گذرواژه استفاده کنید و در صورت نیاز با مدیر تماس بگیرید.</div>
+    <div class="actions"><a class="btn secondary" href="{{url_login}}">بازگشت به صفحه ورود</a><a class="btn secondary" href="{{url_bazarin_login}}">بازگشت به ورود بازارین</a></div>
+  </section>
+
+  <!-- حالت invalid: توکن CSRF نشست (فیلد token) با POST همخوان نیست -->
+  <section data-state="invalid">
+    <div class="banner red" role="alert">درخواست کد ممکن نشد — دوباره تلاش کنید. اگر ادامه داشت، با مدیر تماس بگیرید.</div>
+    <div class="actions"><a class="btn secondary" href="{{url_login}}">بازگشت به صفحه ورود</a><a class="btn secondary" href="{{url_bazarin_login}}">بازگشت به ورود بازارین</a></div>
+  </section>
+
+  <!-- حالت form: حالت پیش‌فرض وقتی OTP فعال است -->
+  <section data-state="form">
+    <div class="card">
+      <h2>دریافت کد ورود</h2>
+      <p class="muted">شماره موبایل ثبت‌شده در انباریار را بنویسید؛ کد ۶ رقمی با پیامک می‌رسد. بعد در صفحه ورود، به‌جای رمز عبور همان کد را وارد کنید.</p>
+      <form method="POST" action="">
+        <input type="hidden" name="token" value="{{csrf_token}}">
+        <label for="mobile">شماره موبایل</label>
+        <input type="tel" id="mobile" name="mobile" value="{{mobile}}" placeholder="09123456789" autocomplete="tel" required>
+        <div class="actions"><button type="submit" class="btn">ارسال کد</button></div>
+      </form>
+    </div>
+    <div class="actions"><a class="btn secondary" href="{{url_login}}">بازگشت به صفحه ورود</a><a class="btn secondary" href="{{url_bazarin_login}}">بازگشت به ورود بازارین</a></div>
+  </section>
+</div>
+</body>
+</html>

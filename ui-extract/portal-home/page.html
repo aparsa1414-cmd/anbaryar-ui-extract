@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بازارین — بازارین</title>
+  <link rel="stylesheet" href="bazarin.css">
+  <script src="../js/anbaryar-theme-toggle.js" defer></script>
+</head>
+<body>
+<!-- قاب مشترک پرتال — مبدأ: bazarin_header_html() در lib/bazarin.php؛ در این صفحه هیچ آیتمی active نیست و دکمه سبد پیوند به کاتالوگ با ?open_cart=1 است -->
+<header class="bazarin-header">
+  <a class="bazarin-brand" href="{{url_home}}"><span class="logo">ا</span><span class="brand-name">انباریار <small>بازارین</small></span></a>
+  <span class="bazarin-greeting">سلام، {{customer_name}}</span>
+  <span class="bazarin-actions">
+    <a class="nav-link" href="{{url_catalog}}">کاتالوگ</a>
+    <a class="nav-link" href="{{url_orders}}">سفارش‌های من</a>
+    <a class="nav-link" href="{{url_club}}">باشگاه مشتریان</a>
+    <a class="cart cart-trigger" href="{{url_catalog}}?open_cart=1">سبد ({{cart_distinct_count_fa}})</a>
+    <form method="POST" action="{{url_logout}}" class="logout-form"><input type="hidden" name="token" value="{{csrf_token}}"><button type="submit" class="logout">خروج</button></form>
+  </span>
+</header>
+<!-- بدنه — مبدأ: htdocs/anbaryar/bazarin/index.php -->
+<div class="wrap">
+  <p class="today">امروز {{today_jalali}}</p>
+  <div class="soon-grid">
+    <div class="soon-card">
+      <h2>کاتالوگ</h2>
+      <p>فهرست کالاها با «قیمت تو» — <a href="{{url_catalog}}">دیدن کاتالوگ</a></p>
+    </div>
+    <div class="soon-card">
+      <h2>سفارش‌های من</h2>
+      <p>وضعیت سفارش‌های خود را با خط زمان ۵ مرحله‌ای ببینید و هر سفارش را با یک ضربه تکرار کنید — <a href="{{url_orders}}">دیدن سفارش‌های من</a></p>
+    </div>
+    <div class="soon-card">
+      <h2>باشگاه مشتریان</h2>
+      <p>امتیاز فعلی، سطح و تاریخچه امتیازهای خود را ببینید — <a href="{{url_club}}">مشاهده باشگاه مشتریان</a></p>
+    </div>
+  </div>
+  <!-- حالت شرطی: کارت اعتبار فقط وقتی خلاصه اعتبار مشتری خوانا باشد (وگرنه کلاً رندر نمی‌شود) -->
+  <div class="card credit-summary" role="status" aria-label="وضعیت اعتبار شما">
+    <h2>اعتبار شما</h2>
+    <p>مانده فعلی شما <strong>{{credit_balance_text}}</strong> است.</p>
+    <p class="muted">این عدد همان است که گیت سفارش روی آن حساب می‌کند؛ برای اصلاح با عمده‌فروش تماس بگیرید.</p>
+  </div>
+  <div class="card">
+    <h2>سبد خرید</h2>
+    <!-- حالت الف: سبد غیرخالی -->
+    <p class="muted">در سبد شما {{cart_distinct_count_fa}} قلم هست. <a href="{{url_catalog}}">باز کردن سبد و ثبت سفارش</a></p>
+    <!-- حالت ب: سبد خالی -->
+    <p class="muted">سبد شما خالی است. از <a href="{{url_catalog}}">کاتالوگ</a> کالا اضافه کنید.</p>
+    <!-- حالت شرطی: بنر حذف اقلام ناموجود از سبد (وقتی نشست پرچم bazarin_cart_removed دارد) -->
+    <div class="banner red" role="alert">تعدادی از اقلام سبد خرید شما ناموجود یا غیرقابل سفارش شدند و از سبد حذف گردیدند — <a href="{{url_catalog}}">مشاهده جزئیات در سبد</a></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!-- صفحه باشگاه مشتریان — بازسازی رندرشده از apps/bazarin/src/pages/ClubPage.vue
+     ریشه <main> است و دو کارت دارد: وضعیت باشگاه + تاریخچه امتیاز -->
+<main class="bz-page" data-testid="page-club">
+
+  <!-- کارت وضعیت -->
+  <article class="zag-card zag-card--data">
+    <header class="zag-card__header"><h2 class="zag-card__title">باشگاه مشتریان</h2></header>
+    <div class="zag-card__body">
+      <div class="bz-stack">
+        <div class="bz-catalog-header">
+          <div class="bz-catalog-header__title-group">
+            <h2 class="bz-catalog-header__title">باشگاه مشتریان</h2>
+            <p class="bz-muted">امتیازهای خرید و وضعیت سطح حساب شما</p>
+          </div>
+          <span class="zag-badge zag-badge--neutral" role="status">{{today_jalali}}</span>
+        </div>
+
+        <section class="bz-grid-2" aria-label="وضعیت باشگاه">
+          <div class="bz-stack">
+            <span class="bz-muted">موجودی امتیاز</span>
+            <strong>{{balance_fa}} امتیاز</strong>
+            <div class="bz-actions">
+              <!-- variant بج سطح: برنزی neutral / نقره‌ای primary / طلایی warning -->
+              <span class="zag-badge zag-badge--primary" role="status">{{tier_label}}</span>
+              <!-- فقط وقتی امتیاز قابل بازخرید > ۰: -->
+              <span class="bz-muted">قابل بازخرید: {{redeemable_fa}} امتیاز</span>
+            </div>
+          </div>
+
+          <div class="bz-stack">
+            <div class="bz-summary-total">
+              <span class="bz-muted">پیشرفت تا سطح بعد</span>
+              <strong>{{progress_percent_fa}}٪</strong>
+            </div>
+            <progress class="bz-club-progress" value="{{progress_percent}}" max="100" aria-label="پیشرفت {{progress_percent_fa}} درصد"></progress>
+            <p class="bz-muted">{{progress_text}}</p>
+          </div>
+        </section>
+
+        <p class="bz-muted">هر ۱۰۰٬۰۰۰ تومان خرید = ۱ امتیاز؛ هر ۱۰۰ امتیاز = ۱۰٬۰۰۰ تومان تخفیف</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- کارت تاریخچه امتیاز (state: loading / error / empty / data) -->
+  <article class="zag-card zag-card--data">
+    <header class="zag-card__header"><h2 class="zag-card__title">تاریخچه امتیاز</h2></header>
+    <div class="zag-card__body">
+      <!-- حالت خالی (اسلات empty):
+      <div class="bz-stack" data-testid="club-history-empty">
+        <p class="bz-muted">هنوز امتیازی کسب نکرده‌اید.</p>
+        <div class="bz-actions"><button class="zag-button zag-button--primary">مشاهدهٔ کاتالوگ</button></div>
+      </div> -->
+      <div class="zag-table-wrapper">
+        <table class="zag-table" role="table" aria-label="تاریخچه امتیاز باشگاه مشتریان">
+          <thead>
+            <tr role="row">
+              <th scope="col" role="columnheader">تاریخ</th>
+              <th scope="col" role="columnheader">دلیل</th>
+              <th scope="col" role="columnheader">امتیاز</th>
+              <th scope="col" role="columnheader">مانده پس از ردیف</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- تکرار برای هر ردیف تاریخچه -->
+            <tr class="zag-table__row" role="row" tabindex="0">
+              <td role="cell"><span>{{row.created_jalali}}</span></td>
+              <td role="cell"><span>{{row.reason}}</span></td>
+              <td role="cell"><strong>{{row.points_signed_fa}}</strong></td>
+              <td role="cell"><span>{{row.balance_after_fa}}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+</main>

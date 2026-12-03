@@ -1,0 +1,65 @@
+<!-- صفحه جزئیات سفارش — بازسازی رندرشده از apps/bazarin/src/pages/OrderDetailPage.vue
+     ریشه <main>؛ ZagCard با stateهای loading/error/empty/data -->
+<main class="bz-page" data-testid="page-order-detail">
+  <article class="zag-card zag-card--data">
+    <header class="zag-card__header"><h2 class="zag-card__title">سفارش {{order.id}}</h2></header>
+    <div class="zag-card__body">
+      <!-- حالت خطا (اسلات error): پیام + «تلاش دوباره» (اگر retryable) + «بازگشت به سفارش‌ها» (primary)
+           حالت خالی (اسلات empty): «اطلاعات سفارش در دسترس نیست.» + «بازگشت به سفارش‌ها» -->
+      <div class="bz-stack">
+
+        <!-- تایم‌لاین وضعیت (برای سفارش لغوشده به‌جای آن بج «لغوشده» danger + متن «این سفارش لغو شده است.» می‌آید) -->
+        <div class="bz-order-timeline" data-testid="order-timeline">
+          <!-- چهار گام: ثبت‌شده / در حال آماده‌سازی / ارسال‌شده / تحویل‌شده؛ گام‌های تا وضعیت فعلی رنگ وضعیت خود را دارند، بقیه neutral -->
+          <div class="bz-order-timeline__step"><span class="zag-badge zag-badge--primary" role="status">ثبت‌شده</span></div>
+          <div class="bz-order-timeline__step"><span class="zag-badge zag-badge--warning" role="status">در حال آماده‌سازی</span></div>
+          <div class="bz-order-timeline__step"><span class="zag-badge zag-badge--neutral" role="status">ارسال‌شده</span></div>
+          <div class="bz-order-timeline__step"><span class="zag-badge zag-badge--neutral" role="status">تحویل‌شده</span></div>
+        </div>
+
+        <!-- اقلام سفارش -->
+        <div class="zag-table-wrapper">
+          <table class="zag-table" role="table" aria-label="اقلام سفارش">
+            <thead>
+              <tr role="row">
+                <th scope="col" role="columnheader">کالا</th>
+                <th scope="col" role="columnheader">تعداد</th>
+                <th scope="col" role="columnheader">قیمت زمان افزودن</th>
+                <th scope="col" role="columnheader">جمع جزء</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- تکرار برای هر قلم سفارش (row-key: productId) -->
+              <tr class="zag-table__row" role="row" tabindex="0">
+                <td role="cell"><span>{{line.name}}</span></td>
+                <td role="cell"><span>{{line.quantity_fa}}</span></td>
+                <td role="cell"><span class="bz-price">{{line.price_formatted}}</span></td>
+                <td role="cell"><span class="bz-price">{{line.subtotal_formatted}}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bz-summary-total">
+          <span>جمع کل</span>
+          <span class="bz-price">{{order.total_formatted}}</span>
+        </div>
+
+        <dl class="bz-detail-list">
+          <div class="bz-detail-row"><dt>تاریخ ثبت</dt><dd>{{order.created_jalali}}</dd></div>
+          <div class="bz-detail-row"><dt>آدرس</dt><dd>{{order.address_label}}</dd></div>
+          <div class="bz-detail-row"><dt>روش پرداخت</dt><dd>{{order.payment_label}}</dd></div>
+        </dl>
+
+        <!-- پیام سفارش دوباره (فقط وقتی بعضی اقلام ناموجود بوده‌اند):
+        <p class="bz-muted">کالاهای زیر ناموجودند و به سبد اضافه نشدند: {{unavailable_names}}</p> -->
+
+        <div class="bz-actions">
+          <button type="button" class="zag-button zag-button--primary"><span class="zag-button__content">سفارش دوباره</span></button>
+          <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">بازگشت به سفارش‌ها</span></button>
+          <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">بازگشت به کاتالوگ</span></button>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>

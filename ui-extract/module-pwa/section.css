@@ -1,0 +1,159 @@
+/* بخش ۱ — مبدأ: بلوک <style> درون‌خطی htdocs/anbaryar/pwa/offline.html — عیناً استخراج شده. */
+  @font-face { font-family: 'Vazirmatn'; src: url('../fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Vazirmatn'; src: url('../fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  :root {
+    --vx-bg: #f8f7fa;
+    --vx-surface: #ffffff;
+    --vx-border: #dbdade;
+    --vx-text: #4b465c;
+    --vx-muted: #6f6b7d;
+    --vx-primary: #685dd8;
+    --vx-primary-hover: #5a50c4;
+    --vx-warn-bg: #ffecd9;
+    --vx-warn-border: #ffd9b4;
+    --vx-warn-text: #66401b;
+    --vx-shadow: 0 0.25rem 1.125rem rgba(75, 70, 92, 0.1);
+  }
+  html[data-anbaryar-theme="dark"] {
+    color-scheme: dark;
+    --vx-bg: #25293c;
+    --vx-surface: #2f3349;
+    --vx-border: #434968;
+    --vx-text: #e4e6f4;
+    --vx-muted: #939bb8;
+    --vx-primary: #7367f0;
+    --vx-primary-hover: #685dd8;
+    --vx-warn-bg: rgba(255, 159, 67, 0.18);
+    --vx-warn-border: rgba(255, 159, 67, 0.45);
+    --vx-warn-text: #ffc58f;
+    --vx-shadow: 0 0.25rem 1.125rem rgba(15, 20, 34, 0.5);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-anbaryar-theme="light"]) {
+      color-scheme: dark;
+      --vx-bg: #25293c;
+      --vx-surface: #2f3349;
+      --vx-border: #434968;
+      --vx-text: #e4e6f4;
+      --vx-muted: #939bb8;
+      --vx-primary: #7367f0;
+      --vx-primary-hover: #685dd8;
+      --vx-warn-bg: rgba(255, 159, 67, 0.18);
+      --vx-warn-border: rgba(255, 159, 67, 0.45);
+      --vx-warn-text: #ffc58f;
+      --vx-shadow: 0 0.25rem 1.125rem rgba(15, 20, 34, 0.5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: clip; }
+  body { font-family: 'Vazirmatn', Tahoma, sans-serif; background: var(--vx-bg); color: var(--vx-text); text-align: center; line-height: 1.85; }
+  header { background: linear-gradient(135deg, #5a50c4 0%, #685dd8 55%, #7367f0 100%); color: #ffffff; padding: 34px 16px 26px; }
+  header img { width: 84px; height: 84px; border-radius: 18px; }
+  header h1 { margin: 12px 0 0; font-size: 22px; font-weight: 700; }
+  .banner { background: var(--vx-warn-bg); color: var(--vx-warn-text); border-bottom: 1px solid var(--vx-warn-border); font-weight: 700; padding: 10px 12px; }
+  main { max-width: 480px; margin: 24px auto; padding: 0 14px 36px; }
+  .card { background: var(--vx-surface); border: 1px solid var(--vx-border); border-radius: 12px; box-shadow: var(--vx-shadow); padding: 22px 18px; }
+  button { min-height: 48px; background: var(--vx-primary); color: #ffffff; border: 0; border-radius: 8px; padding: 10px 26px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(115, 103, 240, 0.36); }
+  button:hover { background: var(--vx-primary-hover); }
+  button:focus-visible { outline: 2px solid #7367f0; outline-offset: 2px; }
+  p.muted { color: var(--vx-muted); font-size: 13.5px; margin-bottom: 0; }
+  @media (max-width: 480px) { button { width: 100%; } }
+
+/* بخش ۲ — مبدأ: css/anbaryar-shell.css خط‌های ۱۰۱۰ تا ۱۱۰۶ (بخش ۹ پوسته): سبک عناصر تزریقی js/anbaryar-pwa.js (بنر آفلاین، نوار نصب، راهنمای iOS، تست). این بلوک روی صفحه‌های پنل اعمال می‌شود، نه روی offline.html. */
+#anbaryar-offline-banner {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 1090;
+    padding: 0.65rem 1rem;
+    text-align: center;
+    font-weight: 700;
+    background: var(--anbaryar-warning-bg);
+    border-bottom: 1px solid var(--anbaryar-warning-border);
+    color: var(--anbaryar-warning-text);
+}
+
+#anbaryar-offline-banner.anbaryar-show {
+    display: block;
+}
+
+#anbaryar-install-bar {
+    display: none;
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    left: 1rem;
+    max-width: 520px;
+    margin: 0 auto;
+    z-index: 1095;
+    padding: 0.875rem 1rem;
+    border-radius: var(--anbaryar-radius-lg);
+    background: var(--anbaryar-card-bg);
+    color: var(--anbaryar-text-strong);
+    border: 1px solid var(--anbaryar-primary-border);
+    box-shadow: var(--anbaryar-shadow-lg);
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+#anbaryar-install-bar.anbaryar-show {
+    display: flex;
+}
+
+#anbaryar-install-bar button {
+    min-height: 40px;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--anbaryar-radius);
+    border: 0;
+    background: var(--anbaryar-primary-dark);
+    color: #ffffff;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#anbaryar-install-bar button.anbaryar-later {
+    background: var(--anbaryar-surface-subtle);
+    color: var(--anbaryar-text-strong);
+}
+
+#anbaryar-ios-guide {
+    margin: 1rem auto 0;
+    padding: 0.875rem 1rem;
+    border-radius: var(--anbaryar-radius);
+    background: var(--anbaryar-primary-soft);
+    border: 1px solid var(--anbaryar-primary-border);
+    color: var(--anbaryar-text-strong);
+    font-size: 0.875rem;
+}
+
+#anbaryar-ios-guide .anbaryar-ios-close {
+    float: left;
+    border: 0;
+    background: transparent;
+    color: var(--anbaryar-text-strong);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+#anbaryar-toast {
+    display: none;
+    position: fixed;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    z-index: 1100;
+    padding: 0.75rem 1.125rem;
+    border-radius: var(--anbaryar-radius);
+    background: #2f3349;
+    color: #ffffff;
+    box-shadow: var(--anbaryar-shadow-lg);
+    font-size: 0.9rem;
+}
+
+#anbaryar-toast.anbaryar-show {
+    display: block;
+}
+
+/* ---------- ۹-ب. تاریخچه انبار (stock/history.php — وصله ۱٫۱، روشن و تیره) ---------- */
+body.page-anbaryar-stocklog h2 {

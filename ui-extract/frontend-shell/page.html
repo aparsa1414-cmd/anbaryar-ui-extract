@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!-- قاب پوسته بازارین — بازسازی رندرشده از packages/shell/src/components/AppShell.vue + HeaderBar.vue + SidebarMenu.vue
+     و apps/bazarin/src/App.vue (منوی واقعی بازارین). محتوای هر صفحه داخل {{page_content}} قرار می‌گیرد.
+     آیکون‌ها در سورس کامپوننت Icon.vue هستند (SVG درون‌خطی بر اساس نام)؛ اینجا با <svg data-icon="..."> مشخص شده‌اند. -->
+<html lang="fa" dir="rtl" data-zag-scheme="default" data-zag-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>{{page_title}} — بازارین</title>
+</head>
+<body>
+  <div class="zg-shell zg-shell--sticky-header" data-project="anbaryar" data-product="بازارین" data-zag-scheme="default" data-zag-theme="light" dir="rtl">
+
+    <!-- ===== هدر (HeaderBar.vue) ===== -->
+    <header class="zg-header">
+      <div class="zg-header__start">
+        <!-- فقط موبایل (max-width:1023px) دیده می‌شود -->
+        <button type="button" class="zg-icon-button zg-header__menu-button" aria-label="باز کردن منو">
+          <svg data-icon="menu" aria-hidden="true"></svg>
+        </button>
+
+        <div class="zg-header__default-logo">
+          <span class="zg-header__logo-mark">ز</span>
+          <span class="zg-header__logo-text">زاگرس</span>
+        </div>
+
+        <span class="zg-header__product">بازارین</span>
+        <span class="zg-header__page-title">{{page_title}}</span>
+      </div>
+
+      <form class="zg-header__search" role="search">
+        <svg data-icon="search" width="17" aria-hidden="true"></svg>
+        <input type="search" placeholder="جست‌وجو در کالاهای بازارین..." aria-label="جست‌وجو" value="{{search_query}}">
+      </form>
+
+      <div class="zg-header__actions">
+        <button type="button" class="zg-icon-button" aria-label="حالت تاریک">
+          <svg data-icon="moon" aria-hidden="true"></svg>
+        </button>
+        <button type="button" class="zg-icon-button zg-header__desktop-only" aria-label="نمایش تمام‌صفحه">
+          <svg data-icon="fullscreen" aria-hidden="true"></svg>
+        </button>
+        <button type="button" class="zg-icon-button zg-header__notification" aria-label="اعلان‌ها">
+          <svg data-icon="bell" aria-hidden="true"></svg>
+          <!-- فقط وقتی اعلان خوانده‌نشده هست: -->
+          <span class="zg-header__notification-count">{{unread_count_fa}}</span>
+        </button>
+
+        <!-- بلوک کاربر — فقط وقتی نشست فعال است (sessionUser)؛ مهمان این بلوک را نمی‌بیند -->
+        <div class="zg-user-menu">
+          <button type="button" class="zg-user-chip" aria-expanded="false" aria-haspopup="menu">
+            <!-- اگر avatarUrl بود: <img class="zg-user-chip__avatar" src="{{user.avatar_url}}" alt="{{user.name}}"> -->
+            <span class="zg-user-chip__avatar zg-user-chip__initials">{{user.initials}}</span>
+            <span class="zg-user-chip__content zg-header__desktop-only">
+              <strong>{{user.name}}</strong>
+              <small>{{user.role_or_organization}}</small>
+            </span>
+            <svg data-icon="chevron-down" width="16" class="zg-header__desktop-only" aria-hidden="true"></svg>
+          </button>
+
+          <!-- پاپ‌اور منوی کاربر — فقط در حالت باز (userOpen) رندر می‌شود -->
+          <div class="zg-user-menu__popover" role="menu" hidden>
+            <div class="zg-user-menu__summary">
+              <strong>{{user.name}}</strong>
+              <small>{{user.role}}</small>
+              <small>{{user.organization}}</small>
+            </div>
+            <button type="button" role="menuitem"><svg data-icon="user" width="17" aria-hidden="true"></svg> حساب کاربری</button>
+            <button type="button" role="menuitem"><svg data-icon="settings" width="17" aria-hidden="true"></svg> تنظیمات</button>
+            <button type="button" role="menuitem"><svg data-icon="logout" width="17" aria-hidden="true"></svg> خروج</button>
+          </div>
+        </div>
+
+        <div class="zg-header__more">
+          <button type="button" class="zg-icon-button" aria-label="گزینه‌های بیشتر" aria-expanded="false">
+            <svg data-icon="more-vertical" aria-hidden="true"></svg>
+          </button>
+          <!-- پاپ‌اور «بیشتر» — فقط در حالت باز -->
+          <div class="zg-header__more-popover" hidden>
+            <button type="button"><svg data-icon="fullscreen" width="17" aria-hidden="true"></svg> تمام‌صفحه</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- بک‌دراپ سایدبار موبایل — فقط وقتی سایدبار موبایل باز است -->
+    <!-- <div class="zg-shell__backdrop" aria-hidden="true"></div> -->
+
+    <!-- ===== سایدبار (SidebarMenu.vue) — منوی واقعی بازارین از App.vue ===== -->
+    <aside class="zg-sidebar" aria-label="منوی اصلی">
+      <div class="zg-sidebar__mobile-header">
+        <span class="zg-sidebar__mobile-title">منوی برنامه</span>
+        <button type="button" class="zg-icon-button" aria-label="بستن منو">
+          <svg data-icon="close" aria-hidden="true"></svg>
+        </button>
+      </div>
+
+      <div class="zg-sidebar__search">
+        <svg data-icon="search" width="18" aria-hidden="true"></svg>
+        <input type="search" placeholder="جست‌وجو در منو" aria-label="جست‌وجو در منو">
+      </div>
+
+      <nav class="zg-sidebar__nav">
+        <section class="zg-sidebar__group">
+          <button type="button" class="zg-sidebar__group-button" aria-expanded="true">
+            <span class="zg-sidebar__group-label">
+              <svg data-icon="home" width="17" aria-hidden="true"></svg>
+              <span>پرتال بازارین</span>
+            </span>
+            <svg data-icon="chevron-up" width="16" aria-hidden="true"></svg>
+          </button>
+
+          <div class="zg-sidebar__items">
+            <!-- آیتم جاری کلاس zg-sidebar__item--active و aria-current="page" می‌گیرد.
+                 آیتم فعال از روی مسیر محاسبه می‌شود: product ← catalog ، ‏order ← orders ، بقیه هم‌نام مسیر. -->
+            <a class="zg-sidebar__item zg-sidebar__item--active" href="#/home" aria-current="page">
+              <svg data-icon="home" width="19" aria-hidden="true"></svg>
+              <span class="zg-sidebar__item-text">خانه</span>
+            </a>
+            <a class="zg-sidebar__item" href="#/catalog">
+              <svg data-icon="products" width="19" aria-hidden="true"></svg>
+              <span class="zg-sidebar__item-text">کاتالوگ کالاها</span>
+            </a>
+            <a class="zg-sidebar__item" href="#/cart">
+              <svg data-icon="cart" width="19" aria-hidden="true"></svg>
+              <span class="zg-sidebar__item-text">سبد خرید</span>
+              <!-- بج فقط وقتی تعداد > ۰ است: -->
+              <span class="zg-sidebar__badge" aria-label="تعداد {{cart_count_fa}}">{{cart_count_fa}}</span>
+            </a>
+            <a class="zg-sidebar__item" href="#/wishlist">
+              <svg data-icon="file" width="19" aria-hidden="true"></svg>
+              <span class="zg-sidebar__item-text">علاقه‌مندی‌ها</span>
+              <span class="zg-sidebar__badge" aria-label="تعداد {{wishlist_count_fa}}">{{wishlist_count_fa}}</span>
+            </a>
+            <a class="zg-sidebar__item" href="#/addresses">
+              <svg data-icon="home" width="19" aria-hidden="true"></svg>
+              <span class="zg-sidebar__item-text">دفترچه آدرس</span>
+            </a>
+            <a class="zg-sidebar__item" href="#/notifications">
+              <svg data-icon="bell" width="19" aria-hidden="true"></svg>
+              <span class="zg-sidebar__item-text">اعلان‌ها</span>
+              <span class="zg-sidebar__badge" aria-label="تعداد {{unread_count_fa}}">{{unread_count_fa}}</span>
+            </a>
+            <a class="zg-sidebar__item" href="#/club">
+              <svg data-icon="customers" width="19" aria-hidden="true"></svg>
+              <span class="zg-sidebar__item-text">باشگاه مشتریان</span>
+            </a>
+            <a class="zg-sidebar__item" href="#/checkout">
+              <svg data-icon="orders" width="19" aria-hidden="true"></svg>
+              <span class="zg-sidebar__item-text">تسویه سفارش</span>
+            </a>
+            <a class="zg-sidebar__item" href="#/orders">
+              <svg data-icon="file" width="19" aria-hidden="true"></svg>
+              <span class="zg-sidebar__item-text">سفارش‌ها</span>
+            </a>
+            <!-- وقتی مهمان است به‌جای «حساب کاربری»، «ورود به حساب» (href=#/login، آیکون user) می‌آید -->
+            <a class="zg-sidebar__item" href="#/profile">
+              <svg data-icon="user" width="19" aria-hidden="true"></svg>
+              <span class="zg-sidebar__item-text">حساب کاربری</span>
+            </a>
+            <a class="zg-sidebar__item" href="#/settings">
+              <svg data-icon="settings" width="19" aria-hidden="true"></svg>
+              <span class="zg-sidebar__item-text">تنظیمات</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- حالت خالی جست‌وجوی منو (وقتی هیچ آیتمی با جست‌وجو نخورد):
+        <div class="zg-sidebar__empty">
+          <svg data-icon="search" width="22" aria-hidden="true"></svg>
+          <span>موردی پیدا نشد</span>
+        </div> -->
+      </nav>
+    </aside>
+
+    <!-- ===== بدنه اصلی ===== -->
+    <main class="zg-shell__main">
+      <div class="zg-shell__page-header">
+        <div class="zg-shell__title-wrapper">
+          <h1>{{page_title}}</h1>
+        </div>
+        <!-- اسلات breadcrumb (در بازارین استفاده نشده) -->
+      </div>
+
+      <div class="zg-shell__content">
+        {{page_content}}
+      </div>
+    </main>
+
+    <!-- پاپ‌اور اعلان‌های هدر — فقط در حالت باز (notificationsOpen) رندر می‌شود -->
+    <aside class="zg-notifications-popover" aria-label="اعلان‌ها" hidden>
+      <div class="zg-notifications-popover__header">
+        <strong>اعلان‌ها</strong>
+        <button type="button" class="zg-icon-button" aria-label="بستن اعلان‌ها">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <!-- حالت خالی:
+      <div class="zg-notifications-popover__empty"><span>اعلان جدیدی ندارید</span></div> -->
+      <!-- تکرار برای هر اعلان؛ خوانده‌نشده کلاس zg-notification--unread می‌گیرد -->
+      <a class="zg-notification zg-notification--unread" href="{{notification.href}}">
+        <span class="zg-notification__dot"></span>
+        <span>
+          <strong>{{notification.title}}</strong>
+          <small>{{notification.description}}</small>
+        </span>
+      </a>
+    </aside>
+
+    <div id="zagros-toast-host" class="zg-shell__toast-host"></div>
+  </div>
+</body>
+</html>

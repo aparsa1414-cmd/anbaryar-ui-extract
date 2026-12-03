@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!--
+  بسته استخراج UI — مشتریان (هسته دولیبار)
+  ============================================================================
+  این بخش صفحه اختصاصی ماژول ندارد: کارت و فهرست مشتری/طرف‌حساب، صفحه‌های هسته
+  دولیبارند (htdocs/societe/card.php و htdocs/societe/list.php) که داخل قاب
+  llxHeader رندر می‌شوند و لایه دیداری‌شان = تم هسته + پوسته
+  css/anbaryar-shell.css (گزیده در section.css همین بسته).
+  پیوند ماژول با مشتری: صفحه‌های اعتبار ماژول (بسته module-credit) با پارامتر
+  socid روی همین مشتری‌ها کار می‌کنند و از کارت مشتری به آن‌ها می‌رسند.
+  قاب کامل عین بسته پایلوت داشبورد است؛ اینجا اسکلت فشرده قاب و بدنه هسته آمده.
+  ردیف‌های مشخصات کارت با جای‌نگهدار عمومی‌اند؛ فهرست دقیق فیلدها را هسته بر
+  اساس پیکربندی و فیلدهای اضافی می‌سازد.
+-->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>{{page_title}}</title>
+<!-- سبک‌ها: تم هسته دولیبار + <style id="anbaryar-theme-tokens"> (قلاب addHtmlHeader ماژول) + css/anbaryar-shell.css -->
+</head>
+<body>
+<div id="id-container">
+
+  <!-- ===== قاب: نوبار بالا ===== -->
+  <header id="id-top" class="side-nav-vert">
+    <ul class="tmenu">
+      <li class="tmenu">{{top_menu_item}}</li>
+      <li class="tmenusel">{{top_menu_item_active}}</li>
+    </ul>
+    <div class="login_block">
+      <span class="anbaryar-vx-nav-tools"><!-- دکمه موبایل و سوئیچر دارک‌مود؛ تزریق JS پوسته --></span>
+      <span>{{dolibarr_version}}</span>
+      <a href="{{url_user_card}}">{{user_login}}</a>
+      <a href="{{url_logout}}">{{label_logout}}</a>
+    </div>
+  </header>
+
+  <!-- ===== قاب: سایدبار ===== -->
+  <div class="side-nav">
+    <div id="id-left">
+      <div class="anbaryar-vx-brand"><!-- برند پوسته؛ تزریق JS --></div>
+      <div class="blockvmenusearch">
+        <form method="post" action="{{search_action}}">
+          <input type="text" name="search_menu" placeholder="{{search_placeholder}}">
+        </form>
+      </div>
+      <div class="vmenu">
+        <div class="blockvmenu"><div class="menu_titre"><a class="vsmenu" href="{{url_menu_item}}">{{menu_item_label}}</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== محتوای اصلی ===== -->
+  <div id="id-right">
+    <div class="fiche">
+
+      <!-- ================================================================
+           صفحه ۱ از ۲ — فهرست مشتریان: htdocs/societe/list.php (هسته)
+           ================================================================ -->
+      <section data-core-page="thirdparty-list">
+        <div class="titre">{{list_title}}</div>
+
+        <form method="post" action="{{list_action}}">
+          <input type="hidden" name="token" value="{{csrf_token}}">
+          <input type="hidden" name="action" value="{{list_form_action}}">
+          <table class="liste centpercent">
+            <tr class="liste_titre">
+              <th>{{column_label}}</th>
+            </tr>
+            <tr class="liste_titre_filter">
+              <td><input type="text" class="flat" name="{{filter_field_name}}" value="{{filter_value}}"></td>
+            </tr>
+            <!-- ردیف داده؛ به‌ازای هر مشتری تکرار می‌شود -->
+            <tr class="oddeven">
+              <td><a href="{{url_thirdparty_card}}">{{customer_name}}</a></td>
+              <td>{{customer_code}}</td>
+              <td><span class="badge badge-status{{status_code}}">{{status_label}}</span></td>
+            </tr>
+            <!-- حالت خالی: هسته ردیف «رکوردی نیست» می‌گذارد -->
+          </table>
+          <div class="pagination">{{pagination}}</div>
+        </form>
+      </section>
+
+      <!-- ================================================================
+           صفحه ۲ از ۲ — کارت مشتری: htdocs/societe/card.php (هسته)
+           ================================================================ -->
+      <section data-core-page="thirdparty-card">
+        <div class="tabs">
+          <a class="tab" href="{{url_tab_card}}">{{tab_card_label}}</a>
+          <a class="tab" href="{{url_tab}}">{{tab_label}}</a>
+        </div>
+
+        <div class="tabBar">
+          <div class="arearef">
+            <div class="refid">{{customer_name}}</div>
+            <div class="refidno">{{customer_code}}</div>
+            <span class="badge badge-status{{status_code}}">{{status_label}}</span>
+          </div>
+
+          <div class="fichecenter">
+            <div class="fichehalfleft">
+              <table class="border centpercent">
+                <!-- ردیف مشخصات؛ به‌ازای هر فیلد کارت تکرار می‌شود (هسته + فیلدهای اضافی) -->
+                <tr>
+                  <td class="titlefield">{{field_label}}</td>
+                  <td>{{field_value}}</td>
+                </tr>
+              </table>
+            </div>
+            <div class="fichehalfright">
+              <table class="border centpercent">
+                <tr>
+                  <td class="titlefield">{{field_label}}</td>
+                  <td>{{field_value}}</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="tabsAction">
+            <a class="butAction" href="{{url_action}}">{{action_label}}</a>
+            <a class="butActionDelete" href="{{url_delete_action}}">{{delete_label}}</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div id="id-footer">{{dolibarr_footer}}</div>
+</div>
+</body>
+</html>

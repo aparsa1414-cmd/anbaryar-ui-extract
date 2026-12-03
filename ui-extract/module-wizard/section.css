@@ -1,0 +1,407 @@
+/* ============================================================================
+ * بسته استخراج UI — module-wizard / section.css
+ * ----------------------------------------------------------------------------
+ * بلوک ۱ (کل فایل زیر): htdocs/anbaryar/wizard/wizard.css — خط‌های ۱ تا ۳۶۵
+ *   (کل فایل، عیناً؛ CSS اختصاصی ویزارد است و هیچ صفحه دیگری از آن استفاده
+ *   نمی‌کند). سربرگ خود فایل هم حفظ شده است.
+ * بلوک ۲ (انتهای فایل): سبک‌های درون‌خطی (style="...") صفحه‌های
+ *   wizard/index.php و wizard/install-service.php که در wizard.css نیستند.
+ * ========================================================================== */
+
+/* انباریار — شیوه‌نامه ویزارد وب نصب (فاز ۴ VUEXY-EXACT، روشن و دارک‌مود)
+ * توکن‌های دقیق قالب ویکسی (primary #7367F0، دکمه AA #685DD8، دارک‌مود #25293C/#2F3349)
+ * وزیرمتن خودمیزبان (صفر وابستگی خارجی — نت ملی)، RTL، بدون سرریز افقی در ۳۹۰px. */
+@font-face { font-family: 'Vazirmatn'; src: url('../fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Vazirmatn'; src: url('../fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Vazirmatn'; src: url('../fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Vazirmatn'; src: url('../fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+
+:root {
+    --wz-primary: #685dd8;
+    --wz-primary-brand: #7367f0;
+    --wz-primary-hover: #5a50c4;
+    --wz-primary-deep: #2e2960;
+    --wz-primary-soft: #f4f3fe;
+    --wz-primary-light: #eae8fd;
+    --wz-primary-border: #c7c2f9;
+    --wz-amber: #ff9f43;
+    --wz-amber-bg: #ffecd9;
+    --wz-amber-border: #ffd9b4;
+    --wz-amber-text: #66401b;
+    --wz-bg: #f8f7fa;
+    --wz-surface: #ffffff;
+    --wz-surface-subtle: #f3f2f7;
+    --wz-input-bg: #ffffff;
+    --wz-border: #dbdade;
+    --wz-border-strong: #c9c8ce;
+    --wz-text: #6f6b7d;
+    --wz-heading: #4b465c;
+    --wz-text-secondary: #5d596c;
+    --wz-text-muted: #6f6b7d;
+    --wz-ok-bg: #d4f4e2;
+    --wz-ok-border: #a9e9c5;
+    --wz-ok-text: #10502c;
+    --wz-err-bg: #fbdddd;
+    --wz-err-border: #f7bbbb;
+    --wz-err-text: #5e2222;
+    --wz-info-bg: #ccf5fa;
+    --wz-info-border: #99ecf6;
+    --wz-info-text: #00535d;
+    --wz-code-bg: #25293c;
+    --wz-code-text: #e4e6f4;
+    --wz-shadow-xs: 0 0.125rem 0.25rem rgba(165, 163, 174, 0.3);
+    --wz-shadow: 0 0.25rem 1.125rem rgba(75, 70, 92, 0.1);
+}
+
+html[data-anbaryar-theme="dark"] {
+    color-scheme: dark;
+    --wz-primary: #7367f0;
+    --wz-primary-brand: #7367f0;
+    --wz-primary-hover: #685dd8;
+    --wz-primary-deep: #dcd9fb;
+    --wz-primary-soft: rgba(115, 103, 240, 0.16);
+    --wz-primary-light: rgba(115, 103, 240, 0.24);
+    --wz-primary-border: rgba(115, 103, 240, 0.45);
+    --wz-amber-bg: rgba(255, 159, 67, 0.18);
+    --wz-amber-border: rgba(255, 159, 67, 0.45);
+    --wz-amber-text: #ffc58f;
+    --wz-bg: #25293c;
+    --wz-surface: #2f3349;
+    --wz-surface-subtle: #282c42;
+    --wz-input-bg: #25293c;
+    --wz-border: #434968;
+    --wz-border-strong: #535a7e;
+    --wz-text: #b6bee3;
+    --wz-heading: #e4e6f4;
+    --wz-text-secondary: #cfd3ec;
+    --wz-text-muted: #939bb8;
+    --wz-ok-bg: rgba(40, 199, 111, 0.2);
+    --wz-ok-border: rgba(40, 199, 111, 0.45);
+    --wz-ok-text: #74e8a8;
+    --wz-err-bg: rgba(234, 84, 85, 0.2);
+    --wz-err-border: rgba(234, 84, 85, 0.45);
+    --wz-err-text: #ff9c9d;
+    --wz-info-bg: rgba(0, 207, 232, 0.2);
+    --wz-info-border: rgba(0, 207, 232, 0.45);
+    --wz-info-text: #7de9f7;
+    --wz-code-bg: #1e2133;
+    --wz-code-text: #e4e6f4;
+    --wz-shadow-xs: 0 0.125rem 0.25rem rgba(15, 20, 34, 0.45);
+    --wz-shadow: 0 0.25rem 1.125rem rgba(15, 20, 34, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-anbaryar-theme="light"]) {
+        color-scheme: dark;
+        --wz-primary: #7367f0;
+        --wz-primary-brand: #7367f0;
+        --wz-primary-hover: #685dd8;
+        --wz-primary-deep: #dcd9fb;
+        --wz-primary-soft: rgba(115, 103, 240, 0.16);
+        --wz-primary-light: rgba(115, 103, 240, 0.24);
+        --wz-primary-border: rgba(115, 103, 240, 0.45);
+        --wz-amber-bg: rgba(255, 159, 67, 0.18);
+        --wz-amber-border: rgba(255, 159, 67, 0.45);
+        --wz-amber-text: #ffc58f;
+        --wz-bg: #25293c;
+        --wz-surface: #2f3349;
+        --wz-surface-subtle: #282c42;
+        --wz-input-bg: #25293c;
+        --wz-border: #434968;
+        --wz-border-strong: #535a7e;
+        --wz-text: #b6bee3;
+        --wz-heading: #e4e6f4;
+        --wz-text-secondary: #cfd3ec;
+        --wz-text-muted: #939bb8;
+        --wz-ok-bg: rgba(40, 199, 111, 0.2);
+        --wz-ok-border: rgba(40, 199, 111, 0.45);
+        --wz-ok-text: #74e8a8;
+        --wz-err-bg: rgba(234, 84, 85, 0.2);
+        --wz-err-border: rgba(234, 84, 85, 0.45);
+        --wz-err-text: #ff9c9d;
+        --wz-info-bg: rgba(0, 207, 232, 0.2);
+        --wz-info-border: rgba(0, 207, 232, 0.45);
+        --wz-info-text: #7de9f7;
+        --wz-code-bg: #1e2133;
+        --wz-code-text: #e4e6f4;
+        --wz-shadow-xs: 0 0.125rem 0.25rem rgba(15, 20, 34, 0.45);
+        --wz-shadow: 0 0.25rem 1.125rem rgba(15, 20, 34, 0.5);
+    }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: clip; }
+body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: var(--wz-bg);
+    color: var(--wz-text);
+    line-height: 1.8;
+    font-size: 15px;
+    direction: rtl;
+    font-variant-numeric: tabular-nums;
+}
+
+a:not(.btn) {
+    color: var(--wz-primary-deep);
+    text-decoration: none;
+}
+a:not(.btn):hover, a:not(.btn):focus {
+    text-decoration: underline;
+}
+
+.wizard-wrap { max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+.wizard-header { text-align: center; margin-bottom: 20px; }
+.wizard-header h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; color: var(--wz-heading); }
+.lead { margin: 0; color: var(--wz-text-secondary); font-size: 15px; }
+
+/* گام‌شمار ویکسی */
+.steps {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--wz-surface);
+    border: 1px solid var(--wz-border);
+    border-radius: 10px;
+    box-shadow: var(--wz-shadow-xs);
+}
+.steps li {
+    flex: 1 1 120px;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--wz-text-muted);
+    background: var(--wz-surface-subtle);
+}
+.steps li.current { background: var(--wz-primary); color: #ffffff; box-shadow: 0 2px 6px rgba(115, 103, 240, 0.4); }
+.steps li.done { background: var(--wz-ok-bg); color: var(--wz-ok-text); border: 1px solid var(--wz-ok-border); }
+
+.card {
+    background: var(--wz-surface);
+    border: 1px solid var(--wz-border);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: var(--wz-shadow);
+    margin-bottom: 18px;
+}
+.card h2, .card h3 { margin-top: 0; color: var(--wz-heading); }
+
+.card table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.card table td {
+    border-bottom: 1px solid var(--wz-border);
+    overflow-wrap: anywhere;
+}
+
+/* هشدارها */
+.alert {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--wz-border);
+    margin: 12px 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+.alert-ok { background: var(--wz-ok-bg); border-color: var(--wz-ok-border); color: var(--wz-ok-text); }
+.alert-warn { background: var(--wz-amber-bg); border-color: var(--wz-amber-border); color: var(--wz-amber-text); }
+.alert-error { background: var(--wz-err-bg); border-color: var(--wz-err-border); color: var(--wz-err-text); }
+.alert-info { background: var(--wz-info-bg); border-color: var(--wz-info-border); color: var(--wz-info-text); }
+
+/* فهرست بررسی پیش‌نیازها */
+.check-list { list-style: none; margin: 14px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--wz-surface-subtle);
+    border: 1px solid var(--wz-border);
+}
+.check-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 13px;
+}
+.check-mark.ok { background: var(--wz-ok-bg); color: var(--wz-ok-text); }
+.check-mark.warn { background: var(--wz-amber-bg); color: var(--wz-amber-text); }
+.check-mark.fail { background: var(--wz-err-bg); color: var(--wz-err-text); }
+.check-body { flex: 1 1 auto; min-width: 0; }
+
+.check-body strong {
+    color: var(--wz-heading);
+}
+.fix { font-size: 13px; color: var(--wz-text-secondary); margin-top: 4px; }
+
+/* کارت‌های انتخاب ویرایش */
+.edition-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.edition-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--wz-border);
+    background: var(--wz-surface-subtle);
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+.edition-card-block { display: block; margin-top: 14px; }
+.edition-card:hover, .edition-card:focus-within { border-color: var(--wz-primary-brand); background: var(--wz-primary-soft); }
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--wz-primary-brand);
+}
+.modules { font-size: 13px; color: var(--wz-text-muted); }
+
+/* فرم‌ها و دکمه‌ها */
+.field { margin-bottom: 14px; }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field label { display: block; font-size: 13.5px; font-weight: 600; color: var(--wz-heading); margin-bottom: 6px; }
+.field input, .field select, .field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--wz-heading);
+    background: var(--wz-input-bg);
+    border: 1px solid var(--wz-border-strong);
+    border-radius: 8px;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--wz-primary-brand);
+    box-shadow: 0 0 0 3px var(--wz-primary-light);
+}
+.hint { font-size: 12.5px; color: var(--wz-text-muted); margin-top: 4px; }
+
+.actions, .done-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+.btn-primary {
+    background: var(--wz-primary);
+    border-color: var(--wz-primary);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(115, 103, 240, 0.36);
+}
+.btn-primary:hover { background: var(--wz-primary-hover); border-color: var(--wz-primary-hover); color: #ffffff; }
+.btn-secondary {
+    background: var(--wz-surface);
+    border-color: var(--wz-border-strong);
+    color: var(--wz-heading);
+}
+.btn-secondary:hover { background: var(--wz-primary-soft); border-color: var(--wz-primary-border); color: var(--wz-primary-deep); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.code-box, .log-box {
+    background: var(--wz-code-bg);
+    color: var(--wz-code-text);
+    border: 1px solid var(--wz-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: monospace;
+    font-size: 13px;
+    direction: ltr;
+    text-align: left;
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+p code, li code {
+    background: var(--wz-code-bg);
+    color: var(--wz-code-text);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    direction: ltr;
+    display: inline-block;
+}
+details {
+    background: var(--wz-surface-subtle);
+    border: 1px solid var(--wz-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 14px 0;
+}
+summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--wz-heading);
+}
+
+.wizard-footer { text-align: center; margin-top: 24px; font-size: 13px; color: var(--wz-text-muted); }
+
+:focus-visible { outline: 2px solid var(--wz-primary-brand); outline-offset: 2px; }
+
+html[data-anbaryar-theme="dark"] [style*="#93909e"] {
+    color: var(--wz-text-muted) !important;
+}
+
+@media (max-width: 640px) {
+    .wizard-wrap { padding: 14px 10px 36px; }
+    .card { padding: 16px; }
+    .edition-cards, .field-row { grid-template-columns: 1fr; }
+    .actions .btn, .done-links .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+/* ============================================================================
+ * بلوک ۲ — سبک‌های درون‌خطی صفحه‌ها (در wizard.css نیستند؛ عین سورس)
+ * مبدأ: wizard/index.php و wizard/install-service.php — صفت style روی عناصر
+ * ========================================================================== */
+
+/* index.php گام ۱ — پاراگراف پیوند خدمت نصب زیر فرم:
+   <p style="margin-top:16px;font-size:13px;color:#93909e;"> */
+/* index.php گام ۲ — ردیف دکمه بررسی اتصال:
+   <div class="actions" style="margin-top:4px;"> */
+/* index.php گام ۲ — ظرف نتیجه بررسی اتصال (با JS پر می‌شود):
+   <div id="db-check-result" style="margin-top:12px;"> */
+/* index.php گام ۳ — فیلد دامنه لایسنس:
+   <div class="field" style="margin-top:16px;"> */
+/* index.php گام ۴ — جدول خلاصه نصب:
+   <table style="width:100%;border-collapse:collapse;font-size:14px;">
+   سلول برچسب: style="padding:6px 0;color:#93909e;"
+   سلول مقدار ویرایش: style="padding:6px 0;font-weight:700;"
+   بقیه سلول‌های مقدار: style="padding:6px 0;" */
+/* index.php گام ۴ — نشانگر پیشرفت نصب (با JS نمایش داده می‌شود):
+   <div id="anbaryar-wizard-install-progress" class="alert alert-info"
+        style="display:none;" role="status"> */
+/* index.php گام ۴ موفق — یادداشت زیر دستور کرون:
+   <p style="font-size:13px;color:#93909e;margin-top:8px;"> */
+/* index.php گام ۴ ناموفق — پاراگراف راهنمای تلاش دوباره:
+   <p style="margin-top:16px;"> */
+/* install-service.php موفق — شماره پیگیری:
+   <p style="font-size:20px;font-weight:700;"> */
+/* install-service.php موفق — جعبه پیام آماده (جهت و تراز برعکس .code-box):
+   <div class="code-box" style="direction:rtl;text-align:right;"> */
+/* نکته: قاعده html[data-anbaryar-theme="dark"] [style*="#93909e"] در خود
+   wizard.css (بلوک ۱) رنگ #93909e درون‌خطی را در دارک‌مود خنثی می‌کند. */

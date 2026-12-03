@@ -1,0 +1,150 @@
+<!-- صفحه تسویه بازارین — بازسازی رندرشده از apps/bazarin/src/pages/CheckoutPage.vue
+     سه نمای ناسازگار: ۱) بنر ثابت گیت اعتبار (همیشه بالای صفحه)، ۲) کارت فرم تسویه، ۳) کارت تأیید پس از ثبت سفارش -->
+<section class="bz-page" data-testid="page-checkout">
+
+  <!-- بنر ثابت گیت اعتبار نمایشی — همیشه نمایش داده می‌شود -->
+  <div class="bz-banner" role="status" data-testid="credit-gate-banner">
+    <div class="bz-banner__content">
+      <strong>گیت اعتبار نمایشی (Credit Gate Placeholder)</strong>
+      <p class="bz-muted">بررسی سقف اعتبار خریدار در این مرحله صرفاً یک بنر نمایشی ثابت است و هیچ اتصال یا اعتبارسنجی سروری انجام نمی‌شود.</p>
+    </div>
+    <span class="zag-badge zag-badge--warning" role="status">حالت نمایشی ثابت</span>
+  </div>
+
+  <!-- ===== نمای فرم تسویه ===== -->
+  <article class="zag-card zag-card--data">
+    <header class="zag-card__header">
+      <div class="bz-catalog-header">
+        <div class="bz-catalog-header__title-group">
+          <h2 class="bz-catalog-header__title">تسویه سفارش</h2>
+        </div>
+        <span class="zag-badge zag-badge--neutral" role="status" data-testid="checkout-updated-date">به‌روزرسانی: {{today_jalali}}</span>
+      </div>
+    </header>
+    <div class="zag-card__body">
+      <!-- حالت خالی: سبد خالی است؛ برای تسویه اول کالا اضافه کنید. + دکمه «مشاهده کاتالوگ» (data-testid=checkout-empty)
+           حالت خطا: پیام خطا + «تلاش دوباره» / «بازگشت به سبد خرید» / «بازگشت به کاتالوگ» -->
+      <div class="bz-stack" data-testid="checkout-form">
+
+        <!-- خلاصه اقلام -->
+        <dl class="bz-detail-list" data-testid="checkout-summary-list">
+          <!-- تکرار برای هر قلم سبد -->
+          <div class="bz-detail-row" data-testid="checkout-item-{{item.product_id}}">
+            <dt class="bz-stack bz-stack--tight">
+              <span>{{item.name}}</span>
+              <span class="bz-muted">{{item.quantity_fa}} × {{item.price_at_addition_formatted}} (قیمت زمان افزودن)</span>
+              <!-- فقط هنگام تغییر قیمت: -->
+              <span class="bz-muted bz-price-diff" data-testid="checkout-current-price-{{item.product_id}}">قیمت فعلی کالا: {{item.current_price_formatted}}</span>
+            </dt>
+            <dd class="bz-price" data-testid="checkout-subtotal-{{item.product_id}}">{{item.subtotal_formatted}}</dd>
+          </div>
+          <div class="bz-detail-row">
+            <dt>تعداد کل اقلام</dt>
+            <dd data-testid="checkout-total-count">{{total_count_fa}} قلم</dd>
+          </div>
+          <div class="bz-detail-row">
+            <dt>جمع کل (بر اساس قیمت زمان افزودن)</dt>
+            <dd class="bz-price" data-testid="checkout-total">{{total_formatted}}</dd>
+          </div>
+        </dl>
+
+        <!-- انتخاب آدرس تحویل -->
+        <fieldset class="bz-fieldset" data-testid="checkout-address-fieldset">
+          <legend>آدرس تحویل</legend>
+          <div class="bz-radio-list">
+            <!-- تکرار برای هر آدرس دفترچه؛ انتخاب‌شده کلاس bz-radio-option--selected -->
+            <label class="bz-radio-option bz-radio-option--selected">
+              <input type="radio" name="delivery-address" value="{{address.id}}" checked>
+              <span class="bz-radio-option__content">
+                <span class="bz-actions">
+                  <strong>{{address.title}} — {{address.city}}</strong>
+                  <span class="zag-badge zag-badge--primary" role="status">پیش‌فرض</span>
+                </span>
+                <span class="bz-muted">{{address.recipient}} ({{address.mobile_fa}}) — {{address.province}}، {{address.address}}</span>
+              </span>
+            </label>
+          </div>
+          <div class="bz-actions">
+            <button type="button" class="zag-button zag-button--ghost" data-testid="checkout-manage-addresses-button"><span class="zag-button__content">مدیریت آدرس‌ها</span></button>
+          </div>
+        </fieldset>
+
+        <!-- انتخاب روش پرداخت (نمایشی) -->
+        <fieldset class="bz-fieldset" data-testid="checkout-payment-fieldset">
+          <legend>روش پرداخت (نمایشی)</legend>
+          <div class="bz-radio-list">
+            <label class="bz-radio-option bz-radio-option--selected">
+              <input type="radio" name="payment-method" value="zarinpal" checked>
+              <span class="bz-radio-option__content">
+                <strong>زرین‌پال</strong>
+                <span class="bz-muted">درگاه پرداخت نمایشی زرین‌پال (بدون اتصال واقعی)</span>
+              </span>
+            </label>
+            <label class="bz-radio-option">
+              <input type="radio" name="payment-method" value="zibal">
+              <span class="bz-radio-option__content">
+                <strong>زیبال</strong>
+                <span class="bz-muted">درگاه پرداخت نمایشی زیبال (بدون اتصال واقعی)</span>
+              </span>
+            </label>
+            <label class="bz-radio-option">
+              <input type="radio" name="payment-method" value="sep">
+              <span class="bz-radio-option__content">
+                <strong>سپ</strong>
+                <span class="bz-muted">درگاه پرداخت نمایشی سپ (بدون اتصال واقعی)</span>
+              </span>
+            </label>
+            <label class="bz-radio-option">
+              <input type="radio" name="payment-method" value="test-simulator">
+              <span class="bz-radio-option__content">
+                <strong>شبیه‌ساز تست</strong>
+                <span class="bz-muted">شبیه‌ساز پرداخت آزمایشی محلی بدون شبکه</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="bz-muted">انتخاب آدرس از دفترچه محلی و انتخاب روش پرداخت در این نسخه نمایشی است؛ هیچ کلید پرداختی ذخیره نمی‌شود و هیچ ریدایرکت یا فراخوانی شبکه‌ای انجام نمی‌گیرد.</p>
+
+        <div class="bz-actions">
+          <button type="button" class="zag-button zag-button--primary" data-testid="checkout-submit-button"><span class="zag-button__content">ثبت سفارش</span></button>
+          <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">بازگشت به سبد خرید</span></button>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ===== نمای تأیید ثبت سفارش (پس از submit موفق؛ جای کارت فرم می‌آید) ===== -->
+  <article class="zag-card zag-card--data" data-testid="checkout-confirmation" hidden>
+    <header class="zag-card__header">
+      <div class="bz-catalog-header">
+        <div class="bz-catalog-header__title-group">
+          <h2 class="bz-catalog-header__title">تأیید ثبت سفارش نمونه</h2>
+        </div>
+        <span class="zag-badge zag-badge--neutral" role="status" data-testid="checkout-updated-date">به‌روزرسانی: {{today_jalali}}</span>
+      </div>
+    </header>
+    <div class="zag-card__body">
+      <div class="bz-stack">
+        <div class="bz-banner bz-banner--success" role="status">
+          <div class="bz-banner__content">
+            <strong>سفارش نمونه با موفقیت ثبت شد</strong>
+            <p class="bz-muted">این ثبت سفارش صرفاً نمایشی و درون‌حافظه‌ای است و هیچ درخواستی به سرور یا درگاه پرداخت ارسال نشد.</p>
+          </div>
+        </div>
+        <dl class="bz-detail-list">
+          <div class="bz-detail-row"><dt>شماره سفارش</dt><dd data-testid="confirmation-order-number">{{order.number}}</dd></div>
+          <div class="bz-detail-row"><dt>تاریخ ثبت</dt><dd data-testid="confirmation-order-date">{{order.created_jalali}}</dd></div>
+          <div class="bz-detail-row"><dt>تعداد کل اقلام</dt><dd>{{order.total_count_fa}} قلم</dd></div>
+          <div class="bz-detail-row"><dt>جمع کل</dt><dd class="bz-price" data-testid="confirmation-order-total">{{order.total_formatted}}</dd></div>
+          <div class="bz-detail-row"><dt>آدرس تحویل</dt><dd data-testid="confirmation-order-address">{{order.address_label}}</dd></div>
+          <div class="bz-detail-row"><dt>روش پرداخت</dt><dd data-testid="confirmation-order-payment">{{order.payment_label}}</dd></div>
+        </dl>
+        <div class="bz-actions">
+          <button type="button" class="zag-button zag-button--primary"><span class="zag-button__content">مشاهده سفارش‌ها</span></button>
+          <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">بازگشت به کاتالوگ</span></button>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>

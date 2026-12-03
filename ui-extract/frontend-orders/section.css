@@ -1,0 +1,43 @@
+/* بسته frontend-orders — استایل‌های مؤثر بر صفحه فهرست سفارش‌ها
+   مبدأ همه بلوک‌ها: apps/bazarin/src/style.css (OrdersPage.vue استایل scoped ندارد)
+   استایل ZagTable/ZagCard/ZagBadge: بسته frontend-shell، بخش C */
+
+.bz-page {
+  display: grid;
+  gap: var(--zag-space-6);
+  font-family: var(--zag-font-sans);
+  color: var(--zag-text-primary);
+}
+
+.bz-stack {
+  display: grid;
+  gap: var(--zag-space-4);
+}
+
+.bz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zag-space-2);
+}
+
+.bz-muted {
+  margin: var(--zag-space-0);
+  color: var(--zag-text-secondary);
+  font-size: var(--zag-font-size-sm);
+  line-height: var(--zag-line-height-normal);
+}
+
+.bz-price {
+  font-weight: var(--zag-font-weight-semibold);
+  color: var(--zag-text-primary);
+  white-space: nowrap;
+}
+
+.bz-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--zag-space-3);
+}

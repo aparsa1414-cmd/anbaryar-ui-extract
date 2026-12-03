@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  بسته استخراج UI — سبدهای رهاشده (بخش ادمین ماژول انباریار)
+  ----------------------------------------------------------------------------
+  مبدأ: شاخه p1/installer، سرشاخه 07fd7fed
+    - صفحه:  htdocs/anbaryar/admin/abandoned_carts.php (۵۰ خط)
+    - داده:  htdocs/anbaryar/admin/_abandoned_cart_view.php (۷۹ خط) — فقط
+             توابع داده (anbaryar_admin_abandoned_carts و
+             anbaryar_admin_cart_estimate)؛ هیچ HTMLای تولید نمی‌کند.
+    - قاب:   llxHeader('', 'سبدهای رهاشده') هسته دولیبار +
+             anbaryar_admin_tabs('abandoned') در admin/_anbaryar_admin.php
+             (توکن‌های تم + <style> درون‌خطی ناوبری + <nav>)؛ پایان llxFooter().
+  صفحه فقط‌خواندنی است: هیچ فرمی ندارد. کلاس‌ها و سبک‌های درون‌خطی عین سورس.
+  ============================================================================
+-->
+<html lang="fa" dir="rtl" data-anbaryar-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سبدهای رهاشده — انباریار</title>
+<link rel="stylesheet" href="section.css">
+</head>
+<body>
+
+<!-- ناوبری مدیریت انباریار — anbaryar_admin_tabs('abandoned')؛
+     این صفحه فقط برای $user->admin است، پس همه تب‌های شاخه admin رندر می‌شوند
+     و سه تب باشگاه هم (admin حق کامل دارد) -->
+<nav class="anbaryar-admin-nav" aria-label="ناوبری مدیریت انباریار">
+  <a href="/anbaryar/admin/health.php" class="anbaryar-admin-tab">سلامت سیستم</a>
+  <a href="/anbaryar/admin/backup.php" class="anbaryar-admin-tab">پشتیبان</a>
+  <a href="/anbaryar/admin/update.php" class="anbaryar-admin-tab">به‌روزرسانی</a>
+  <a href="/anbaryar/admin/changelog.php" class="anbaryar-admin-tab">تغییرات نسخه</a>
+  <a href="/anbaryar/admin/roles.php" class="anbaryar-admin-tab">نقش‌ها و روش ورود</a>
+  <a href="/anbaryar/admin/sms.php" class="anbaryar-admin-tab">پیامک‌ها</a>
+  <a href="/anbaryar/admin/appearance.php" class="anbaryar-admin-tab">ظاهر و رنگبندی</a>
+  <a href="/anbaryar/admin/sms-log.php" class="anbaryar-admin-tab">گزارش پیامک‌ها</a>
+  <a href="/anbaryar/admin/abandoned_carts.php" class="anbaryar-admin-tab is-active" aria-current="page">سبدهای رهاشده</a>
+  <a href="/anbaryar/admin/cart_reminder_settings.php" class="anbaryar-admin-tab">تنظیمات یادآوری سبد</a>
+  <a href="/anbaryar/credit/requests.php" class="anbaryar-admin-tab">اعتبار و مانده‌ها</a>
+  <a href="/anbaryar/admin/customer_club.php" class="anbaryar-admin-tab">تنظیمات باشگاه</a>
+  <a href="/anbaryar/admin/customer_club_list.php" class="anbaryar-admin-tab">فهرست باشگاه</a>
+  <a href="/anbaryar/admin/customer_club_adjust.php" class="anbaryar-admin-tab">تعدیل امتیاز</a>
+</nav>
+
+<!-- عنوان صفحه — load_fiche_titre('سبدهای رهاشده') -->
+<h1>سبدهای رهاشده</h1>
+
+<!-- دو پاراگراف توضیحی ثابت (خط‌های ۲۰–۲۱ سورس)؛ فقط عدد مهلت پویاست -->
+<p>سبدهای ذخیره‌شده قدیمی‌تر از {{delay_days_fa}} روز، بدون سفارش جدیدتر در پرتال. مبلغ برآورد فعلی است و ممکن است هنگام سفارش تغییر کند.</p>
+<p>وضعیت مربوط به آخرین تلاش برای همین نسخه سبد است؛ پذیرش ارائه‌دهنده به معنی تحویل به گوشی نیست. وضعیت تلاش‌های پیش از نصب این نسخه ثبت نشده است.</p>
+
+<!-- حالت خطا (شرطی: وقتی anbaryar_admin_abandoned_carts مقدار null بدهد):
+<p role="alert">خواندن سبدها ممکن نشد؛ پایگاه‌داده و نصب ماژول را بررسی کنید.</p>
+-->
+
+<!-- حالت خالی (شرطی: وقتی ردیفی در این صفحه نیست):
+<p>در این صفحه سبدی پیدا نشد.</p>
+-->
+
+<!-- حالت عادی: شبکه کارت‌ها؛ هر سبد یک <section> تکرارشونده (۲۵ در هر صفحه) -->
+<div style="display:grid;gap:1rem">
+<!-- کارت تکرارشونده به‌ازای هر سبد رهاشده -->
+<section class="anbaryar-card" style="min-width:0;overflow-wrap:anywhere;padding:1rem">
+<h3>{{customer_name}}</h3>
+<p>برآورد مبلغ: {{estimate_amount}}</p>
+<p>آخرین فعالیت: {{last_activity_jalali}}</p>
+<p>آخرین تلاش: {{attempt_label}}</p>
+<p>سابقه پیشین: {{previous_reminder_label}}</p></section>
+</div>
+
+<!-- صفحه‌بندی (شرطی بر اساس page و پرچم next؛ شماره صفحه با ارقام فارسی) -->
+<nav aria-label="صفحه‌بندی سبدها">
+<!-- فقط وقتی page>0: --> <a class="anbaryar-admin-tab" href="?page={{prev_page}}">صفحه پیشین</a>
+صفحه {{page_number_fa}}
+<!-- فقط وقتی سطر بیشتری هست: --> <a class="anbaryar-admin-tab" href="?page={{next_page}}">صفحه بعد</a>
+</nav>
+
+</body>
+</html>

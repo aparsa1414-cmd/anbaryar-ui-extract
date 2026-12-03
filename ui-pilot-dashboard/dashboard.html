@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  بسته پایلوت داشبورد انباریار — dashboard.html
+  ----------------------------------------------------------------------------
+  بازسازی ایستای صفحه «پیشخوان» ماژول انباریار، استخراج‌شده از سورس:
+    - بدنه:      htdocs/anbaryar/index.php  (شاخه p1/installer، سرشاخه 07fd7fed)
+    - قاب:       خروجی llxHeader()/llxFooter() هسته دولیبار (htdocs/main.inc.php)
+                 که با css/anbaryar-shell.css و js/anbaryar-shell.js پوسته ویکسی
+                 گرفته است؛ پیوند پوسته از راه ثابت MAIN_HTML_HEADER توسط
+                 نصب‌کننده (anbaryar-installer/lib/activate.php) افزوده می‌شود.
+    - توکن‌ها:   در اجرای واقعی به‌صورت <style id="anbaryar-theme-tokens"> درون‌خطی
+                 تزریق می‌شوند (قلاب addHtmlHeader)؛ در این بسته داخل dashboard.css اند.
+  قرارداد جای‌نگهدارها: هر مقدار پویا با {{...}} مشخص شده؛ نقشه کامل در SPEC.md.
+  کلاس‌ها، idها، نام‌ها و hrefها دقیقاً عین سورس‌اند. بلوک‌های شرطی PHP با
+  کامنت «شرطی» مشخص شده‌اند. حالت تیره: همین فایل با
+  data-anbaryar-theme="dark" روی <html>.
+  ============================================================================
+-->
+<html lang="fa" dir="rtl" data-anbaryar-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیشخوان — انباریار</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="mod-admin page-anbaryar-dashboard">
+
+<!-- ================= قاب پوسته: نوبار بالایی دولیبار (llxHeader) ================= -->
+<header id="id-top" class="side-nav-vert">
+  <div id="tmenu_tooltip" class="tmenu">
+    <div class="tmenudiv">
+      <ul class="tmenu">
+        <!-- آیتم‌های منوی بالایی هسته دولیبار؛ فقط «انباریار» مال این ماژول است -->
+        <li class="tmenu"><a class="tmenulabel" href="{{url_home}}">خانه</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_thirdparties}}">شخص‌سوم‌ها</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_products}}">محصولات</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_agenda}}">دستور کار</a></li>
+        <li class="tmenu tmenusel"><a class="tmenulabel" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">انباریار</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_tools}}">ابزارها</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="login_block usedropdown">
+    <!-- ابزارک‌های تزریق‌شده با js/anbaryar-shell.js: دکمه موبایل و سوئیچر دارک‌مود -->
+    <div class="anbaryar-vx-nav-tools">
+      <button type="button" class="anbaryar-vx-mobile-btn anbaryar-vx-icon-btn" aria-label="منو">{{icon_menu}}</button>
+      <button type="button" class="anbaryar-vx-icon-btn" id="anbaryar-theme-toggle" aria-label="تغییر تم روشن/تیره">{{icon_theme_toggle}}</button>
+    </div>
+    <div class="login_block_tools valignmiddle">
+      <span class="opacitymedium">{{dolibarr_version}}</span>
+      <a class="atoplogin valignmiddle" href="{{url_user_card}}">{{user_login}}</a>
+      <a accesskey="l" href="{{url_logout}}">{{icon_logout}}</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= قاب پوسته: بدنه (سایدبار + محتوا) ================= -->
+<div id="id-container" class="id-container">
+
+  <!-- سایدبار دولیبار (در RTL سمت راست دیده می‌شود) — منوی ماژول از
+       core/modules/modAnbaryar.class.php؛ بلوک برند و نشانه آیتم جاری
+       (anbaryar-current) با js/anbaryar-shell.js تزریق/نشانه‌گذاری می‌شوند -->
+  <div class="side-nav">
+    <div id="id-left">
+      <div class="anbaryar-vx-brand">
+        <a class="anbaryar-vx-brand-link" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">
+          <span class="anbaryar-vx-logo-mark">ا</span>
+          <span class="anbaryar-vx-brand-name">انباریار</span>
+        </a>
+        <button type="button" class="anbaryar-vx-pin" aria-label="جمع‌کردن منو">{{icon_pin}}</button>
+      </div>
+      <div class="blockvmenusearch">
+        <form method="post" action="{{search_action}}">
+          <input type="text" name="search_keyword" placeholder="جستجو">
+        </form>
+      </div>
+      <div class="vmenu">
+        <div class="blockvmenu blockvmenufirst">
+          <div class="menu_titre"><a class="vsmenu anbaryar-current" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">پیشخوان</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/new-invoice.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_invoice">فاکتور جدید</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/balance.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_balance">مانده مشتری</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/report.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report">گزارش سررسید و مانده</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/groups.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_groups">گروه‌های قیمت</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/requests.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_requests">درخواست‌های افزایش اعتبار</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/stock/history.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_stocklog">تاریخچه موجودی</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/reports/expiry.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_expiry">گزارش انقضای لات‌ها</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/reports/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_reports">گزارش‌ها</a></div>
+          <div class="menu_contenu">
+            <a class="vsmenu" href="/anbaryar/reports/inventory-value.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_invvalue">ارزش موجودی</a>
+            <a class="vsmenu" href="/anbaryar/reports/best-sellers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_bestsellers">پرفروش‌ترین‌ها</a>
+            <a class="vsmenu" href="/anbaryar/reports/slow-moving.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_slowmoving">کالاهای کم‌گردش</a>
+            <a class="vsmenu" href="/anbaryar/reports/profit.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_profit">سود کالا و مشتری</a>
+          </div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/stock/labels.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_labels">چاپ لیبل کالا</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/stock/low-stock.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_low_stock">کم‌موجودی‌ها</a></div>
+        </div>
+        <!-- آیتم‌های مدیریتی زیر فقط برای کاربر مدیر (admin) رندر می‌شوند -->
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/appearance.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_appearance">ظاهر و رنگبندی</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/health.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_health">سلامت سیستم</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/backup.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_backup">پشتیبان</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/update.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_update">به‌روزرسانی</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/changelog.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_changelog">تغییرات نسخه</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/roles.php">نقش‌ها و روش ورود</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/sms.php">تنظیمات پیامک</a></div>
+        </div>
+        <div class="blockvmenu blockvmenulast">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/sms-log.php">گزارش پیامک‌ها</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- محتوای اصلی -->
+  <div id="id-right">
+    <div class="fiche">
+
+<!-- ================= بدنه پیشخوان — htdocs/anbaryar/index.php ================= -->
+<div class="anbaryar-vx-dash yzd-dash">
+
+  <!-- ۱) هیروی خوشآمد + ردیف «نیازمند اقدام» -->
+  <section class="yzd-dash-hero" aria-label="خوشآمد و موارد نیازمند اقدام">
+    <div class="yzd-dash-hero-top">
+      <div class="yzd-dash-hero-welcome">
+        <span class="yzd-dash-hero-badge">نمای کلی امروز</span>
+        <div class="yzd-dash-hero-title-row">
+          <h2>{{dashboard_title}}</h2>
+          <span class="yzd-dash-date">امروز: {{today_label}}</span>
+        </div>
+        <p class="yzd-dash-hero-sub">خوش آمدید — وضعیت فروش، موجودی انبارها و سررسیدهای نیازمند پیگیری امروز در یک نگاه.</p>
+      </div>
+      <div class="yzd-dash-hero-actions">
+        <a class="anbaryar-btn anbaryar-btn-primary yzd-dash-btn-primary" href="/anbaryar/credit/new-invoice.php">ثبت فاکتور جدید</a>
+        <a class="anbaryar-btn anbaryar-btn-secondary yzd-dash-btn-secondary" href="/anbaryar/credit/report.php">گزارش مانده و سررسید</a>
+      </div>
+    </div>
+
+    <div class="yzd-dash-attention-row" id="anbaryar-attention" aria-label="توجه امروز">
+
+      <!-- شرطی: فقط وقتی دامنه کاربر نامحدود است (scope === null) -->
+      <a id="tile-low-stock" class="yzd-dash-attention-chip" href="/anbaryar/stock/low-stock.php">
+        <div class="yzd-dash-chip-head"><span class="yzd-dash-dot {{low_stock_tone}}" aria-hidden="true"></span><span class="yzd-dash-chip-title">کم‌موجودی</span></div>
+        <div class="yzd-dash-chip-num">{{low_stock_count}} کالا</div>
+        <div class="yzd-dash-chip-sub">{{low_stock_sub}}</div>
+      </a>
+
+      <a id="tile-due-today" class="yzd-dash-attention-chip" href="/anbaryar/credit/report.php?filter=due_today">
+        <div class="yzd-dash-chip-head"><span class="yzd-dash-dot {{due_tone}}" aria-hidden="true"></span><span class="yzd-dash-chip-title">سررسید امروز</span></div>
+        <div class="yzd-dash-chip-num">{{due_today_count}} مشتری</div>
+        <div class="yzd-dash-chip-sub">{{due_sub}}</div>
+      </a>
+
+      <a id="tile-pending-orders" class="yzd-dash-attention-chip" href="/commande/list.php?search_status=0">
+        <div class="yzd-dash-chip-head"><span class="yzd-dash-dot {{pending_tone}}" aria-hidden="true"></span><span class="yzd-dash-chip-title">سفارش‌های در انتظار تأیید</span></div>
+        <div class="yzd-dash-chip-num">{{pending_orders_count}} سفارش</div>
+        <div class="yzd-dash-chip-sub">{{pending_sub}}</div>
+      </a>
+
+      <!-- شرطی: فقط وقتی دامنه کاربر نامحدود است (scope === null) -->
+      <a id="tile-purchase-orders" class="yzd-dash-attention-chip" href="/fourn/commande/list.php?search_status=3,4">
+        <div class="yzd-dash-chip-head"><span class="yzd-dash-dot {{purchase_tone}}" aria-hidden="true"></span><span class="yzd-dash-chip-title">سفارش‌های خرید در راه</span></div>
+        <div class="yzd-dash-chip-num">{{purchase_orders_count}} سفارش</div>
+        <div class="yzd-dash-chip-sub">{{purchase_sub}}</div>
+      </a>
+
+      <!-- شرطی: فقط برای مدیر یا دارای حق مشاهده فاکتور (facture/lire) -->
+      <a id="tile-cheque-attention" class="yzd-dash-attention-chip" href="/anbaryar/credit/cheques.php?attention=1">
+        <div class="yzd-dash-chip-head"><span class="yzd-dash-dot {{cheque_tone}}" aria-hidden="true"></span><span class="yzd-dash-chip-title">چک‌های نیازمند اقدام</span></div>
+        <div class="yzd-dash-chip-num">{{cheque_attention_value}}</div>
+        <div class="yzd-dash-chip-sub">{{cheque_sub}}</div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ۲) ردیف کارت‌های KPI -->
+  <section class="yzd-dash-kpi-grid" aria-label="شاخص‌های کلیدی">
+
+    <article class="anbaryar-card yzd-dash-kpi-card" id="kpi-sales-today">
+      <div class="yzd-dash-kpi-head">
+        <span class="yzd-dash-kpi-label">فروش امروز</span>
+        <a class="yzd-dash-kpi-link" href="/compta/facture/list.php">مشاهده {{icon_view_arrow}}</a>
+      </div>
+      <div class="yzd-dash-kpi-body">
+        <div class="yzd-dash-kpi-metrics">
+          <div class="anbaryar-kpi-big yzd-dash-kpi-value">{{sales_today}}</div>
+          <div class="yzd-dash-kpi-sub">دیروز: {{sales_yesterday}} <span class="{{sales_change_class}}">{{sales_change_arrow}} {{sales_change_pct}}٪</span></div>
+        </div>
+        <div class="yzd-dash-spark yzd-dash-spark-info" aria-hidden="true">
+          <!-- اسپارک‌لاین ۷ روز اخیر؛ مختصات نقاط از داده واقعی فروش ساخته می‌شود -->
+          <svg viewBox="0 0 92 36"><defs><linearGradient id="yzdSparkInfo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.24"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.02"/></linearGradient></defs><polygon points="{{spark7_area_points}}" fill="url(#yzdSparkInfo)"/><polyline points="{{spark7_line_points}}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </article>
+
+    <article class="anbaryar-card yzd-dash-kpi-card" id="kpi-sales-month">
+      <div class="yzd-dash-kpi-head">
+        <span class="yzd-dash-kpi-label">فروش {{month_label}}</span>
+        <a class="yzd-dash-kpi-link" href="/anbaryar/reports/best-sellers.php">مشاهده {{icon_view_arrow}}</a>
+      </div>
+      <div class="yzd-dash-kpi-body">
+        <div class="yzd-dash-kpi-metrics">
+          <div class="anbaryar-kpi-big yzd-dash-kpi-value">{{sales_month}}</div>
+          <div class="yzd-dash-kpi-sub">ماه قبل: {{sales_prev_month}}</div>
+        </div>
+        <div class="yzd-dash-spark yzd-dash-spark-amber" aria-hidden="true">
+          <!-- میله‌ها: ۸ سطل ۴روزه از فروش ۳۰ روز اخیر؛ هر rect با ارتفاع/opacity داده‌ای ساخته می‌شود -->
+          <svg viewBox="0 0 92 36">{{spark_bucket_bars}}</svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- شرطی: فقط وقتی دامنه کاربر نامحدود است (scope === null) -->
+    <article class="anbaryar-card yzd-dash-kpi-card" id="kpi-inventory">
+      <div class="yzd-dash-kpi-head">
+        <span class="yzd-dash-kpi-label">ارزش موجودی کل</span>
+        <a class="yzd-dash-kpi-link" href="/anbaryar/reports/inventory-value.php">مشاهده {{icon_view_arrow}}</a>
+      </div>
+      <div class="yzd-dash-kpi-body">
+        <div class="yzd-dash-kpi-metrics">
+          <div class="anbaryar-kpi-big yzd-dash-kpi-value">{{inventory_value}}</div>
+          <div class="yzd-dash-kpi-sub">به قیمت خرید — در {{inventory_warehouses}} انبار</div>
+        </div>
+        <div class="yzd-dash-spark yzd-dash-spark-primary" aria-hidden="true">
+          <svg viewBox="0 0 92 36"><defs><linearGradient id="yzdSparkPrimary" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.28"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.02"/></linearGradient></defs><path d="M4,29 C16,29 20,21 30,22 C40,23 46,14 57,16 C67,18 75,8 88,9 L88,33 L4,33 Z" fill="url(#yzdSparkPrimary)"/><path d="M4,29 C16,29 20,21 30,22 C40,23 46,14 57,16 C67,18 75,8 88,9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </article>
+
+    <article class="anbaryar-card yzd-dash-kpi-card" id="kpi-credit">
+      <div class="yzd-dash-kpi-head">
+        <span class="yzd-dash-kpi-label">مانده نسیه کل</span>
+        <a class="yzd-dash-kpi-link" href="/anbaryar/credit/report.php">مشاهده {{icon_view_arrow}}</a>
+      </div>
+      <div class="yzd-dash-kpi-body">
+        <div class="yzd-dash-kpi-metrics">
+          <div class="anbaryar-kpi-big yzd-dash-kpi-value">{{credit_balance}}</div>
+          <div class="yzd-dash-kpi-sub">{{over_limit_note}} · <a href="/anbaryar/credit/report.php">گزارش مانده‌ها</a></div>
+        </div>
+        <div class="yzd-dash-spark yzd-dash-spark-success" aria-hidden="true">
+          <svg viewBox="0 0 92 36"><rect x="6" y="21" width="7" height="11" rx="2.5" fill="currentColor" fill-opacity="0.32"/><rect x="18" y="16" width="7" height="16" rx="2.5" fill="currentColor" fill-opacity="0.45"/><rect x="30" y="19" width="7" height="13" rx="2.5" fill="currentColor" fill-opacity="0.38"/><rect x="42" y="11" width="7" height="21" rx="2.5" fill="currentColor" fill-opacity="0.65"/><rect x="54" y="14" width="7" height="18" rx="2.5" fill="currentColor" fill-opacity="0.52"/><rect x="66" y="8" width="7" height="24" rx="2.5" fill="currentColor" fill-opacity="0.88"/><rect x="78" y="13" width="7" height="19" rx="2.5" fill="currentColor" fill-opacity="0.6"/></svg>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ۳) بدنه تحلیلی: نمودار فروش ۳۰ روز + پرفروش‌ترین‌های ماه -->
+  <div class="yzd-dash-analytics-grid">
+
+    <section class="anbaryar-card yzd-dash-panel" id="anbaryar-sales-chart">
+      <div class="yzd-dash-card-head"><h3>فروش ۳۰ روز اخیر</h3><span class="anbaryar-muted">تومان · بیشینه: {{chart_max_amount}}</span></div>
+      <div class="yzd-dash-chart-plot">
+        <!-- نمودار SVG درون‌خطی: برای هر یک از ۳۰ روز، یک ستون (rect.yzd-dash-svg-col)،
+             یک نقطه روی خط روند (circle.yzd-dash-svg-dot، روز اوج با is-peak) و یک ناحیه
+             کلیک‌پذیر (rect.anbaryar-chart-bar.yzd-dash-chart-hit با data-day/data-amount/
+             data-label) ساخته می‌شود. مختصات همه از داده واقعی فروش محاسبه می‌شود؛
+             نمونه زیر فقط یک روز را نشان می‌دهد و بقیه با همان الگو تکرار می‌شوند. -->
+        <svg class="yzd-dash-svg-chart" viewBox="0 0 720 192" role="img" aria-label="نمودار روند فروش ۳۰ روز اخیر">
+          <defs><linearGradient id="yzdSalesAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--anb-chart-1, #7367f0)" stop-opacity="0.24"/><stop offset="100%" stop-color="var(--anb-chart-1, #7367f0)" stop-opacity="0.01"/></linearGradient></defs>
+          <line class="yzd-dash-gridline" x1="14" y1="26" x2="706" y2="26"/>
+          <line class="yzd-dash-gridline" x1="14" y1="62" x2="706" y2="62"/>
+          <line class="yzd-dash-gridline" x1="14" y1="98" x2="706" y2="98"/>
+          <line class="yzd-dash-gridline" x1="14" y1="134" x2="706" y2="134"/>
+          <line class="yzd-dash-gridline" x1="14" y1="168" x2="706" y2="168"/>
+          <polygon points="{{chart_area_points}}" fill="url(#yzdSalesAreaGrad)"/>
+          <polyline class="yzd-dash-trend-line" points="{{chart_line_points}}" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- نمونه یک گره روزانه (×۳۰) -->
+          <rect class="yzd-dash-svg-col" x="{{node_x}}" y="{{node_y}}" width="8" height="{{node_h}}" rx="4"/>
+          <circle class="yzd-dash-svg-dot" cx="{{node_cx}}" cy="{{node_cy}}" r="3"/>
+          <rect class="anbaryar-chart-bar yzd-dash-chart-hit" x="{{hit_x}}" y="8" width="{{hit_w}}" height="164" tabindex="0" role="button" aria-label="{{node_label}}" data-day="{{node_day}}" data-amount="{{node_amount}}" data-label="{{node_label}}"><title>{{node_label}}</title></rect>
+        </svg>
+      </div>
+      <div class="yzd-dash-chart-labels">
+        <!-- ۳۰ برچسب روز جلالی؛ فقط هر پنجمین و آخرین برچسب متن دارد، بقیه خالی‌اند -->
+        <span>{{day_label_1}}</span><span></span><span></span><span></span><span></span><span>{{day_label_6}}</span><span></span><span></span><span></span><span></span><span>{{day_label_11}}</span><span></span><span></span><span></span><span></span><span>{{day_label_16}}</span><span></span><span></span><span></span><span></span><span>{{day_label_21}}</span><span></span><span></span><span></span><span></span><span>{{day_label_26}}</span><span></span><span></span><span></span><span>{{day_label_30}}</span>
+      </div>
+      <div id="anbaryar-chart-readout" class="anbaryar-muted yzd-dash-readout">امروز: {{today_jalali}} — {{today_amount}} · بیشترین فروش: {{peak_day_jalali}} — {{chart_max_amount}}</div>
+      <script>document.querySelectorAll("#anbaryar-sales-chart .anbaryar-chart-bar").forEach(function (b) { var show = function () { var r = document.getElementById("anbaryar-chart-readout"); if (r) { r.textContent = b.getAttribute("data-label"); } }; b.addEventListener("click", show); b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } }); });</script>
+    </section>
+
+    <section class="anbaryar-card yzd-dash-panel" id="anbaryar-best-sellers">
+      <div class="yzd-dash-card-head"><h3>پرفروش‌ترین‌های {{month_label}}</h3><a class="yzd-dash-kpi-link" href="/anbaryar/reports/best-sellers.php">مشاهده {{icon_view_arrow}}</a></div>
+      <!-- حالت خالی (وقتی در ماه فروشی نیست) به‌جای جدول:
+      <p class="anbaryar-muted yzd-dash-empty">در این ماه هنوز فروشی ثبت نشده است.</p> -->
+      <div class="anbaryar-vx-table-wrap"><table class="anbaryar-table anbaryar-cards-table yzd-dash-table"><thead><tr><th>کالا</th><th>تعداد</th><th>مبلغ</th></tr></thead><tbody>
+        <!-- ردیف زیر به ازای هر کالا (حداکثر ۵) تکرار می‌شود -->
+        <tr>
+          <td data-label="کالا"><a href="/product/card.php?id={{product_id}}">{{product_label}}</a></td>
+          <td data-label="تعداد">{{product_qty}}</td>
+          <td data-label="مبلغ"><strong>{{product_amount}}</strong></td>
+        </tr>
+      </tbody></table></div>
+    </section>
+
+  </div>
+
+  <!-- ۴) ردیف جداول آخرین‌ها -->
+  <div class="yzd-dash-two-col">
+
+    <section class="anbaryar-card yzd-dash-table-card" id="anbaryar-recent-orders">
+      <div class="yzd-dash-card-head"><h3>آخرین سفارش‌ها</h3><a class="anbaryar-btn anbaryar-btn-secondary yzd-dash-btn-secondary" href="/commande/list.php">مشاهده همه</a></div>
+      <!-- حالت خالی (وقتی سفارشی نیست) به‌جای جدول:
+      <p class="anbaryar-muted yzd-dash-empty">هنوز سفارشی ثبت نشده است.</p> -->
+      <div class="anbaryar-vx-table-wrap"><table class="anbaryar-table anbaryar-cards-table yzd-dash-table"><thead><tr><th>مشتری</th><th>شماره سفارش</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th></tr></thead><tbody>
+        <!-- ردیف زیر به ازای هر سفارش (حداکثر ۵) تکرار می‌شود؛
+             کلاس بج وضعیت یکی از anbaryar-pill-warn / anbaryar-pill-bad / anbaryar-pill-info است -->
+        <tr>
+          <td data-label="مشتری">{{order_customer}}</td>
+          <td data-label="شماره سفارش"><a href="/commande/card.php?id={{order_id}}">{{order_ref}}</a></td>
+          <td data-label="مبلغ"><strong>{{order_total}}</strong></td>
+          <td data-label="وضعیت"><span class="anbaryar-pill {{order_status_pill_class}}">{{order_status_label}}</span></td>
+          <td data-label="تاریخ">{{order_date_jalali}}</td>
+        </tr>
+      </tbody></table></div>
+    </section>
+
+    <!-- شرطی: فقط وقتی دامنه کاربر نامحدود است (scope === null) -->
+    <section class="anbaryar-card yzd-dash-table-card" id="anbaryar-low-stock">
+      <div class="yzd-dash-card-head"><h3>کم‌موجودی‌ها ({{low_stock_count}} کالا)</h3><a class="anbaryar-btn anbaryar-btn-secondary yzd-dash-btn-secondary" href="/anbaryar/stock/low-stock.php">نمایش همهٔ {{low_stock_count}} کالا</a></div>
+      <!-- حالت خالی (وقتی کالای کم‌موجودی نیست) به‌جای جدول:
+      <p class="anbaryar-muted yzd-dash-empty">کالای کم‌موجودی نیست.</p> -->
+      <div class="anbaryar-vx-table-wrap"><table class="anbaryar-table anbaryar-cards-table yzd-dash-table"><thead><tr><th>کالا</th><th>موجودی فعلی</th><th>آستانه</th><th></th></tr></thead><tbody>
+        <!-- ردیف زیر به ازای هر کالای کم‌موجودی (حداکثر ۵) تکرار می‌شود -->
+        <tr>
+          <td data-label="کالا"><a href="/product/card.php?id={{product_id}}">{{product_label}}</a> <span class="anbaryar-muted">{{product_ref}}</span></td>
+          <td data-label="موجودی فعلی"><strong class="anbaryar-vx-warn-text">{{product_stock}}</strong></td>
+          <td data-label="آستانه">{{product_threshold}}</td>
+          <td data-label="" class="anbaryar-actions-cell"><a class="anbaryar-btn anbaryar-btn-secondary yzd-dash-btn-secondary" href="/fourn/commande/card.php?action=create">سفارش خرید بساز</a></td>
+        </tr>
+      </tbody></table></div>
+    </section>
+
+  </div>
+
+  <!-- ۵) صف درخواست‌های افزایش اعتبار — شرطی: فقط مدیر (admin) -->
+  <section class="anbaryar-card yzd-dash-table-card" id="anbaryar-credit-requests">
+    <div class="yzd-dash-card-head"><h3>درخواست‌های افزایش اعتبار ({{pending_requests_count}} باز)</h3><a class="anbaryar-btn anbaryar-btn-secondary yzd-dash-btn-secondary" href="/anbaryar/credit/requests.php">مشاهده همه</a></div>
+    <!-- حالت خالی (وقتی درخواست بازی نیست) به‌جای جدول:
+    <p class="anbaryar-muted yzd-dash-empty">درخواست افزایش اعتبار بازی نیست.</p> -->
+    <div class="anbaryar-vx-table-wrap"><table class="anbaryar-table anbaryar-cards-table yzd-dash-table"><thead><tr><th>مشتری</th><th>سقف درخواستی</th><th>دلیل</th><th>تاریخ</th></tr></thead><tbody>
+      <!-- ردیف زیر به ازای هر درخواست باز تکرار می‌شود -->
+      <tr>
+        <td data-label="مشتری"><a href="/anbaryar/credit/balance.php?socid={{request_socid}}">{{request_customer}}</a></td>
+        <td data-label="سقف درخواستی"><strong>{{request_limit}}</strong></td>
+        <td data-label="دلیل">{{request_reason}}</td>
+        <td data-label="تاریخ">{{request_date_jalali}}</td>
+      </tr>
+    </tbody></table></div>
+  </section>
+
+</div><!-- /.yzd-dash -->
+
+    </div><!-- /.fiche -->
+  </div><!-- /#id-right -->
+</div><!-- /#id-container -->
+
+<!-- فوتر دولیبار (llxFooter): خط نسخه/کپی‌رایت هسته؛ متن دقیق به پیکربندی نصب بستگی دارد -->
+<footer id="dolibarr-footer">{{dolibarr_footer}}</footer>
+
+</body>
+</html>

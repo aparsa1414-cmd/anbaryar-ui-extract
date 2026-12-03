@@ -1,0 +1,113 @@
+<!-- صفحه دفترچه آدرس — بازسازی رندرشده از apps/bazarin/src/pages/AddressesPage.vue
+     دو کارت: فهرست آدرس‌ها (جدول) + فرم افزودن/ویرایش (همیشه زیر فهرست هست) -->
+<section class="bz-page" data-testid="page-addresses">
+
+  <article class="zag-card zag-card--data">
+    <header class="zag-card__header">
+      <div class="bz-catalog-header">
+        <div class="bz-catalog-header__title-group">
+          <h2 class="bz-catalog-header__title">دفترچه آدرس</h2>
+        </div>
+        <div class="bz-actions">
+          <span class="zag-badge zag-badge--neutral" role="status">به‌روزرسانی: {{today_jalali}}</span>
+          <button type="button" class="zag-button zag-button--primary" data-testid="add-address-button"><span class="zag-button__content">افزودن آدرس تازه</span></button>
+        </div>
+      </div>
+    </header>
+    <div class="zag-card__body">
+      <!-- حالت خالی (اسلات empty): «هنوز آدرسی ثبت نکرده‌اید.» + دکمه «افزودن آدرس تازه» (data-testid=addresses-empty)
+           حالت خطا (اسلات error): پیام + «تلاش دوباره» (در عمل خطا/بارگذاری در این صفحه محلی و همیشه خالی است) -->
+      <div class="zag-table-wrapper">
+        <table class="zag-table" role="table" aria-label="فهرست آدرس‌های بازارین">
+          <thead>
+            <tr role="row">
+              <th scope="col" role="columnheader">عنوان</th>
+              <th scope="col" role="columnheader">گیرنده</th>
+              <th scope="col" role="columnheader">موبایل</th>
+              <th scope="col" role="columnheader">استان / شهر</th>
+              <th scope="col" role="columnheader">متن آدرس</th>
+              <th scope="col" role="columnheader">کد پستی</th>
+              <th scope="col" role="columnheader">پیش‌فرض</th>
+              <th scope="col" role="columnheader">اقدام‌ها</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- تکرار برای هر آدرس (row-key: id) -->
+            <tr class="zag-table__row" role="row" tabindex="0">
+              <td role="cell">{{address.title}}</td>
+              <td role="cell">{{address.recipient}}</td>
+              <td role="cell">{{address.mobile_fa}}</td>
+              <td role="cell">{{address.province}}، {{address.city}}</td>
+              <td role="cell">{{address.address}}</td>
+              <td role="cell">{{address.postal_code_fa_or_dash}}</td>
+              <td role="cell">
+                <!-- فقط برای آدرس پیش‌فرض: -->
+                <span class="zag-badge zag-badge--success" role="status" data-testid="address-default-badge">پیش‌فرض</span>
+              </td>
+              <td role="cell">
+                <!-- حالت عادی: -->
+                <div class="bz-actions">
+                  <button type="button" class="zag-button zag-button--ghost"><span class="zag-button__content">پیش‌فرض کردن</span></button>
+                  <button type="button" class="zag-button zag-button--ghost"><span class="zag-button__content">ویرایش</span></button>
+                  <button type="button" class="zag-button zag-button--ghost"><span class="zag-button__content">حذف</span></button>
+                </div>
+                <!-- حالت تأیید حذف همان ردیف (confirmDeleteId): دکمه‌های «تأیید حذف» (danger) و «انصراف» (secondary) جای ردیف اقدام‌ها را می‌گیرند (data-testid=confirm-delete-{{address.id}}) -->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+
+  <!-- فرم افزودن / ویرایش (عنوان کارت با ویرایش عوض می‌شود: «ویرایش آدرس») -->
+  <div>
+    <article class="zag-card zag-card--data">
+      <header class="zag-card__header"><h2 class="zag-card__title">افزودن آدرس تازه</h2></header>
+      <div class="zag-card__body">
+        <form class="bz-form" novalidate data-testid="address-form">
+          <!-- هر فیلد یک ZagInput است؛ الگوی کامل یکی (بقیه هم‌ساختار): -->
+          <div class="zag-input">
+            <label class="zag-input__label" for="addr-title"><span>عنوان</span><span class="zag-input__required" aria-hidden="true">*</span></label>
+            <div class="zag-input__control"><input id="addr-title" class="zag-input__field" name="title" type="text" required value="{{form.title}}"></div>
+            <!-- خطای فیلد: <p class="zag-input__error" role="alert">{{errors.title}}</p> -->
+          </div>
+          <div class="zag-input">
+            <label class="zag-input__label" for="addr-recipient"><span>نام گیرنده</span><span class="zag-input__required" aria-hidden="true">*</span></label>
+            <div class="zag-input__control"><input id="addr-recipient" class="zag-input__field" name="recipient" type="text" required value="{{form.recipient}}"></div>
+          </div>
+          <div class="zag-input">
+            <label class="zag-input__label" for="addr-mobile"><span>موبایل</span><span class="zag-input__required" aria-hidden="true">*</span></label>
+            <div class="zag-input__control"><input id="addr-mobile" class="zag-input__field" name="mobile" type="tel" required value="{{form.mobile}}"></div>
+          </div>
+          <div class="zag-input">
+            <label class="zag-input__label" for="addr-province"><span>استان</span><span class="zag-input__required" aria-hidden="true">*</span></label>
+            <div class="zag-input__control"><input id="addr-province" class="zag-input__field" name="province" type="text" required value="{{form.province}}"></div>
+          </div>
+          <div class="zag-input">
+            <label class="zag-input__label" for="addr-city"><span>شهر</span><span class="zag-input__required" aria-hidden="true">*</span></label>
+            <div class="zag-input__control"><input id="addr-city" class="zag-input__field" name="city" type="text" required value="{{form.city}}"></div>
+          </div>
+          <div class="zag-input">
+            <label class="zag-input__label" for="addr-address"><span>متن آدرس</span><span class="zag-input__required" aria-hidden="true">*</span></label>
+            <div class="zag-input__control"><input id="addr-address" class="zag-input__field" name="address" type="text" required value="{{form.address}}"></div>
+          </div>
+          <div class="zag-input">
+            <label class="zag-input__label" for="addr-postal"><span>کد پستی</span><span class="zag-input__required" aria-hidden="true">*</span></label>
+            <div class="zag-input__control"><input id="addr-postal" class="zag-input__field" name="postalCode" type="text" required value="{{form.postal_code}}"></div>
+          </div>
+
+          <label class="bz-checkbox-field">
+            <input type="checkbox" name="isDefault">
+            <span>تنظیم به‌عنوان آدرس پیش‌فرض</span>
+          </label>
+
+          <div class="bz-actions">
+            <button type="submit" class="zag-button zag-button--primary"><span class="zag-button__content">ذخیره</span></button>
+            <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">انصراف</span></button>
+          </div>
+        </form>
+      </div>
+    </article>
+  </div>
+</section>

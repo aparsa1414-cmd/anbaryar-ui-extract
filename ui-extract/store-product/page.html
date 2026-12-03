@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- store-product — بازسازی ساختار از anbarin.php + includes/header.php + includes/footer.php (شاخه store)
+     نمونه صفحه محصول/ویرایش؛ واریانت‌های pakhshin.php / bazargan.php / bazarin.php / skydo.php در SPEC.md آمده‌اند.
+     در هدر این صفحه، JSON-LD محصول ($product_ld) هم تزریق می‌شود (اسکیما Product با availability=OutOfStock). -->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page_title}}</title>
+<meta name="description" content="{{page_description}}">
+<meta name="robots" content="index, follow">
+<!-- شرطی: اگر canonical ساخته شود (store_base_url معتبر)، این بلوک هم می‌آید:
+<link rel="canonical" href="{{canonical_url}}">
+<meta property="og:title" content="{{page_title}}">
+<meta property="og:description" content="{{page_description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{canonical_url}}">
+<meta property="og:locale" content="fa_IR"> -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{css_href}}">
+<!-- صفحه خانه JSON-LD ندارد؛ فقط صفحه‌های محصول ($product_ld) و FAQ ($faq_ld) و مقاله‌ها ($article_ld) در هدر اسکیما می‌گیرند. -->
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.php" aria-label="اسکایدو — صفحه اصلی">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="38" height="38" focusable="false">
+          <path d="M20 22a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H30l-7 6v-6h-3a6 6 0 0 1-6-6V22z" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="27" cy="28" r="2.8" fill="#ffffff"/>
+          <circle cx="35" cy="28" r="2.8" fill="#ff9f43"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">اسکایدو</span><br>
+        <span class="brand-sub">فروشگاه نرم‌افزار ایرانی — شرکت زاگرس</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="ناوبری اصلی">
+      <!-- آیتم فعال صفحه جاری کلاس active و aria-current="page" می‌گیرد (تابع nav_class در هدر)؛ این نمونه: انبارین -->
+      <a href="index.php">خانه</a>
+      <a href="skydo.php">اسکایدو</a>
+      <a href="anbarin.php" class="active" aria-current="page">انبارین</a>
+      <a href="pakhshin.php">پخشین</a>
+      <a href="bazargan.php">بازرگان</a>
+      <a href="compare.php">مقایسه قیمت‌ها</a>
+      <a href="faq.php">پرسش‌های متداول</a>
+      <a href="install.php">راهنمای نصب</a>
+      <a href="contact.php">تماس با ما</a>
+      <a href="search.php">جست‌وجو</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="compare.php">مشاهده قیمت‌ها</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero product-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه"><a href="index.php">خانه</a> <span class="sep">/</span> انبارین</nav>
+    <h1>انبارین — نرم‌افزار انبار و فروش برای شروع مرتب</h1>
+    <p class="callout"><strong>وضعیت کنونی:</strong> این صفحه قابلیت‌های برنامه‌ریزی‌شده را معرفی می‌کند؛ عملکرد و آماده‌بودن آن‌ها هنوز به‌طور کامل راستی‌آزمایی نشده است و فروش فعال نیست.</p>
+    <p class="lead">برای بنکدار تک‌انباره و عمده‌فروش کوچک که فقط می‌خواهد انبارش مرتب باشد: کالا، بارکد، ورود و خروج، شمارش موجودی و قیمت هر مشتری — بدون شلوغی یک ERP کامل.</p>
+    <div class="hero-chips"><span class="chip">چند انبار و بارکد</span><span class="chip">قیمت چندسطحی و ویژه مشتری</span><span class="chip">پرداخت یک‌باره روی هاست خودتان</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2">
+      <div class="card price-card featured">
+        <p class="price-name">انبارین</p>
+        <p class="price-amount">{{price_anbarin}}</p>
+        <p class="price-note">پرداخت یک‌باره + پشتیبانی سالانه اختیاری {{support_anbarin}} ({{support_rate}}) + <a href="install-service.php">خدمت نصب {{install_service_price}}</a></p>
+        <p class="upgrade-note">فروش انباریار فعال نیست و زمان عرضه هنوز تأیید نشده است.</p>
+        <p class="upgrade-note">ارتقا به <a href="pakhshin.php">پخشین</a>: {{upgrade_anbarin_to_pakhshin}} — بدون نصب دوباره، داده‌ها سر جایشان می‌مانند.</p>
+      </div>
+      <div class="card">
+        <h3>انبارین چه دارد؟</h3>
+        <ul class="feature-list">
+          <li>چند انبار: مرکزی، شعبه، مرجوعی — هر کدام موجودی جدا</li>
+          <li>کارت کالا با بارکد (EAN13/UPC) و چاپ لیبل قیمت فارسی</li>
+          <li>ورود و خروج کالا با دلیل، و انتقال بین انبارها</li>
+          <li>شمارش موجودی (انبارگردانی) با ثبت مغایرت</li>
+          <li>سری/لات و تاریخ انقضا برای مواد غذایی و دارویی</li>
+          <li>قیمت چندسطحی (تا ۵ سطح) و قیمت ویژه هر مشتری</li>
+          <li>قیمت گروهی مشتریان (مثلاً همه سوپرمارکت‌ها یک قیمت)</li>
+          <li>پرونده مشتری و تأمین‌کننده، ورود انبوه با CSV</li>
+          <li>هشدار کمبود موجودی در پیشخوان</li>
+          <li>فارسی، تاریخ شمسی، اعداد فارسی و قیمت به تومان (در نسخه اول)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout mt-32">
+      <p><strong>صادقانه درباره سقف اعتبار در انبارین:</strong> سقف اعتبار هر مشتری در پرونده‌اش ثبت می‌شود و مانده بدهی‌اش دیده می‌شود، ولی مسدودسازی خودکار سفارش هنگام عبور از سقف فقط در <a href="pakhshin.php">پخشین</a> (در نسخه اول) است. در انبارین، سیستم هشدار می‌دهد ولی جلوی سفارش را نمی‌گیرد. اگر نسیه برای شما قلب کار است، پخشین را ببینید.</p>
+    </div>
+
+    <div class="shot-placeholder">
+      <strong>تصویر واقعی پنل — پس از آماده‌شدن نسخه اول جایگزین می‌شود</strong>
+      <span>اینجا تصویر واقعی پنل مدیریت انبارین قرار می‌گیرد؛ تا آن زمان هیچ تصویر ساختگی نمایش داده نمی‌شود.</span>
+    </div>
+
+    <!-- بلوک اجباری شفافیت مودیان — مبدأ: includes/modian-notice.php -->
+    <aside class="notice-modian" aria-label="نکته مهم درباره سامانه مودیان">
+      <h2><span class="notice-mark">!</span> پیش از خرید بدانید: سامانه مودیان</h2>
+      <p><strong>نسخه اول فاکتور رسمی سامانه مودیان ندارد؛ اتصال مودیان در نسخه دوم (حداکثر ۳ ماه بعد) می‌آید.</strong></p>
+      <p>نسخه اول برای عمده‌فروشانی مناسب است که پیش‌فاکتور و فاکتور غیررسمی صادر می‌کنند. اگر فاکتور رسمی مالیاتی برای شما اجباری است، پیش از خرید با ما مشورت کنید.</p>
+    </aside>
+    <p>زمان ذکرشده برای اتصال مودیان نیازمند تأیید است؛ پیش از تصمیم‌گیری از پشتیبانی استعلام کنید.</p>
+
+    <h2>انبارین برای چه کسی مناسب است؟</h2>
+    <p>برای عمده‌فروش کوچکی که انبارش را با دفتر و حافظه اداره می‌کند و می‌خواهد بداند هر کالا کجاست و چقدر مانده است. اگر فاکتور رسمی، سفارش خرید از تأمین‌کننده و کنترل نسیه هم می‌خواهید، <a href="pakhshin.php">پخشین</a> ویرایش شماست؛ اگر مغازه‌دارهای شما خودشان باید آنلاین سفارش بدهند، <a href="bazargan.php">بازرگان</a> را ببینید.</p>
+    <p><a href="compare.php">مقایسه قیمت انبارین با سپیدار و هلو</a> · <a href="install.php">راهنمای نصب انبارین روی هاست اشتراکی</a> · <a href="faq.php">پرسش‌های متداول</a> · <a href="skydo.php">اسکایدو — چت آنلاین</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">اسکایدو</p>
+        <p>فروشگاه نرم‌افزارهای ایرانی کسب‌وکار — عرضه‌کننده: شرکت زاگرس: <a href="skydo.php">اسکایدو</a> (چت آنلاین و ارتباط با مشتری) و <a href="index.php">انباریار</a> (نرم‌افزار انبارداری عمده‌فروشی). مدل اعلام‌شده پرداخت یک‌باره است؛ فروش فعلاً متوقف است.</p>
+        <p>نسخه اول فاکتور رسمی سامانه مودیان ندارد؛ اتصال مودیان در نسخه دوم (حداکثر ۳ ماه بعد) می‌آید. زمان ذکرشده نیازمند تأیید است؛ پیش از تصمیم‌گیری از پشتیبانی استعلام کنید. اسکایدو {{price_skydo}}، پرداخت یک‌باره.</p>
+      </div>
+      <div>
+        <h4>محصول‌ها</h4>
+        <ul>
+          <li><a href="skydo.php">اسکایدو — چت آنلاین — {{price_skydo}}</a></li>
+          <li><a href="anbarin.php">انبارین — {{price_anbarin}}</a></li>
+          <li><a href="pakhshin.php">پخشین — {{price_pakhshin}}</a></li>
+          <li><a href="bazargan.php">بازرگان — {{price_bazargan}}</a></li>
+          <li><a href="bazarin.php">بازارین — پرتال سفارش B2B</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>راهنما</h4>
+        <ul>
+          <li><a href="compare.php">مقایسه قیمت انباریار با سپیدار و هلو</a></li>
+          <li><a href="install.php">راهنمای نصب روی هاست اشتراکی</a></li>
+          <li><a href="install-service.php">خدمت نصب ({{install_service_price}}، مقطوع)</a></li>
+          <li><a href="activation.php">راهنمای فعال‌سازی پس از خرید</a></li>
+          <li><a href="faq.php">پرسش‌های متداول</a></li>
+          <li><a href="customer.php">حساب مشتری و خریدهای من</a></li>
+          <li><a href="support.php">پشتیبانی و ارسال تیکت</a></li>
+          <li><a href="refund.php">سیاست بازگشت وجه</a></li>
+          <li><a href="terms.php">شرایط خرید و حریم خصوصی</a></li>
+          <li><a href="blog/behtarin-narmafzar-anbardari.php">بهترین نرم‌افزار انبارداری برای عمده‌فروش</a></li>
+          <li><a href="blog/jaygozin-sepidar.php">جایگزین سپیدار برای عمده‌فروش</a></li>
+          <li><a href="blog/moghayeseh-sepidar-va-holo.php">مقایسه سپیدار، هلو و انباریار</a></li>
+          <li><a href="blog/anbargardani-ba-narmafzar.php">آموزش انبارگردانی با نرم‌افزار</a></li>
+          <li><a href="blog/nasb-chat-online-rooye-site.php">نصب چت آنلاین روی سایت</a></li>
+          <li><a href="blog/moghayeseh-raychat-va-goftino.php">مقایسه رایچت، گفتینو و اسکایدو</a></li>
+          <li><a href="customer-addresses.php">نشانی‌های من</a></li>
+          <li><a href="index.php">صفحه اصلی</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تماس با ما</h4>
+        <ul>
+          <li>اطلاعات تماس و ساعات پاسخ‌گویی هنوز اعلام نشده‌اند.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <p>قیمت‌های انباریار به تومان و پرداخت یک‌باره است. جزئیات نصب در <a href="install.php">راهنمای نصب</a> توضیح داده شده است. جزئیات پشتیبانی هنگام عرضه اعلام می‌شود. اسکایدو {{price_skydo}}، پرداخت یک‌باره؛ پشتیبانی سالانه اختیاری آن {{support_skydo}} است. قیمت رقبا در صفحه مقایسه از منابع رسمی در آذر ۱۴۰۵ برداشته شده و ممکن است تغییر کرده باشد؛ پیش از تصمیم نهایی، پیش‌فاکتور روز را بگیرید.</p>
+      <p>© {{current_jalali_year}} اسکایدو — عرضه‌کننده: شرکت زاگرس. همه حقوق محفوظ است.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

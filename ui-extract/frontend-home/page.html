@@ -1,0 +1,71 @@
+<!-- صفحه خانه بازارین — بازسازی رندرشده از apps/bazarin/src/pages/HomePage.vue
+     داخل اسلات content پوسته (frontend-shell) قرار می‌گیرد.
+     کامپوننت‌های Zag به HTML نهایی باز شده‌اند: ZagCard=article.zag-card، ‏ZagButton=button.zag-button، ‏ZagBadge=span.zag-badge -->
+<section class="bz-page" data-testid="page-home">
+
+  <!-- هیرو -->
+  <div class="bz-hero">
+    <div class="bz-stack">
+      <div class="bz-catalog-header">
+        <div class="bz-stack--tight">
+          <h1>بازارین — خرید عمده و فروشگاهی</h1>
+          <p class="bz-muted">کالاهای منتخب را با قیمت مناسب برای فروشگاه و کسب‌وکار خود تهیه کنید.</p>
+        </div>
+        <span class="zag-badge zag-badge--neutral" role="status" data-testid="home-updated-date">به‌روزرسانی: {{today_jalali}}</span>
+      </div>
+      <div class="bz-actions">
+        <button type="button" class="zag-button zag-button--primary"><span class="zag-button__content">مشاهده کاتالوگ</span></button>
+        <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">سبد خرید</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- کارت دسته‌بندی‌ها -->
+  <article class="zag-card zag-card--data" aria-label="دسته‌بندی‌های بازارین">
+    <header class="zag-card__header"><h2>دسته‌بندی‌ها</h2></header>
+    <div class="zag-card__body">
+      <!-- حالت بارگذاری: <div data-testid="home-categories-loading">در حال بارگذاری</div> -->
+      <!-- حالت خطا: <div data-testid="home-categories-error">{{error_message}}</div> -->
+      <!-- حالت خالی: <div class="bz-muted" data-testid="home-categories-empty">دسته‌بندی‌ای برای نمایش وجود ندارد.</div> -->
+      <div class="bz-actions">
+        <!-- تکرار برای هر دسته یکتای کالاهای بارگذاری‌شده؛ کلیک → کاتالوگ -->
+        <button type="button" class="zag-button zag-button--secondary" data-testid="home-category-chip"><span class="zag-button__content">{{category.name}}</span></button>
+      </div>
+    </div>
+  </article>
+
+  <!-- کارت کالاهای منتخب -->
+  <article class="zag-card zag-card--data" aria-label="کالاهای منتخب بازارین">
+    <header class="zag-card__header"><h2>کالاهای منتخب</h2></header>
+    <div class="zag-card__body">
+      <!-- حالت بارگذاری: <div data-testid="home-products-loading">در حال بارگذاری</div> -->
+      <!-- حالت خطا:
+      <div class="bz-table-error" data-testid="home-products-error">
+        <span>{{error_message}}</span>
+        <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">تلاش دوباره</span></button> (فقط اگر خطا retryable باشد)
+      </div> -->
+      <!-- حالت خالی: <div class="bz-muted" data-testid="home-products-empty">کالایی برای نمایش وجود ندارد.</div> -->
+      <div class="bz-grid-2" data-testid="home-products">
+        <!-- تکرار حداکثر ۴ کارت اول فهرست (products.slice(0, 4)) -->
+        <article class="zag-card zag-card--data" aria-label="{{product.name}}" data-testid="home-product-card">
+          <div class="zag-card__body">
+            <div class="bz-stack">
+              <div class="bz-stack--tight">
+                <strong>{{product.name}}</strong>
+                <span class="bz-muted">{{product.unit}}</span>
+              </div>
+              <span class="bz-price">{{product.price_formatted}}</span>
+              <!-- variant بج: موجودی >۱۰ ‏success، ‏۰<موجودی≤۱۰ ‏warning، ‏۰ ‏danger -->
+              <span class="zag-badge zag-badge--success" role="status">{{product.stock_fa}} عدد موجود</span>
+              <div class="bz-actions">
+                <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">جزئیات</span></button>
+                <!-- غیرفعال وقتی ناموجود یا تعداد در سبد به سقف موجودی رسیده؛ برچسب وقتی در سبد هست: «در سبد ({{qty_fa}})» -->
+                <button type="button" class="zag-button zag-button--primary"><span class="zag-button__content">افزودن به سبد</span></button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </article>
+</section>

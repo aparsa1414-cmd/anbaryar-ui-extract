@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت تیکت‌های پشتیبانی — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="index.php">خانه</a>
+    <a href="support.php">پشتیبانی</a>
+    <a href="faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+<!-- store-admin-support — مبدأ: support-admin.php (شاخه store). قاب: page_head.
+     سه ابزار در یک صفحه: صدور دستی کلید لایسنس، برگشت وجه سپ، مدیریت تیکت‌ها (فهرست یا نمای یک تیکت).
+     حالت‌های «مدیریت غیرفعال» و «فرم ورود» در templateهای انتها؛ سند اصلی: حالت واردشده با فهرست تیکت‌ها؛
+     نمای یک تیکت در template جدا آمده. -->
+<!-- شرطی: فقط حالت تست -->
+<div class="test-banner">⚠ حالت تست — هیچ پرداخت واقعی انجام نمی‌شود و هیچ پول واقعی جابه‌جا نمی‌شود.</div>
+
+<main class="box checkout-page">
+<h1>مدیریت تیکت‌های پشتیبانی</h1>
+
+<div class="admin-topbar">
+  <div class="admin-topbar-links">
+    <a class="admin-nav-pill" href="admin-prices.php">مدیریت قیمت‌ها</a>
+    <a class="admin-nav-pill" href="admin-gateways.php">تنظیمات درگاه‌ها</a>
+    <a class="admin-nav-pill" href="admin-stats.php">آمار بازدید و فروش</a>
+    <a class="admin-nav-pill" href="admin-club.php">باشگاه مشتریان</a>
+  </div>
+  <form method="post" action="support-admin.php">
+    <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+    <input type="hidden" name="logout" value="1">
+    <button type="submit" class="link-button">خروج</button>
+  </form>
+</div>
+
+<!-- شرطی: پیام موفقیت/خطای عملیات‌ها -->
+<p class="success" role="status">{{action_done}}</p>
+<p class="error" role="alert">{{action_error}}</p>
+
+<div class="admin-section-card">
+  <h2>صدور دستی کلید لایسنس</h2>
+  <p>اگر پرداخت تأیید شد ولی کلید خودکار صادر نشد (سفارش پرداخت‌شده است و کلید ندارد)، از همین‌جا کلید را صادر کنید و با تیکت به خریدار بدهید. کلیدِ موجود هرگز عوض نمی‌شود؛ اگر سفارش کلید دارد، همان کلید نشان داده می‌شود.</p>
+  <!-- شرطی: خطای ابزار -->
+  <p class="error" role="alert">{{key_tool_message}}</p>
+  <!-- شرطی: پس از صدور موفق -->
+  <div class="success" role="status">کلید صادر و ثبت شد؛ همین کلید را از راه تیکت به خریدار بدهید.</div>
+  <div class="license">{{issued_license_key}}</div>
+  <form method="post" action="support-admin.php">
+    <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+    <input type="hidden" name="key_action" value="lookup">
+    <label for="key_order_ref">شماره سفارش یا توکن سفارش</label>
+    <input id="key_order_ref" name="order_ref" type="text" dir="ltr" required maxlength="64" autocomplete="off" value="{{order_ref_value}}">
+    <p><button class="btn" type="submit">دیدن سفارش</button></p>
+  </form>
+  <!-- شرطی: نتیجه جست‌وجوی سفارش -->
+  <div class="summary">
+    <div><span>شماره سفارش</span><strong>{{order_id}}</strong></div>
+    <div><span>ویرایش</span><strong>{{order_edition_name}}</strong></div>
+    <div><span>خریدار</span><strong>{{order_buyer_name}}</strong></div>
+    <div><span>موبایل</span><strong dir="ltr">{{order_buyer_mobile}}</strong></div>
+    <div><span>وضعیت</span><strong>{{order_status_fa}}</strong></div>
+    <div><span>رسید</span><strong dir="ltr">{{order_ref_id}}</strong></div>
+  </div>
+  <!-- اگر سفارش کلید دارد: -->
+  <p>کلید این سفارش:</p>
+  <div class="license">{{order_license_key}}</div>
+  <!-- اگر سفارش پرداخت‌شده و بی‌کلید است:
+  <form method="post" action="support-admin.php">
+    <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+    <input type="hidden" name="key_action" value="issue">
+    <input type="hidden" name="order_ref" value="{{order_id}}">
+    <p><button class="btn" type="submit">صدور کلید برای این سفارش</button></p>
+  </form> -->
+</div>
+
+<div class="admin-section-card" id="sep-reverse-tool">
+  <h2>برگشت وجه درگاه سپ (Reverse)</h2>
+  <p>این ابزار فقط برای مدیر پشتیبانی (بدون هیچ ورودی یا دسترسی خریدار) است و تراکنش پرداخت‌شده درگاه سپ (بانک سامان) را با شماره رسید (<span dir="ltr">RefNum</span>) برگشت می‌زند.</p>
+  <!-- شرطی: نتیجه موفق -->
+  <div class="success" role="status">{{reverse_done}}</div>
+  <!-- شرطی: خطا -->
+  <p class="error" role="alert">{{reverse_error}}</p>
+  <form method="post" action="support-admin.php">
+    <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+    <input type="hidden" name="reverse_action" value="lookup">
+    <label for="reverse_order_ref">شماره سفارش یا توکن سفارش</label>
+    <input id="reverse_order_ref" name="reverse_order_ref" type="text" dir="ltr" required maxlength="64" autocomplete="off" value="{{reverse_order_ref_value}}">
+    <p><button class="btn" type="submit">بررسی سفارش برای برگشت وجه</button></p>
+  </form>
+  <!-- شرطی: نتیجه بررسی سفارش -->
+  <div class="summary">
+    <div><span>شماره سفارش</span><strong>{{order_id}}</strong></div>
+    <div><span>ویرایش</span><strong>{{order_edition_name}}</strong></div>
+    <div><span>مبلغ</span><strong>{{order_amount}}</strong></div>
+    <div><span>خریدار</span><strong>{{order_buyer_name}}</strong></div>
+    <div><span>درگاه</span><strong dir="ltr">{{order_gateway}}</strong></div>
+    <div><span>وضعیت</span><strong>{{order_status_fa}}</strong></div>
+    <div><span>رسید (RefNum)</span><strong dir="ltr">{{order_ref_id}}</strong></div>
+  </div>
+  <!-- شرطی: فقط اگر درگاه سپ + وضعیت پرداخت‌شده + رسید موجود باشد (فرم برگشت با تأیید confirm مرورگر): -->
+  <form method="post" action="support-admin.php" onsubmit="return confirm('آیا از برگشت وجه این سفارش در درگاه سپ مطمئن هستید؟');">
+    <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+    <input type="hidden" name="reverse_action" value="reverse">
+    <input type="hidden" name="reverse_order_ref" value="{{order_id}}">
+    <label for="reverse_reason">دلیل برگشت وجه (اختیاری)</label>
+    <input id="reverse_reason" name="reverse_reason" type="text" maxlength="200" autocomplete="off" value="{{reverse_reason_value}}">
+    <p><button class="btn" type="submit">ثبت برگشت وجه (Reverse) در سپ</button></p>
+  </form>
+</div>
+
+<!-- نمای فهرست تیکت‌ها (وقتی id/number در URL نیست) -->
+<div class="admin-section-card">
+  <h2>فهرست تیکت‌ها</h2>
+  <div class="admin-filter-pills">
+    <a class="admin-pill is-active" href="support-admin.php">همه</a>
+    <!-- برای هر وضعیت از TICKET_STATUSES: open=باز · in_progress=در حال پیگیری · closed=بسته -->
+    <a class="admin-pill" href="support-admin.php?status={{status_key}}">{{status_label}}</a>
+  </div>
+  <!-- حالت خالی: <p class="muted">هنوز تیکتی ثبت نشده است.</p> -->
+  <ul class="admin-ticket-list">
+    <li class="admin-ticket-row">
+      <div class="admin-ticket-main">
+        <a class="admin-ticket-num" href="support-admin.php?id={{ticket_id}}&amp;number={{ticket_number}}">{{ticket_number}}</a>
+        <span>{{ticket_subject_label}}</span>
+        <span class="muted">({{ticket_customer_name}})</span>
+      </div>
+      <div class="admin-ticket-meta">
+        <span class="status-pill {{ticket_status_pill_class}}">{{ticket_status_label}}</span>
+        <span>{{ticket_date_jalali}}</span>
+      </div>
+    </li>
+    <!-- × {{tickets_count}} ردیف -->
+  </ul>
+</div>
+</main>
+</body>
+</html>
+
+<!-- نمای یک تیکت (وقتی ?id=&number= معتبر باشد؛ جای بخش فهرست می‌آید، ابزارهای کلید/برگشت بالای آن می‌مانند) -->
+<template data-state="ticket-view">
+<div class="admin-section-card">
+  <h2>تیکت {{ticket_number}} <span class="status-pill {{ticket_status_pill_class}}">{{ticket_status_label}}</span></h2>
+  <div class="summary">
+    <div><span>نام</span><strong>{{ticket_name}}</strong></div>
+    <div><span>موبایل</span><strong dir="ltr">{{ticket_mobile}}</strong></div>
+    <!-- شرطی: فقط اگر ایمیل ثبت شده باشد -->
+    <div><span>ایمیل</span><strong dir="ltr">{{ticket_email}}</strong></div>
+    <div><span>موضوع</span><strong>{{ticket_subject_label}}</strong></div>
+    <!-- شرطی: فقط اگر شماره سفارش/رسید ثبت شده باشد -->
+    <div><span>شماره سفارش/رسید</span><strong dir="ltr">{{ticket_order_ref}}</strong></div>
+    <div><span>تاریخ ثبت</span><strong>{{ticket_date_jalali}}</strong></div>
+  </div>
+  <div class="ticket-message">{{ticket_message}}</div>
+  <!-- برای هر پاسخ (پاسخ پشتیبانی کلاس ticket-reply--support می‌گیرد): -->
+  <div class="ticket-reply ticket-reply--support"><strong>پشتیبانی</strong> <span class="muted">({{reply_date_jalali}})</span><p class="mt-12">{{reply_body}}</p></div>
+  <div class="ticket-reply"><strong>خریدار</strong> <span class="muted">({{reply_date_jalali}})</span><p class="mt-12">{{reply_body}}</p></div>
+</div>
+<form method="post" action="support-admin.php?id={{ticket_id}}&amp;number={{ticket_number}}">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <input type="hidden" name="action" value="reply">
+  <input type="hidden" name="ticket_id" value="{{ticket_id}}">
+  <input type="hidden" name="ticket_number" value="{{ticket_number}}">
+  <label for="reply_body">پاسخ پشتیبانی</label>
+  <textarea id="reply_body" name="reply_body" rows="4" required maxlength="4000"></textarea>
+  <p><button class="btn" type="submit">ارسال پاسخ</button></p>
+</form>
+<form method="post" action="support-admin.php?id={{ticket_id}}&amp;number={{ticket_number}}">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <input type="hidden" name="action" value="status">
+  <input type="hidden" name="ticket_id" value="{{ticket_id}}">
+  <input type="hidden" name="ticket_number" value="{{ticket_number}}">
+  <label for="status">وضعیت</label>
+  <select id="status" name="status">
+    <option value="open">باز</option>
+    <option value="in_progress" selected>در حال پیگیری</option>
+    <option value="closed">بسته</option>
+  </select>
+  <p><button class="btn" type="submit">تغییر وضعیت</button></p>
+</form>
+<p><a href="support-admin.php">بازگشت به فهرست</a></p>
+</template>
+
+<!-- حالت: تیکت پیدا نشد -->
+<template data-state="ticket-not-found">
+<p class="error" role="alert">تیکت پیدا نشد.</p><p><a href="support-admin.php">بازگشت به فهرست</a></p>
+</template>
+
+<!-- حالت: مدیریت پشتیبانی هنوز فعال نشده -->
+<template data-state="admin-disabled">
+<main class="box checkout-page"><h1>مدیریت تیکت‌های پشتیبانی</h1>
+<p><strong>مدیریت پشتیبانی هنوز فعال نشده است.</strong></p>
+<p>رمز مدیریت پشتیبانی (support_admin_password) در config.php هنوز جای‌نگه‌دار است؛ رمز واقعی را بگذارید تا ورود باز شود.</p>
+</main>
+</template>
+
+<!-- حالت: فرم ورود مدیریت -->
+<template data-state="admin-login">
+<main class="box checkout-page"><h1>مدیریت تیکت‌های پشتیبانی</h1>
+<!-- شرطی: خطای ورود -->
+<p class="error" role="alert">{{login_error}}</p>
+<form method="post" action="support-admin.php">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <label for="admin_password">رمز مدیریت پشتیبانی</label>
+  <input id="admin_password" name="password" type="password" required dir="ltr" autocomplete="current-password">
+  <p><button class="btn" type="submit">ورود</button></p>
+</form>
+</main>
+</template>

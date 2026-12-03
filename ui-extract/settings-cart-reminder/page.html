@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  بسته تنظیمات یادآوری سبد رهاشده — settings-cart-reminder
+  بازسازی ایستای صفحه admin/cart_reminder_settings.php (شاخه p1/installer،
+  سرشاخه 07fd7fed). مقادیر پویا با {{...}} مشخص شده‌اند؛ نقشه کامل در SPEC.md.
+  ============================================================================
+-->
+<html lang="fa" dir="rtl" data-anbaryar-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنظیمات یادآوری سبد — انباریار</title>
+<link rel="stylesheet" href="section.css">
+</head>
+<body class="mod-admin">
+
+<!-- ================= قاب پوسته: نوبار بالایی دولیبار (llxHeader) ================= -->
+<header id="id-top" class="side-nav-vert">
+  <div id="tmenu_tooltip" class="tmenu">
+    <div class="tmenudiv">
+      <ul class="tmenu">
+        <!-- آیتم‌های منوی بالایی هسته دولیبار؛ فقط «انباریار» مال این ماژول است -->
+        <li class="tmenu"><a class="tmenulabel" href="{{url_home}}">خانه</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_thirdparties}}">شخص‌سوم‌ها</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_products}}">محصولات</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_agenda}}">دستور کار</a></li>
+        <li class="tmenu tmenusel"><a class="tmenulabel" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">انباریار</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_tools}}">ابزارها</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="login_block usedropdown">
+    <!-- ابزارک‌های تزریق‌شده با js/anbaryar-shell.js: دکمه موبایل و سوئیچر دارک‌مود -->
+    <div class="anbaryar-vx-nav-tools">
+      <button type="button" class="anbaryar-vx-mobile-btn anbaryar-vx-icon-btn" aria-label="منو">{{icon_menu}}</button>
+      <button type="button" class="anbaryar-vx-icon-btn" id="anbaryar-theme-toggle" aria-label="تغییر تم روشن/تیره">{{icon_theme_toggle}}</button>
+    </div>
+    <div class="login_block_tools valignmiddle">
+      <span class="opacitymedium">{{dolibarr_version}}</span>
+      <a class="atoplogin valignmiddle" href="{{url_user_card}}">{{user_login}}</a>
+      <a accesskey="l" href="{{url_logout}}">{{icon_logout}}</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= قاب پوسته: بدنه (سایدبار + محتوا) ================= -->
+<div id="id-container" class="id-container">
+
+  <!-- سایدبار دولیبار (در RTL سمت راست دیده می‌شود) — منوی ماژول از
+       core/modules/modAnbaryar.class.php؛ بلوک برند و نشانه آیتم جاری
+       (anbaryar-current) با js/anbaryar-shell.js تزریق/نشانه‌گذاری می‌شوند -->
+  <div class="side-nav">
+    <div id="id-left">
+      <div class="anbaryar-vx-brand">
+        <a class="anbaryar-vx-brand-link" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">
+          <span class="anbaryar-vx-logo-mark">ا</span>
+          <span class="anbaryar-vx-brand-name">انباریار</span>
+        </a>
+        <button type="button" class="anbaryar-vx-pin" aria-label="جمع‌کردن منو">{{icon_pin}}</button>
+      </div>
+      <div class="blockvmenusearch">
+        <form method="post" action="{{search_action}}">
+          <input type="text" name="search_keyword" placeholder="جستجو">
+        </form>
+      </div>
+      <div class="vmenu">
+        <div class="blockvmenu blockvmenufirst">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">پیشخوان</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/new-invoice.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_invoice">فاکتور جدید</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/balance.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_balance">مانده مشتری</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/report.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report">گزارش سررسید و مانده</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/groups.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_groups">گروه‌های قیمت</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/requests.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_requests">درخواست‌های افزایش اعتبار</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/stock/history.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_stocklog">تاریخچه موجودی</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/reports/expiry.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_expiry">گزارش انقضای لات‌ها</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/reports/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_reports">گزارش‌ها</a></div>
+          <div class="menu_contenu">
+            <a class="vsmenu" href="/anbaryar/reports/inventory-value.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_invvalue">ارزش موجودی</a>
+            <a class="vsmenu" href="/anbaryar/reports/best-sellers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_bestsellers">پرفروش‌ترین‌ها</a>
+            <a class="vsmenu" href="/anbaryar/reports/slow-moving.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_slowmoving">کالاهای کم‌گردش</a>
+            <a class="vsmenu" href="/anbaryar/reports/profit.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_profit">سود کالا و مشتری</a>
+          </div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/stock/labels.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_labels">چاپ لیبل کالا</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/stock/low-stock.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_low_stock">کم‌موجودی‌ها</a></div>
+        </div>
+        <!-- آیتم‌های مدیریتی زیر فقط برای کاربر مدیر (admin) رندر می‌شوند -->
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/appearance.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_appearance">ظاهر و رنگبندی</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/health.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_health">سلامت سیستم</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/backup.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_backup">پشتیبان</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/update.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_update">به‌روزرسانی</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/changelog.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_changelog">تغییرات نسخه</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/roles.php">نقش‌ها و روش ورود</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/sms.php">تنظیمات پیامک</a></div>
+        </div>
+        <div class="blockvmenu blockvmenulast">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/sms-log.php">گزارش پیامک‌ها</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- محتوای اصلی -->
+  <div id="id-right">
+    <div class="fiche">
+
+<!-- ================= بدنه تنظیمات یادآوری سبد رهاشده — htdocs/anbaryar/admin/cart_reminder_settings.php =================
+     حالت نمونه: مقادیر پیش‌فرض (یادآوری غیرفعال، فاصله ۳ روز، سقف ۲ بار، قالب خالی=پیش‌فرض موتور).
+     عنوان صفحه خروجی load_fiche_titre دولیبار است. -->
+<!-- ناوبری مدیریت انباریار — خروجی تابع anbaryar_admin_tabs($current) در admin/_anbaryar_admin.php.
+     بالای همه صفحه‌های مدیریت ماژول چاپ می‌شود. تب جاری کلاس is-active و aria-current="page" می‌گیرد
+     (در این نمونه، تب «پیامک‌ها» فعال فرض شده است). فهرست اول (سلامت تا اعتبار) فقط برای کاربر
+     admin کامل دیده می‌شود؛ سه تب باشگاه برای admin یا دارنده حق anbaryar->admin اضافه می‌شوند. -->
+<nav class="anbaryar-admin-nav" aria-label="ناوبری مدیریت انباریار">
+  <a href="/anbaryar/admin/health.php" class="anbaryar-admin-tab">سلامت سیستم</a>
+  <a href="/anbaryar/admin/backup.php" class="anbaryar-admin-tab">پشتیبان</a>
+  <a href="/anbaryar/admin/update.php" class="anbaryar-admin-tab">به‌روزرسانی</a>
+  <a href="/anbaryar/admin/changelog.php" class="anbaryar-admin-tab">تغییرات نسخه</a>
+  <a href="/anbaryar/admin/roles.php" class="anbaryar-admin-tab">نقش‌ها و روش ورود</a>
+  <a href="/anbaryar/admin/sms.php" class="anbaryar-admin-tab">پیامک‌ها</a>
+  <a href="/anbaryar/admin/appearance.php" class="anbaryar-admin-tab">ظاهر و رنگبندی</a>
+  <a href="/anbaryar/admin/sms-log.php" class="anbaryar-admin-tab">گزارش پیامک‌ها</a>
+  <a href="/anbaryar/admin/abandoned_carts.php" class="anbaryar-admin-tab">سبدهای رهاشده</a>
+  <a href="/anbaryar/admin/cart_reminder_settings.php" class="anbaryar-admin-tab is-active" aria-current="page">تنظیمات یادآوری سبد</a>
+  <a href="/anbaryar/credit/requests.php" class="anbaryar-admin-tab">اعتبار و مانده‌ها</a>
+  <!-- سه تب زیر فقط برای admin یا دارنده حق anbaryar->admin رندر می‌شوند -->
+  <a href="/anbaryar/admin/customer_club.php" class="anbaryar-admin-tab">تنظیمات باشگاه</a>
+  <a href="/anbaryar/admin/customer_club_list.php" class="anbaryar-admin-tab">فهرست باشگاه</a>
+  <a href="/anbaryar/admin/customer_club_adjust.php" class="anbaryar-admin-tab">تعدیل امتیاز</a>
+</nav>
+
+
+<div class="titre">تنظیمات یادآوری سبد رهاشده</div>
+
+<!-- پیام نتیجه ذخیره همین‌جا می‌آید: <p role="status">{{status_message}}</p>
+     («تنظیمات ذخیره شد.» / «مقادیر نامعتبرند؛ فاصله ۱ تا ۳۶۵ روز، سقف ۱ تا ۱۰ و قالب شامل {0} و {1} باشد.» / «درخواست معتبر نیست؛ صفحه را تازه کنید.» / «ذخیره تنظیمات انجام نشد.») -->
+
+<p>ارسال واقعی به تنظیمات ارائه‌دهنده پیامک وابسته است. متن خالی از قالب پیش‌فرض استفاده می‌کند؛ {0} نام مشتری و {1} نام سبد است.</p>
+
+<form method="post">
+  <input type="hidden" name="token" value="{{csrf_token}}">
+  <p><label><input type="checkbox" name="enabled" value="1"> یادآوری فعال باشد</label></p>
+  <p><label for="delay">فاصله یادآوری (روز، ۱ تا ۳۶۵)</label><br><input id="delay" name="delay" inputmode="numeric" required value="۳"></p>
+  <p><label for="max">حداکثر یادآوری (۱ تا ۱۰)</label><br><input id="max" name="max" inputmode="numeric" required value="۲"></p>
+  <p><label for="template">قالب پیامک</label><br><textarea id="template" name="template" maxlength="500" rows="4" style="max-width:100%"></textarea></p>
+  <button class="button" type="submit">ذخیره</button>
+</form>
+
+    </div><!-- /.fiche -->
+  </div><!-- /#id-right -->
+</div><!-- /#id-container -->
+
+<!-- فوتر دولیبار (llxFooter): خط نسخه/کپی‌رایت هسته؛ متن دقیق به پیکربندی نصب بستگی دارد -->
+<footer id="dolibarr-footer">{{dolibarr_footer}}</footer>
+
+</body>
+</html>

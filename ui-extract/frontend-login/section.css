@@ -1,0 +1,108 @@
+/* بسته frontend-login — استایل‌های مؤثر بر صفحه ورود
+   مبدأ همه بلوک‌ها: apps/bazarin/src/style.css (LoginPage.vue استایل scoped ندارد)
+   استایل ZagInput/ZagButton/ZagCard: بسته frontend-shell، بخش C */
+
+.bz-page {
+  display: grid;
+  gap: var(--zag-space-6);
+  font-family: var(--zag-font-sans);
+  color: var(--zag-text-primary);
+}
+
+.bz-stack {
+  display: grid;
+  gap: var(--zag-space-4);
+}
+
+.bz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zag-space-2);
+}
+
+.bz-muted {
+  margin: var(--zag-space-0);
+  color: var(--zag-text-secondary);
+  font-size: var(--zag-font-size-sm);
+  line-height: var(--zag-line-height-normal);
+}
+
+.bz-form {
+  display: grid;
+  gap: var(--zag-space-4);
+  max-inline-size: 30rem;
+}
+
+.bz-login-card {
+  max-inline-size: 34rem;
+}
+
+.bz-login-heading {
+  margin: var(--zag-space-0);
+  font-size: var(--zag-font-size-lg);
+  font-weight: var(--zag-font-weight-semibold);
+  color: var(--zag-text-primary);
+}
+
+.bz-mode-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--zag-space-2);
+  padding: var(--zag-space-1);
+  border: 1px solid var(--zag-border);
+  border-radius: var(--zag-radius-md);
+  background-color: var(--zag-bg-raised);
+  inline-size: fit-content;
+}
+
+.bz-mode-tab {
+  min-block-size: var(--zag-space-8);
+  padding-inline: var(--zag-space-3);
+  padding-block: var(--zag-space-1);
+  border: 1px solid transparent;
+  border-radius: var(--zag-radius-sm);
+  background-color: transparent;
+  color: var(--zag-text-secondary);
+  font-family: var(--zag-font-sans);
+  font-size: var(--zag-font-size-sm);
+  font-weight: var(--zag-font-weight-medium);
+  cursor: pointer;
+}
+
+.bz-mode-tab--active {
+  background-color: var(--zag-bg-surface);
+  border-color: var(--zag-border);
+  color: var(--zag-primary);
+}
+
+.bz-mode-tab:focus-visible {
+  outline: 2px solid var(--zag-primary);
+  outline-offset: 2px;
+}
+
+.bz-mode-tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* بنر خطای کلی فرم */
+.bz-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--zag-space-3);
+  padding-inline: var(--zag-space-5);
+  padding-block: var(--zag-space-4);
+  border: 1px solid var(--zag-border);
+  border-inline-start: var(--zag-space-1) solid var(--zag-warning);
+  border-radius: var(--zag-radius-lg);
+  background-color: var(--zag-bg-surface);
+  color: var(--zag-text-primary);
+}
+
+.bz-banner--danger {
+  border-inline-start-color: var(--zag-danger);
+  color: var(--zag-danger);
+}

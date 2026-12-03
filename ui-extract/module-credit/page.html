@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  بسته استخراج UI «اعتبار و چک» (module-credit) — page.html
+  ----------------------------------------------------------------------------
+  بازسازی ایستای ۸ صفحه بخش اعتبار و چک ماژول انباریار، استخراج‌شده از سورس:
+    ریشه: htdocs/anbaryar/credit/  (شاخه p1/installer، سرشاخه 07fd7fed)
+    هدر مشترک: credit/_credit_head.php (۲۳۲ خط) — ناوبری و سبک کامپوننت‌ها
+  هر صفحه با کامنت بنر جدا آمده است. ناوبری مشترک anbaryar_credit_nav()
+  فقط یک بار در ابتدای بدنه آمده و در SPEC.md ارجاع داده شده است؛ در اجرای
+  واقعی هر صفحه آن را با کلید جاری خودش صدا می‌زند.
+  قرارداد جای‌نگهدارها: هر مقدار پویا {{...}} است؛ نقشه کامل در SPEC.md.
+  کلاس‌ها، idها، نام فیلدها، اکشن فرم‌ها و قلاب‌های JS دقیقاً عین سورس‌اند.
+  توکن CSRF در همه فرم‌های POST با <input type="hidden" name="token"> آمده
+  و مقدارش {{csrf_token}} است. حالت تیره: data-anbaryar-theme="dark" روی html.
+  صفحه‌ها داخل قاب دولیبار (llxHeader/llxFooter) رندر می‌شوند؛ قاب در این
+  بسته تکرار نشده است (به بسته پایلوت داشبورد رجوع شود) — این فایل فقط
+  بدنه هر صفحه را دارد، به‌جز print.php که سند مستقل بدون قاب است.
+  ============================================================================
+-->
+<html lang="fa" dir="rtl" data-anbaryar-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اعتبار و چک — انباریار</title>
+<link rel="stylesheet" href="section.css">
+</head>
+<body class="mod-admin page-anbaryar-credit">
+
+<!-- ============================================================================
+     ناوبری مشترک درون‌ماژولی — credit/_credit_head.php
+     تابع anbaryar_credit_nav($current) ← anbaryar_module_nav_render()
+     آیتم «گزارش‌ها» فقط برای مدیر (admin) به فهرست اضافه می‌شود.
+     صفحه جاری: کلاس active + aria-current="page" (این‌جا: new-invoice).
+     cheques.php و cheque_card.php این ناوبری را صدا نمی‌زنند؛ cheques.php
+     به‌جای آن anbaryar_module_nav_render را با یک آیتم «فهرست چک‌ها» دارد
+     (در بخش خودش آمده است).
+     ============================================================================ -->
+<nav class="anbaryar-credit-nav" aria-label="ناوبری درون‌ماژولی">
+  <a href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard" class="anbaryar-credit-navlink">پیشخوان</a>
+  <a href="/anbaryar/credit/new-invoice.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_invoice" class="anbaryar-credit-navlink active" aria-current="page">فاکتور جدید</a>
+  <a href="/anbaryar/credit/balance.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_balance" class="anbaryar-credit-navlink">مانده مشتری</a>
+  <a href="/anbaryar/credit/report.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report" class="anbaryar-credit-navlink">گزارش سررسید و مانده</a>
+  <a href="/anbaryar/credit/requests.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_requests" class="anbaryar-credit-navlink">درخواست‌های افزایش اعتبار</a>
+  <a href="/anbaryar/credit/groups.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_groups" class="anbaryar-credit-navlink">گروه‌های قیمت</a>
+  <!-- شرطی: فقط مدیر -->
+  <a href="/anbaryar/reports/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_reports" class="anbaryar-credit-navlink">گزارش‌ها</a>
+</nav>
+
+<!-- اسکریپت مشترک قفل فرم از anbaryar_credit_styles() در _credit_head.php:
+     روی submit هر فرم دارای data-anbaryar-lock، تابع anbaryarLockForm(f)
+     فرم را قفل می‌کند (dataset.anbaryarSubmitted) و دکمه‌ها را با متن
+     data-anbaryar-busy-text غیرفعال می‌کند؛ ارسال دوم جلوش گرفته می‌شود. -->
+
+<!-- ============================================================================
+     صفحه ۱ از ۸ — فاکتور جدید
+     سورس: htdocs/anbaryar/credit/new-invoice.php (۶۰۹ خط)
+     عنوان llxHeader: «فاکتور جدید — انباریار» — کلاس بدنه: page-anbaryar-credit
+     ============================================================================ -->
+<section id="page-new-invoice" aria-label="فاکتور جدید">
+<h2>فاکتور جدید</h2>
+<p class="anbaryar-muted">صدور فاکتور فروش با قیمت و اعتبار درستِ همان مشتری — شماره فاکتور خودکار صادر می‌شود؛ تاریخ امروز: {{today_jalali}}</p>
+<!-- ناوبری مشترک: anbaryar_credit_nav('new-invoice') — بالای فایل -->
+
+<!-- شرطی: پس از صدور موفق (issuedInvoiceId > 0) -->
+<div class="anbaryar-banner anbaryar-banner-ok">فاکتور {{issued_invoice_ref}} ({{issued_total}}) صادر شد.</div>
+<!-- گونه پیش‌نویس: «فاکتور {{issued_invoice_ref}} ({{issued_total}}) به‌صورت پیش‌نویس ذخیره شد.» -->
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+  <a class="anbaryar-btn anbaryar-btn-primary" href="/anbaryar/credit/print.php?type=facture&amp;facid={{issued_invoice_id}}" target="_blank">چاپ فاکتور</a>
+  <!-- شرطی: فقط وقتی پیش‌نویس نیست -->
+  <form method="POST" action="/anbaryar/credit/new-invoice.php?socid={{socid}}" style="margin:0;" data-anbaryar-lock>
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="send_sms">
+    <input type="hidden" name="facid" value="{{issued_invoice_id}}">
+    <button type="submit" class="anbaryar-btn anbaryar-btn-secondary" data-anbaryar-busy-text="در حال انجام…">ارسال پیامک به مشتری</button>
+  </form>
+  <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/new-invoice.php">فاکتور جدید</a>
+  <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/balance.php?socid={{socid}}">پرونده مالی مشتری</a>
+</div>
+
+<!-- شرطی: گیت اعتبار سرورساید فاکتور را مسدود کرده است (blockedAttempt) -->
+<div class="anbaryar-banner anbaryar-banner-danger" id="anbaryar-block-banner-server">{{blocked_message}}
+  <div style="margin-top:10px;"><a href="#anbaryar-credit-request" class="anbaryar-btn anbaryar-btn-secondary" onclick="anbFocusRequest(event)">درخواست افزایش اعتبار</a></div>
+</div>
+
+<!-- انتخاب مشتری (GET؛ با onchange خودکار submit می‌شود) -->
+<form method="GET" action="/anbaryar/credit/new-invoice.php" class="anbaryar-card" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;">
+  <div style="flex:1;min-width:240px;">
+    <label class="anbaryar-label" for="socid">مشتری</label>
+    <select name="socid" id="socid" class="anbaryar-input" onchange="this.form.submit()">
+      <option value="0">— مشتری را انتخاب کنید —</option>
+      <!-- ردیف مشتری (×N)؛ مشتری جاری selected دارد -->
+      <option value="{{customer_id}}">{{customer_name}}</option>
+    </select>
+  </div>
+  <button type="submit" class="anbaryar-btn anbaryar-btn-secondary">نمایش</button>
+</form>
+
+<!-- حالت خالی: هیچ مشتری‌ای ثبت نشده است -->
+<div class="anbaryar-banner anbaryar-banner-info">هنوز مشتری‌ای ثبت نشده است. <a href="/societe/card.php?action=create">ساخت مشتری تازه</a></div>
+
+<!-- شرطی: مشتری انتخاب شده است (soc !== null) -->
+<p class="anbaryar-muted">{{price_level_label}} (خودکار) — قیمت ویژه تک‌مشتری با برچسب «ویژه» مشخص می‌شود.</p>
+
+<!-- کارت اعتبار مشتری — anbaryar_credit_card() در _credit_head.php -->
+<div class="anbaryar-card anbaryar-card-soft">
+  <div style="font-weight:700;margin-bottom:8px;">کارت اعتبار مشتری — {{customer_name}}</div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
+    <div>مانده: <strong>{{credit_balance}}</strong></div>
+    <div>سقف: <strong>{{credit_limit}}</strong></div>
+    <span class="{{credit_state_pill_class}} anbaryar-pill">{{credit_state_label}}</span>
+  </div>
+  <div class="anbaryar-pctbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{credit_pct_valuenow}}" aria-label="درصد مصرف سقف"><div style="width:{{credit_pct_width}}%;background:{{credit_bar_color}};"></div></div>
+  <div class="anbaryar-muted">{{credit_pct_text}}</div>
+</div>
+<!-- حالت‌های کارت: بدون سقف (pill-info/«بدون سقف»)، در سقف (pill-ok)،
+     نزدیک سقف ≥۸۰٪ (pill-warn)، از سقف گذشته ≥۱۰۰٪ (pill-bad) -->
+
+<!-- شرطی: درخواست افزایش اعتبار در انتظار برای همین مشتری -->
+<div class="anbaryar-banner anbaryar-banner-info" id="anbaryar-credit-request">یک درخواست افزایش اعتبار برای این مشتری در انتظار بررسی مدیر است (سقف درخواستی: {{pending_requested_limit}}).</div>
+
+<!-- فرم صدور فاکتور -->
+<form method="POST" action="/anbaryar/credit/new-invoice.php?socid={{socid}}" id="anbaryar-invoice-form" data-anbaryar-lock>
+  <input type="hidden" name="token" value="{{csrf_token}}">
+  <input type="hidden" name="action" value="issue" id="anbaryar-form-action">
+  <div class="anbaryar-card">
+    <h3 style="margin-top:0;">اقلام</h3>
+    <!-- حالت خالی کالا: هیچ کالای قابل فروشی نیست -->
+    <div class="anbaryar-banner anbaryar-banner-info">کالایی برای فروش در دسترس نیست. <a href="/product/card.php?action=create">ساخت کالا</a></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-start;">
+      <div style="flex:1;min-width:220px;position:relative;">
+        <input type="text" id="anbaryar-product-search" class="anbaryar-input" placeholder="جست‌وجوی کالا: نام، کد یا بارکد…" autocomplete="off" aria-label="جست‌وجوی کالا">
+        <div id="anbaryar-product-results" role="listbox" aria-label="نتایج جست‌وجوی کالا" style="display:none;position:absolute;top:calc(100% + 4px);right:0;left:0;z-index:50;background:var(--anbaryar-card-bg,#fff);border:1px solid var(--anbaryar-border,#dbdade);border-radius:0.375rem;box-shadow:0 0.25rem 1.125rem rgba(75,70,92,0.1);max-height:280px;overflow-y:auto;">
+          <!-- نتیجه جست‌وجو (با JS از ANB_PRODUCTS ساخته می‌شود؛ حداکثر ۳۰ نتیجه) -->
+          <div class="anbaryar-product-result" role="option" data-pid="{{product_id}}" style="padding:10px 14px;border-bottom:1px solid rgba(75,70,92,0.08);cursor:pointer;box-sizing:border-box;"><div style="font-weight:700;">{{product_label}} ({{product_ref}})</div><div style="font-size:13px;color:var(--anbaryar-text-muted,#6f6b7d);">{{product_price}} — <span>{{product_stock_text}}</span></div></div>
+          <!-- حالت بدون نتیجه: «کالایی با این مشخصات پیدا نشد.» -->
+        </div>
+        <p class="anbaryar-muted" id="anbaryar-product-count" style="margin:6px 0 0;">{{products_count}} کالا — برای یافتن سریع، نام، کد یا بارکد را تایپ کنید.</p>
+      </div>
+      <button type="button" class="anbaryar-btn anbaryar-btn-secondary" id="anbaryar-add-line">افزودن کالا</button>
+    </div>
+    <p id="anbaryar-add-hint" class="anbaryar-banner anbaryar-banner-danger" style="display:none;">کالایی انتخاب نشده است؛ نام، کد یا بارکد کالا را جست‌وجو کنید و از فهرست نتایج انتخاب کنید.</p>
+    <table class="anbaryar-table anbaryar-cards-table" id="anbaryar-lines-table">
+      <thead><tr><th>کالا</th><th>تعداد</th><th>قیمت واحد</th><th>تخفیف ٪</th><th>جمع</th><th></th></tr></thead>
+      <tbody id="anbaryar-lines-body">
+        <!-- ردیف قلم — با JS (anbAddLine) ساخته می‌شود؛ الگوی عین خروجی JS سورس:
+             tr دارای data-price / data-vat / data-stock است -->
+        <tr data-price="{{line_unit_price_raw}}" data-vat="{{line_vat_raw}}" data-stock="{{line_stock_raw}}">
+          <td data-label="کالا">{{line_product_label}} {{line_special_suffix}}<span class="anb-stock-warn anbaryar-pill anbaryar-pill-warn" style="display:none;margin-right:8px;">{{line_stock_warning}}</span></td>
+          <td data-label="تعداد"><input type="number" name="qty[]" class="anb-qty anbaryar-input" value="{{line_qty}}" min="1" step="1" style="width:90px" aria-label="تعداد"></td>
+          <td data-label="قیمت واحد">{{line_unit_price}} {{line_special_suffix}}</td>
+          <td data-label="تخفیف ٪"><input type="number" name="discount[]" class="anb-disc anbaryar-input" value="{{line_discount}}" min="0" max="100" step="1" style="width:80px" aria-label="تخفیف درصد"></td>
+          <td data-label="جمع" class="anb-line-total">{{line_total}}</td>
+          <td data-label="حذف" class="anbaryar-actions-cell"><input type="hidden" name="productid[]" value="{{line_product_id}}"><button type="button" class="anbaryar-btn anbaryar-btn-secondary">حذف</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="anbaryar-muted" id="anbaryar-empty-lines">هنوز کالایی اضافه نشده است.</p>
+    <noscript><div class="anbaryar-banner anbaryar-banner-danger" style="margin-top:12px;">برای افزودن کالا به فاکتور، جاوااسکریپت مرورگر باید روشن باشد.</div></noscript>
+  </div>
+
+  <div class="anbaryar-card">
+    <div style="display:flex;gap:24px;flex-wrap:wrap;">
+      <div>جمع اقلام: <strong id="anbaryar-total-ht">۰ تومان</strong></div>
+      <div>مالیات: <strong id="anbaryar-total-vat">۰ تومان</strong></div>
+      <div>مبلغ نهایی: <strong id="anbaryar-total-ttc">۰ تومان</strong></div>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;">
+      <div>
+        <label class="anbaryar-label" for="paymethod">پرداخت</label>
+        <select name="paymethod" id="paymethod" class="anbaryar-input">
+          <option value="credit">نسیه</option>
+          <option value="cash">نقد</option>
+          <option value="card">کارت‌به‌کارت</option>
+        </select>
+      </div>
+      <div>
+        <label class="anbaryar-label">سررسید</label>
+        <!-- خروجی Form::selectDate($restoreDueTs, 'duedate', ...) هسته دولیبار:
+             سه select با نام‌های duedateday / duedatemonth / duedateyear -->
+        <select name="duedateday" aria-label="روز سررسید"><option value="{{due_day}}">{{due_day}}</option></select>
+        <select name="duedatemonth" aria-label="ماه سررسید"><option value="{{due_month}}">{{due_month}}</option></select>
+        <select name="duedateyear" aria-label="سال سررسید"><option value="{{due_year}}">{{due_year}}</option></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- بنر مسدودیت زنده (JS): وقتی مانده + مبلغ از سقف بگذرد نمایش داده می‌شود -->
+  <div id="anbaryar-block-banner" class="anbaryar-banner anbaryar-banner-danger" style="display:none;">{{block_banner_text}}</div>
+  <div class="anbaryar-sticky-cta">
+    <button type="button" class="anbaryar-btn anbaryar-btn-secondary" data-anbaryar-busy-text="در حال انجام…">ذخیره پیش‌نویس</button>
+    <!-- دکمه صدور در رندر disabled است؛ فقط anbRecalc (JS) آن را فعال می‌کند -->
+    <button type="submit" class="anbaryar-btn anbaryar-btn-primary" id="anbaryar-issue-btn" data-anbaryar-busy-text="در حال انجام…" disabled>صدور فاکتور</button>
+  </div>
+</form>
+<!-- قلاب‌های JS فرم صدور (عین سورس، دست نخورد):
+     - دکمه «ذخیره پیش‌نویس» type=button است؛ onclick آن مقدار #anbaryar-form-action
+       را save_draft می‌کند، anbaryarLockForm(f) را صدا می‌زند و f.submit() می‌کند.
+     - توابع اسکریپت درون‌خطی صفحه: anbRecalc (محاسبه زنده + گیت UI)، anbAddLine،
+       anbAddSelected، anbRenderResults، anbBarcodeMatch، anbPrefillRequest،
+       anbFocusRequest؛ داده‌ها: ANB_BALANCE / ANB_LIMIT / ANB_BLOCKING /
+       ANB_LIMITTEXT / ANB_PRODUCTS / ANB_RESTORE_LINES (JSON درون‌خطی).
+     - کالای تکراری ردیف تازه نمی‌سازد: تعداد روی ردیف موجود جمع و ردیف هایلایت می‌شود. -->
+
+<!-- شرطی: درخواست در انتظاری برای این مشتری نیست -->
+<div class="anbaryar-card" id="anbaryar-credit-request">
+  <h3 style="margin-top:0;">درخواست افزایش اعتبار</h3>
+  <form method="POST" action="/anbaryar/credit/new-invoice.php?socid={{socid}}" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;" data-anbaryar-lock>
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="request_increase">
+    <div><label class="anbaryar-label" for="requested_limit">سقف درخواستی (تومان)</label><input type="number" min="1" step="1" name="requested_limit" id="requested_limit" class="anbaryar-input" value="{{prefill_requested_limit}}" required></div>
+    <div style="flex:1;min-width:200px;"><label class="anbaryar-label" for="reason">دلیل</label><input type="text" name="reason" id="reason" class="anbaryar-input" placeholder="مثلاً فروش بیشتر در ماه جاری"></div>
+    <button type="submit" class="anbaryar-btn anbaryar-btn-secondary" data-anbaryar-busy-text="در حال انجام…">درخواست افزایش اعتبار</button>
+  </form>
+</div>
+</section>
+
+<!-- ============================================================================
+     صفحه ۲ از ۸ — مانده مشتری / پرونده مالی مشتری
+     سورس: htdocs/anbaryar/credit/balance.php (۷۲۴ خط)
+     عنوان llxHeader: «مانده مشتری — انباریار» — کلاس بدنه: page-anbaryar-credit
+     اسکریپت اضافی هدر: /anbaryar/js/anbaryar-customer-select.js
+     خروجی فرعی: ?export=statement_csv (دانلود CSV، بدون HTML)
+     ============================================================================ -->
+<section id="page-balance" aria-label="مانده مشتری">
+<h2>مانده مشتری</h2>
+<!-- ناوبری مشترک: anbaryar_credit_nav('balance') — بالای فایل -->
+
+<!-- انتخاب مشتری (GET) — نسخه پیشرفته جست‌وجوپذیر با JS فعال می‌شود:
+     .anbaryar-customer-picker[data-anbaryar-customer-picker] و بلوک
+     .anbaryar-customer-picker-enhanced[hidden]؛ بدون JS همان select کار می‌کند -->
+<form method="GET" action="/anbaryar/credit/balance.php" class="anbaryar-card anbaryar-customer-picker-form">
+  <div class="anbaryar-customer-picker" data-anbaryar-customer-picker>
+    <label class="anbaryar-label" id="anbaryar-customer-label" for="socid">مشتری</label>
+    <select name="socid" id="socid" class="anbaryar-input" aria-labelledby="anbaryar-customer-label" onchange="this.form.submit()">
+      <option value="0">— مشتری را انتخاب کنید —</option>
+      <option value="{{customer_id}}">{{customer_name}}</option>
+    </select>
+    <div class="anbaryar-customer-picker-enhanced" hidden>
+      <div class="anbaryar-customer-search-wrap">
+        <input type="search" id="socid-search" class="anbaryar-input anbaryar-customer-search" dir="rtl" autocomplete="off" placeholder="نام مشتری را جست‌وجو کنید" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="socid-options" aria-describedby="socid-search-status">
+        <ul class="anbaryar-customer-options" id="socid-options" role="listbox" aria-labelledby="anbaryar-customer-label" hidden>
+          <li class="anbaryar-customer-option" role="option" aria-selected="false">{{customer_name}}</li>
+        </ul>
+      </div>
+      <div class="anbaryar-customer-search-status" id="socid-search-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <button type="submit" class="anbaryar-btn anbaryar-btn-secondary">نمایش</button>
+</form>
+
+<!-- حالت بدون انتخاب: «مشتری را انتخاب کنید تا پرونده مالی او را ببینید.»
+     حالت خالی کل: بنر زیر -->
+<div class="anbaryar-banner anbaryar-banner-info">هنوز مشتری‌ای ثبت نشده است. <a href="/societe/card.php?action=create">ساخت مشتری تازه</a></div>
+
+<!-- شرطی: مشتری انتخاب شده است — از این‌جا به بعد فقط با soc معتبر -->
+<p><a href="/societe/card.php?socid={{socid}}">→ بازگشت به پرونده مشتری</a> &nbsp;·&nbsp; <span class="anbaryar-muted">{{customer_name}} — {{price_level_label}}</span></p>
+
+<div class="anbaryar-card">چک‌های در جریان: <strong>{{cheques_in_progress_total}}</strong></div>
+<!-- شرطی: مشتری چک برگشتی دارد (bouncedCount > 0) -->
+<div class="anbaryar-banner anbaryar-banner-danger">هشدار: مشتری چک برگشتی دارد. <a href="/anbaryar/credit/balance.php?socid={{socid}}&amp;tab=cheques">مشاهده چک‌ها</a></div>
+
+<!-- دو کارت مانده / سقف -->
+<div style="display:flex;gap:16px;flex-wrap:wrap;">
+  <div class="anbaryar-card" style="flex:1;min-width:260px;">
+    <div class="anbaryar-muted">مانده کل</div>
+    <div class="anbaryar-kpi-big">{{credit_balance}}</div>
+    <!-- شرطی: سقف ثبت شده است (pct !== null)؛ رنگ نوار: ≥۱۰۰٪ #ea5455، ≥۸۰٪ #ff9f43، وگرنه #28c76f -->
+    <div class="anbaryar-pctbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{credit_pct_valuenow}}" aria-label="درصد مصرف سقف"><div style="width:{{credit_pct_width}}%;background:{{credit_bar_color}};"></div></div>
+    <div class="anbaryar-muted">{{credit_pct_text}}</div>
+  </div>
+  <div class="anbaryar-card" style="flex:1;min-width:260px;">
+    <div class="anbaryar-muted">سقف اعتبار</div>
+    <div class="anbaryar-kpi-big">{{credit_limit}}</div>
+    <!-- گونه الف: درخواست در انتظار -->
+    <p class="anbaryar-muted">درخواست افزایش به {{pending_requested_limit}} در انتظار بررسی مدیر است.</p>
+    <!-- گونه ب (شرطی: حق نوشتن اعتبار): فرم درخواست افزایش درون کارت سقف -->
+    <form method="POST" action="/anbaryar/credit/balance.php?socid={{socid}}" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;" data-anbaryar-lock>
+      <input type="hidden" name="token" value="{{csrf_token}}">
+      <input type="hidden" name="action" value="request_increase">
+      <input type="number" min="1" step="1" name="requested_limit" class="anbaryar-input" style="width:170px;" placeholder="سقف درخواستی (تومان)" required>
+      <button type="submit" class="anbaryar-btn anbaryar-btn-secondary" data-anbaryar-busy-text="در حال انجام…">درخواست افزایش</button>
+    </form>
+  </div>
+</div>
+
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+  <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/print.php?type=statement&amp;socid={{socid}}">چاپ صورت‌حساب</a>
+  <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/balance.php?socid={{socid}}&amp;export=statement_csv">خروجی CSV صورت‌حساب</a>
+</div>
+
+<!-- زبانه‌های پرونده (همان الگوی anbaryar-credit-nav؛ زبانه «چک‌های برگشتی»
+     شرطی: مدیر یا دارای حق facture/lire) — پارامتر tab در نشانی -->
+<div class="anbaryar-credit-nav">
+  <a href="/anbaryar/credit/balance.php?socid={{socid}}&amp;tab=open" class="anbaryar-credit-navlink active" aria-current="page">فاکتورهای باز</a>
+  <a href="/anbaryar/credit/balance.php?socid={{socid}}&amp;tab=payments" class="anbaryar-credit-navlink">پرداخت‌ها</a>
+  <a href="/anbaryar/credit/balance.php?socid={{socid}}&amp;tab=due" class="anbaryar-credit-navlink">سررسیدها</a>
+  <a href="/anbaryar/credit/balance.php?socid={{socid}}&amp;tab=history" class="anbaryar-credit-navlink">تاریخچه</a>
+  <a href="/anbaryar/credit/balance.php?socid={{socid}}&amp;tab=contacts" class="anbaryar-credit-navlink">تماس‌ها و یادداشت‌ها</a>
+  <a href="/anbaryar/credit/balance.php?socid={{socid}}&amp;tab=cheques" class="anbaryar-credit-navlink">چک‌های برگشتی</a>
+</div>
+
+<!-- زبانه open (پیش‌فرض) -->
+<div id="tab-open">
+  <!-- حالت خالی: «فاکتور بازی نیست — این مشتری بدهی ندارد.» -->
+  <div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;">
+    <table class="anbaryar-table anbaryar-cards-table">
+      <thead><tr><th>شماره</th><th>تاریخ</th><th>مبلغ</th><th>مانده</th><th>سررسید</th><th>روزهای تأخیر</th><th></th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-label="شماره"><strong>{{invoice_ref}}</strong></td>
+          <td data-label="تاریخ">{{invoice_date_jalali}}</td>
+          <td data-label="مبلغ">{{invoice_total}}</td>
+          <td data-label="مانده"><strong>{{invoice_remaining}}</strong></td>
+          <td data-label="سررسید">{{invoice_due_jalali}}</td>
+          <td data-label="روزهای تأخیر"><span class="anbaryar-pill anbaryar-pill-bad">{{invoice_overdue_days}} روز تأخیر</span></td>
+          <!-- شرطی: حق ثبت پرداخت؛ پیوند به فرم پرداخت همین زبانه با payfacid -->
+          <td data-label="پرداخت" class="anbaryar-actions-cell"><a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/balance.php?socid={{socid}}&amp;tab=open&amp;payfacid={{invoice_id}}#anbaryar-payform">ثبت پرداخت</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- فرم ثبت پرداخت (شرطی: حق facture/paiement یا مدیر) -->
+  <div class="anbaryar-card" id="anbaryar-payform">
+    <h3 style="margin-top:0;">ثبت پرداخت{{payform_invoice_suffix}}</h3>
+    <form method="POST" action="/anbaryar/credit/balance.php?socid={{socid}}&amp;tab=open" data-anbaryar-lock>
+      <input type="hidden" name="token" value="{{csrf_token}}">
+      <input type="hidden" name="action" value="add_payment">
+      <input type="hidden" name="facid" value="{{pay_facid}}">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;"><label class="anbaryar-label" for="amount">مبلغ (تومان)</label><input type="number" min="1" step="1" name="amount" id="amount" class="anbaryar-input" value="{{pay_amount_prefill}}" required><div class="anbaryar-muted">پیش‌فرض: {{pay_prefill_label}}</div></div>
+        <div><label class="anbaryar-label" for="paymethod-balance">روش پرداخت</label><select name="paymethod" id="paymethod-balance" class="anbaryar-input"><option value="cash">نقد</option><option value="card">کارت‌به‌کارت</option></select></div>
+        <div><label class="anbaryar-label">تاریخ پرداخت</label>
+          <!-- Form::selectDate($todayTs, 'paydate', ...) → paydateday/paydatemonth/paydateyear -->
+          <select name="paydateday" aria-label="روز پرداخت"><option value="{{pay_day}}">{{pay_day}}</option></select>
+          <select name="paydatemonth" aria-label="ماه پرداخت"><option value="{{pay_month}}">{{pay_month}}</option></select>
+          <select name="paydateyear" aria-label="سال پرداخت"><option value="{{pay_year}}">{{pay_year}}</option></select>
+          <div class="anbaryar-muted">پیش‌فرض امروز ({{today_jalali}})</div>
+        </div>
+        <div style="flex:1;min-width:200px;"><label class="anbaryar-label" for="note">توضیح</label><input type="text" name="note" id="note" class="anbaryar-input" placeholder="اختیاری"></div>
+      </div>
+      <div class="anbaryar-sticky-cta"><button type="submit" class="anbaryar-btn anbaryar-btn-primary" data-anbaryar-busy-text="در حال انجام…">ثبت پرداخت</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- زبانه payments — حالت خالی: «هنوز پرداختی ثبت نشده است.» -->
+<div id="tab-payments">
+  <div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;">
+    <table class="anbaryar-table anbaryar-cards-table">
+      <thead><tr><th>تاریخ</th><th>فاکتور</th><th>روش</th><th>مبلغ</th></tr></thead>
+      <tbody>
+        <tr><td data-label="تاریخ">{{payment_date_jalali}}</td><td data-label="فاکتور">{{payment_invoice_ref}}</td><td data-label="روش">{{payment_method_label}}</td><td data-label="مبلغ">{{payment_amount}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- زبانه due — حالت خالی: «سررسیدی نیست — فاکتور بازی وجود ندارد.»
+     بج وضعیت ردیف: بدون سررسید (anbaryar-pill ساده) / تأخیر (pill-bad) /
+     سررسید امروز (pill-warn) / N روز مانده (pill-ok) -->
+<div id="tab-due">
+  <div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;">
+    <table class="anbaryar-table anbaryar-cards-table">
+      <thead><tr><th>شماره</th><th>سررسید</th><th>مانده</th><th>وضعیت</th><th></th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-label="شماره"><strong>{{invoice_ref}}</strong></td>
+          <td data-label="سررسید">{{invoice_due_jalali}}</td>
+          <td data-label="مانده">{{invoice_remaining}}</td>
+          <td data-label="وضعیت"><span class="anbaryar-pill {{due_status_pill_class}}">{{due_status_label}}</span></td>
+          <!-- شرطی: فقط سررسیدگذشته/امروز و دارای حق نوشتن — فرم یادآوری پیامکی؛
+               در غیر این صورت متن راهنما («هنوز سررسید نرسیده» یا «—») -->
+          <td data-label="یادآوری" class="anbaryar-actions-cell">
+            <form method="POST" action="/anbaryar/credit/balance.php?socid={{socid}}&amp;tab=due" style="margin:0;" data-anbaryar-lock>
+              <input type="hidden" name="token" value="{{csrf_token}}">
+              <input type="hidden" name="action" value="remind">
+              <input type="hidden" name="facid" value="{{invoice_id}}">
+              <button type="submit" class="anbaryar-btn anbaryar-btn-secondary" data-anbaryar-busy-text="در حال انجام…">یادآوری پیامکی</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- زبانه contacts — رویدادهای Agenda هسته؛ ساخت تماس با فرم هسته است -->
+<div id="tab-contacts">
+  <p>
+    <a class="anbaryar-btn anbaryar-btn-primary" href="/comm/action/card.php?action=create&amp;socid={{socid}}&amp;backtopage={{contacts_backtopage_urlencoded}}">ثبت تماس تازه</a>
+    <!-- کلید جابه‌جایی رویدادهای سیستمی: showsys=1 / بدون آن -->
+    <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/balance.php?socid={{socid}}&amp;tab=contacts&amp;showsys=1">نمایش رویدادهای سیستمی</a>
+  </p>
+  <!-- حالت خالی: «تماس کاربری برای این مشتری ثبت نشده است.» (+ پیوند نمایش سیستمی‌ها) -->
+  <div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;">
+    <table class="anbaryar-table anbaryar-cards-table">
+      <thead><tr><th>تاریخ</th><th>نوع</th><th>عنوان</th><th>یادداشت</th><th>وضعیت</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-label="تاریخ">{{contact_datetime_jalali}}</td>
+          <td data-label="نوع">{{contact_type}} <!-- شرطی سیستمی: <span class="anbaryar-pill">سیستمی</span> --></td>
+          <td data-label="عنوان"><a href="/comm/action/card.php?id={{contact_id}}"><strong>{{contact_label}}</strong></a></td>
+          <td data-label="یادداشت">{{contact_note_short}}</td>
+          <td data-label="وضعیت"><span class="anbaryar-pill {{contact_status_pill_class}}">{{contact_status_label}}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- زبانه history — بلوک پیامک بالای تاریخچه سقف؛ خطای خواندن لاگ پیامک
+     بلوک را بی‌صدا حذف می‌کند (صفحه نمی‌شکند) -->
+<div id="tab-history">
+  <div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;">
+    <p style="margin:4px 0 8px;"><strong>پیامک‌های این مشتری</strong> — ارسال موفق: {{sms_sent_count}}؛ آخرین ارسال: {{sms_last_sent_jalali}}</p>
+    <!-- حالت خالی پیامک: «پیامکی برای این مشتری ثبت نشده است.» -->
+    <table class="anbaryar-table anbaryar-cards-table">
+      <thead><tr><th>تاریخ</th><th>نوع</th><th>وضعیت</th><th>متن</th></tr></thead>
+      <tbody>
+        <tr><td data-label="تاریخ">{{sms_date_jalali}}</td><td data-label="نوع">{{sms_kind_label}}</td><td data-label="وضعیت">{{sms_status_label}}</td><td data-label="متن">{{sms_message}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- تاریخچه اعتبار: سقف ۵۰ رویداد، با hist=+۵۰ صفحه‌به‌صفحه بیشتر می‌شود؛
+       حالت خالی: «تاریخچه‌ای برای این مشتری ثبت نشده است.» -->
+  <div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;">
+    <table class="anbaryar-table anbaryar-cards-table">
+      <thead><tr><th>تاریخ</th><th>رویداد</th></tr></thead>
+      <tbody>
+        <tr><td data-label="تاریخ">{{history_datetime_jalali}}</td><td data-label="رویداد">{{history_text}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/balance.php?socid={{socid}}&amp;tab=history&amp;hist={{history_next_limit}}">نمایش رویدادهای بیشتر</a></p>
+</div>
+
+<!-- زبانه cheques (چک‌های برگشتی) -->
+<div id="tab-cheques">
+  <!-- شرطی: برای هر چک وصول‌شده یک فرم «ثبت برگشت چک» (فقط مدیر/حق creer) -->
+  <form method="POST" class="anbaryar-card" action="/anbaryar/credit/balance.php?socid={{socid}}&amp;tab=cheques">
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="bounce_cheque">
+    <input type="hidden" name="cheque_id" value="{{cleared_cheque_id}}">
+    چک وصول‌شده {{cleared_cheque_sayadi_fa}} — {{cleared_cheque_amount}}
+    <button type="submit" class="anbaryar-btn anbaryar-btn-secondary">ثبت برگشت چک</button>
+  </form>
+  <!-- حالت خالی: «چک برگشتی برای این مشتری ثبت نشده است.» -->
+  <div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;">
+    <table class="anbaryar-table anbaryar-cards-table">
+      <thead><tr><th>شناسه صیادی</th><th>مبلغ</th><th>سررسید</th><th></th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-label="شناسه صیادی">{{bounced_cheque_sayadi}}</td>
+          <td data-label="مبلغ">{{bounced_cheque_amount}}</td>
+          <td data-label="سررسید">{{bounced_cheque_due_jalali}}</td>
+          <td data-label="نمایش" class="anbaryar-actions-cell"><a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/cheque_card.php?action=view&amp;id={{bounced_cheque_id}}">نمایش چک</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<p><a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/new-invoice.php?socid={{socid}}">فاکتور جدید برای این مشتری</a></p>
+</section>
+
+<!-- ============================================================================
+     صفحه ۳ از ۸ — گزارش سررسید و مانده نسیه
+     سورس: htdocs/anbaryar/credit/report.php (۲۶۹ خط)
+     عنوان llxHeader: «گزارش سررسید و مانده نسیه — انباریار»
+     خروجی فرعی: ?export=csv (دانلود CSV) و حالت چاپ ?print=1&perpage=0
+     ============================================================================ -->
+<section id="page-report" aria-label="گزارش سررسید و مانده">
+<h2>گزارش سررسید و مانده نسیه</h2>
+<!-- حالت چاپ: زیرعنوان «نسخه چاپی — همهٔ {{report_total_rows}} مشتری این فیلتر»
+     (یا گونه جست‌وجوشده) و اسکریپت window.print() هنگام load -->
+<!-- ناوبری مشترک: anbaryar_credit_nav('report') — بالای فایل -->
+
+<div style="display:flex;gap:16px;flex-wrap:wrap;">
+  <div class="anbaryar-card" style="flex:1;min-width:200px;"><div class="anbaryar-muted">مانده نسیه کل</div><div class="anbaryar-kpi-big">{{report_total_balance}}</div></div>
+  <div class="anbaryar-card" style="flex:1;min-width:200px;"><div class="anbaryar-muted">مشتری بدهکار</div><div class="anbaryar-kpi-big">{{report_debtor_count}} مشتری</div></div>
+  <div class="anbaryar-card" style="flex:1;min-width:200px;"><div class="anbaryar-muted">از سقف گذشته</div><div class="anbaryar-kpi-big" style="color:var(--anbaryar-danger-text,#5e2222);">{{report_over_limit_count}} مشتری</div></div>
+</div>
+
+<!-- فیلترها (همان الگوی ناوبری؛ پارامتر filter و جست‌وجوی جاری q حفظ می‌شود) -->
+<div class="anbaryar-credit-nav">
+  <a href="/anbaryar/credit/report.php?filter=all" class="anbaryar-credit-navlink active">همه</a>
+  <a href="/anbaryar/credit/report.php?filter=due_today" class="anbaryar-credit-navlink">سررسید امروز</a>
+  <a href="/anbaryar/credit/report.php?filter=overdue" class="anbaryar-credit-navlink">سررسید گذشته</a>
+  <a href="/anbaryar/credit/report.php?filter=over_limit" class="anbaryar-credit-navlink">از سقف گذشته</a>
+</div>
+<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+  <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/report.php?filter={{report_filter}}&amp;export=csv">خروجی CSV</a>
+  <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/report.php?filter={{report_filter}}&amp;perpage=0&amp;print=1">چاپ گزارش</a>
+</div>
+
+<!-- جست‌وجوی نام (فقط جدول را پالایه می‌کند؛ در چاپ حذف می‌شود) -->
+<form method="GET" action="/anbaryar/credit/report.php" class="anbaryar-noprint" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:flex-end;">
+  <input type="hidden" name="filter" value="{{report_filter}}">
+  <div><label class="anbaryar-label" for="q">جست‌وجوی نام مشتری</label><input type="text" name="q" id="q" class="anbaryar-input" style="width:240px;" value="{{report_search_q}}"></div>
+  <button type="submit" class="anbaryar-btn anbaryar-btn-primary">جست‌وجو</button>
+  <!-- شرطی: جست‌وجو فعال است -->
+  <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/report.php?filter={{report_filter}}">پاک‌کردن جست‌وجو</a>
+</form>
+<!-- شرطی: بازخورد شمارشی جست‌وجو -->
+<p class="anbaryar-muted">{{report_search_found_count}} مشتری با این نام پیدا شد — جمع‌های بالا و خروجی CSV مربوط به کل فهرست این فیلتر است، نه فقط نتیجه جست‌وجو.</p>
+
+<!-- حالت خالی: «مشتری بدهکاری با این فیلتر نیست.» / با جست‌وجو: «مشتری‌ای با این نام در این فهرست نیست.» -->
+<div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;">
+  <table class="anbaryar-table anbaryar-cards-table">
+    <thead><tr><th>مشتری</th><th>مانده</th><th>سقف</th><th>درصد سقف</th><th>سررسید</th><th>روزهای تأخیر</th><th>فاکتورهای باز</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-label="مشتری"><a href="/anbaryar/credit/balance.php?socid={{report_customer_id}}"><strong>{{report_customer_name}}</strong></a></td>
+        <td data-label="مانده"><strong>{{report_customer_balance}}</strong></td>
+        <td data-label="سقف">{{report_customer_limit}}</td>
+        <td data-label="درصد سقف"><span class="anbaryar-pill {{report_pct_pill_class}}">{{report_pct_text}}</span></td>
+        <td data-label="سررسید">{{report_nearest_due_jalali}}</td>
+        <td data-label="روزهای تأخیر"><span class="anbaryar-pill anbaryar-pill-bad">{{report_overdue_days}} روز تأخیر</span></td>
+        <td data-label="فاکتورهای باز">{{report_open_count}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- صفحه‌بندی (فقط وقتی pages > 1؛ بیرون چاپ): متن «نمایش {{page_from}} تا
+     {{page_to}} از {{report_total_rows}} مشتری» + پیوندهای قبلی/شماره‌ها/بعدی
+     + انتخاب‌گر اندازه صفحه (۲۰ / ۵۰ / همه) — همه با کلاس anbaryar-credit-navlink -->
+<p class="anbaryar-muted">نمایش {{page_from}} تا {{page_to}} از {{report_total_rows}} مشتری</p>
+<div class="anbaryar-credit-nav anbaryar-noprint">
+  <a class="anbaryar-credit-navlink" href="/anbaryar/credit/report.php?filter={{report_filter}}&amp;page={{page_prev}}&amp;perpage={{report_perpage}}">قبلی</a>
+  <span class="anbaryar-credit-navlink active" aria-current="page">{{page_current_fa}}</span>
+  <a class="anbaryar-credit-navlink" href="/anbaryar/credit/report.php?filter={{report_filter}}&amp;page={{page_next}}&amp;perpage={{report_perpage}}">بعدی</a>
+</div>
+<div class="anbaryar-credit-nav anbaryar-noprint">
+  <span class="anbaryar-credit-navlink active">۲۰</span>
+  <a class="anbaryar-credit-navlink" href="/anbaryar/credit/report.php?filter={{report_filter}}&amp;page=1&amp;perpage=50">۵۰</a>
+  <a class="anbaryar-credit-navlink" href="/anbaryar/credit/report.php?filter={{report_filter}}&amp;page=1&amp;perpage=0">همه</a>
+</div>
+
+<!-- کارت صداقت کمیسیون (همیشه؛ بیرون چاپ) -->
+<div class="anbaryar-card anbaryar-noprint"><h3 style="margin-top:0;">کمیسیون بازاریاب</h3><p>فرمول کمیسیون بازاریاب هنوز قطعی نشده است — در انتظار بازخورد ۳ عمده‌فروش واقعی است. تا آن موقع هیچ محاسبه یا گزارش کمیسیونی ساخته نمی‌شود.</p></div>
+</section>
+
+<!-- ============================================================================
+     صفحه ۴ از ۸ — گروه‌های قیمت مشتری
+     سورس: htdocs/anbaryar/credit/groups.php (۳۰۲ خط) — فقط مدیر (admin)
+     عنوان llxHeader: «گروه‌های قیمت مشتری — انباریار»
+     ============================================================================ -->
+<section id="page-groups" aria-label="گروه‌های قیمت">
+<h2>گروه‌های قیمت مشتری</h2>
+<p class="anbaryar-muted">یک قیمت برای همه اعضای یک گروه (مثلاً همه سوپرمارکت‌ها). اولویت: قیمت ویژه تک‌مشتری، بعد گروهی، بعد سطح قیمت مشتری، بعد قیمت پایه.</p>
+<!-- ناوبری مشترک: anbaryar_credit_nav('groups') — بالای فایل -->
+
+<!-- شرطی: فهرست کالا به سقف ۵۰۰ رسیده است -->
+<div class="anbaryar-banner anbaryar-banner-warn">فهرست انتخاب کالا فقط ۵۰۰ کالای اول (بر اساس نام) را نشان می‌دهد؛ اگر کالای موردنظرتان در فهرست نیست، فعلاً از این صفحه قابل قیمت‌گذاری گروهی نیست.</div>
+
+<div class="anbaryar-card">
+  <h3 style="margin-top:0;">گروه تازه</h3>
+  <form method="POST" action="/anbaryar/credit/groups.php" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;">
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="create_group">
+    <div><label class="anbaryar-label" for="label">نام گروه</label><input type="text" name="label" id="label" class="anbaryar-input" placeholder="مثلاً سوپرمارکت‌ها" required></div>
+    <div style="flex:1;min-width:200px;"><label class="anbaryar-label" for="note-group">توضیح</label><input type="text" name="note" id="note-group" class="anbaryar-input" placeholder="اختیاری"></div>
+    <button type="submit" class="anbaryar-btn anbaryar-btn-primary">ساخت گروه</button>
+  </form>
+</div>
+
+<!-- حالت خالی: «هنوز گروهی ساخته نشده است.» — کارت هر گروه (×N): -->
+<div class="anbaryar-card">
+  <h3 style="margin-top:0;">{{group_label}} <span class="anbaryar-muted">({{group_members_count}} عضو)</span></h3>
+  <p class="anbaryar-muted">{{group_note}}</p>
+  <form method="POST" action="/anbaryar/credit/groups.php" style="margin:0 0 12px;">
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="delete_group">
+    <input type="hidden" name="groupid" value="{{group_id}}">
+    <button type="submit" class="anbaryar-btn anbaryar-btn-danger">حذف گروه</button>
+    <!-- قلاب JS: onclick دکمه confirm('گروه «{{group_label}}» حذف شود؟') است؛
+         حذف فقط برای گروه خالی (بدون عضو و بدون قیمت) موفق می‌شود -->
+  </form>
+  <!-- اعضای گروه: هر عضو یک pill با فرم درون‌خطی «برداشتن» -->
+  <p style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+    <span class="anbaryar-pill anbaryar-pill-info" style="display:inline-flex;align-items:center;gap:6px;margin:2px;">{{member_name}}
+      <form method="POST" action="/anbaryar/credit/groups.php" style="display:inline;margin:0;">
+        <input type="hidden" name="token" value="{{csrf_token}}">
+        <input type="hidden" name="action" value="remove_member">
+        <input type="hidden" name="groupid" value="{{group_id}}">
+        <input type="hidden" name="socid" value="{{member_id}}">
+        <button type="submit" class="anbaryar-btn anbaryar-btn-secondary" style="min-height:0;padding:1px 8px;font-size:11px;border-radius:999px;" aria-label="برداشتن {{member_name}} از گروه">برداشتن</button>
+        <!-- قلاب JS: onclick confirm('این مشتری از گروه برداشته شود؟') -->
+      </form>
+    </span>
+  </p>
+  <form method="POST" action="/anbaryar/credit/groups.php" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="add_member">
+    <input type="hidden" name="groupid" value="{{group_id}}">
+    <select name="socid" class="anbaryar-input" style="flex:1;min-width:200px;" aria-label="مشتری برای افزودن به گروه">
+      <option value="0">— مشتری را انتخاب کنید —</option>
+      <option value="{{customer_id}}">{{customer_name}}</option>
+    </select>
+    <button type="submit" class="anbaryar-btn anbaryar-btn-secondary">افزودن به گروه</button>
+  </form>
+  <!-- جدول قیمت‌های گروهی گروه (شرطی: دست‌کم یک قیمت) -->
+  <table class="anbaryar-table anbaryar-cards-table">
+    <thead><tr><th>کالا</th><th>قیمت گروهی</th><th></th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-label="کالا">{{group_price_product_label}} ({{group_price_product_ref}})</td>
+        <td data-label="قیمت گروهی"><strong>{{group_price_amount}}</strong></td>
+        <td data-label="حذف" class="anbaryar-actions-cell">
+          <form method="POST" action="/anbaryar/credit/groups.php" style="margin:0;">
+            <input type="hidden" name="token" value="{{csrf_token}}">
+            <input type="hidden" name="action" value="delete_price">
+            <input type="hidden" name="groupid" value="{{group_id}}">
+            <input type="hidden" name="productid" value="{{group_price_product_id}}">
+            <button type="submit" class="anbaryar-btn anbaryar-btn-secondary">حذف</button>
+            <!-- قلاب JS: onclick confirm با نام کالا و مبلغ قیمت گروهی -->
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <form method="POST" action="/anbaryar/credit/groups.php" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="set_price">
+    <input type="hidden" name="groupid" value="{{group_id}}">
+    <select name="productid" class="anbaryar-input" style="flex:1;min-width:200px;" aria-label="کالا برای ثبت قیمت گروهی">
+      <option value="0">— کالا را انتخاب کنید —</option>
+      <option value="{{product_id}}">{{product_label}} ({{product_ref}})</option>
+    </select>
+    <input type="number" min="1" step="1" name="price" class="anbaryar-input" style="width:180px;" placeholder="قیمت گروهی (تومان)" aria-label="قیمت گروهی (تومان)" required>
+    <button type="submit" class="anbaryar-btn anbaryar-btn-primary">ثبت قیمت گروهی</button>
+  </form>
+</div>
+</section>
+
+<!-- ============================================================================
+     صفحه ۵ از ۸ — درخواست‌های افزایش اعتبار
+     سورس: htdocs/anbaryar/credit/requests.php (۸۹ خط) — فقط مدیر (admin)
+     عنوان llxHeader: «درخواست‌های افزایش اعتبار — انباریار»
+     ============================================================================ -->
+<section id="page-requests" aria-label="درخواست‌های افزایش اعتبار">
+<h2>درخواست‌های افزایش اعتبار</h2>
+<p class="anbaryar-muted">درخواست مشتریانی که بدهی‌شان با فاکتور تازه از سقف می‌گذرد؛ تأیید یعنی سقف مشتری به مبلغ درخواستی می‌رسد و پس از آن صدور فاکتور ممکن می‌شود.</p>
+<!-- ناوبری مشترک: anbaryar_credit_nav('requests') — بالای فایل -->
+
+<!-- حالت خالی -->
+<div class="anbaryar-card"><p>درخواستی در انتظار نیست.</p></div>
+
+<div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;">
+  <table class="anbaryar-table anbaryar-cards-table">
+    <thead><tr><th>مشتری</th><th>سقف کنونی</th><th>سقف درخواستی</th><th>دلیل</th><th>تاریخ درخواست</th><th></th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-label="مشتری"><a href="/anbaryar/credit/balance.php?socid={{request_socid}}"><strong>{{request_customer}}</strong></a></td>
+        <td data-label="سقف کنونی">{{request_current_limit}}</td>
+        <td data-label="سقف درخواستی"><strong>{{request_requested_limit}}</strong></td>
+        <td data-label="دلیل">{{request_reason}}</td>
+        <td data-label="تاریخ درخواست">{{request_date_jalali}}</td>
+        <td data-label="تصمیم" class="anbaryar-actions-cell">
+          <form method="POST" action="/anbaryar/credit/requests.php" style="display:flex;gap:8px;flex-wrap:wrap;margin:0;" data-anbaryar-lock>
+            <input type="hidden" name="token" value="{{csrf_token}}">
+            <input type="hidden" name="requestid" value="{{request_id}}">
+            <input type="text" name="note" class="anbaryar-input" style="width:150px;" placeholder="توضیح (اختیاری)" aria-label="توضیح تصمیم">
+            <button type="submit" name="action" value="approve" class="anbaryar-btn anbaryar-btn-primary" data-anbaryar-busy-text="در حال انجام…">تأیید</button>
+            <button type="submit" name="action" value="reject" class="anbaryar-btn anbaryar-btn-danger" data-anbaryar-busy-text="در حال انجام…">رد</button>
+            <!-- قلاب JS: onclick هر دو دکمه confirm(...) با نام مشتری و سقف درخواستی همان ردیف است -->
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+<!-- ============================================================================
+     صفحه ۶ از ۸ — فهرست چک‌های دریافتی
+     سورس: htdocs/anbaryar/credit/cheques.php (۱۱۱ خط)
+     عنوان llxHeader: «فهرست چک‌های دریافتی» (بدون پسوند و بدون کلاس بدنه اختصاصی)
+     ناوبری این صفحه anbaryar_credit_nav نیست: anbaryar_module_nav_render با
+     یک آیتم «فهرست چک‌ها» است. کل بدنه داخل <div dir="rtl"> است.
+     ============================================================================ -->
+<section id="page-cheques" aria-label="فهرست چک‌ها">
+<nav class="anbaryar-credit-nav" aria-label="ناوبری درون‌ماژولی">
+  <a href="/anbaryar/credit/cheques.php" class="anbaryar-credit-navlink active" aria-current="page">فهرست چک‌ها</a>
+</nav>
+<div dir="rtl">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+    <a class="anbaryar-btn anbaryar-btn-primary" href="/anbaryar/credit/cheque_card.php?action=create">ثبت چک دریافتی</a>
+    <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/cheques.php">همه چک‌های باز</a>
+    <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/cheques.php?attention=1">چک‌های نیازمند اقدام</a>
+    <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/cheques.php?due=today">سررسید امروز</a>
+    <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/cheques.php?due=overdue">سررسید گذشته</a>
+    <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/cheques.php?due=next7">سررسید تا ۷ روز آینده</a>
+  </div>
+
+  <form method="GET" action="/anbaryar/credit/cheques.php" class="anbaryar-card">
+    <label class="anbaryar-label" for="socid-cheques">مشتری</label>
+    <input class="anbaryar-input" type="number" min="1" name="socid" id="socid-cheques" value="{{cheques_socid}}" inputmode="numeric">
+    <input type="hidden" name="due" value="{{cheques_due_filter}}">
+    <!-- شرطی: حالت توجه فعال است -->
+    <input type="hidden" name="attention" value="1">
+    <button class="anbaryar-btn anbaryar-btn-secondary" type="submit" style="margin-top:8px;">اعمال فیلتر</button>
+  </form>
+
+  <!-- حالت خطا (فقط حالت توجه): <div class="anbaryar-card" role="alert">خواندن چک‌های نیازمند اقدام ممکن نشد.</div>
+       حالت خالی: <div class="anbaryar-card">چکی برای نمایش وجود ندارد.</div> -->
+  <div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;">
+    <table class="anbaryar-table anbaryar-cards-table">
+      <thead><tr><th>شناسه صیادی</th><th>مشتری</th><th>مبلغ</th><th>سررسید</th><th>وضعیت</th><th></th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-label="شناسه صیادی">{{cheque_sayadi}}</td>
+          <td data-label="مشتری">{{cheque_customer_name}}</td>
+          <td data-label="مبلغ">{{cheque_amount}}</td>
+          <td data-label="سررسید">{{cheque_due_jalali}}</td>
+          <td data-label="وضعیت">{{cheque_status_label}}</td>
+          <td data-label="نمایش" class="anbaryar-actions-cell"><a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/credit/cheque_card.php?action=view&amp;id={{cheque_id}}">نمایش چک</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- برچسب‌های وضعیت: registered ثبت‌شده / deposited واگذار به بانک /
+       cleared وصول‌شده / bounced برگشتی / returned عودت / وگرنه «نامشخص» -->
+</div>
+</section>
+
+<!-- ============================================================================
+     صفحه ۷ از ۸ — کارت چک دریافتی (ثبت / نمایش / تغییر وضعیت)
+     سورس: htdocs/anbaryar/credit/cheque_card.php (۲۱۸ خط)
+     عنوان llxHeader: «چک دریافتی» — بدون ناوبری درون‌ماژولی؛ کل بدنه در <div dir="rtl">
+     دارایی اضافی: css/jalali-picker.css + js/jalali-picker.js و اسکریپت
+     درون‌خطی اتصال AnbaryarJalali به فیلدهای due_date و action_date
+     حالت‌ها با پارامتر action: create | view&id=N (وگرنه redirect به cheques.php)
+     ============================================================================ -->
+<section id="page-cheque-card" aria-label="چک دریافتی">
+<div dir="rtl">
+
+<!-- حالت create — بنرهای خطای اعتبارسنجی (به‌ازای هر خطا یکی):
+     sayadi: «شناسه صیادی باید ۱۶ رقم باشد.» / amount: «مبلغ باید بیشتر از صفر باشد.» /
+     save: «ذخیره اطلاعات چک انجام نشد.» / وگرنه: «اطلاعات واردشده معتبر نیست.» -->
+<div class="anbaryar-banner anbaryar-banner-danger">{{cheque_form_error}}</div>
+
+<div class="anbaryar-card">
+  <h2>ثبت چک دریافتی</h2>
+  <form method="POST" action="/anbaryar/credit/cheque_card.php" data-anbaryar-lock>
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="create">
+    <!-- فیلدها با حلقه روی آرایه فیلدهای سورس ساخته می‌شوند؛ همه required اند
+         و پس از خطا با مقدار پست‌شده برمی‌گردند -->
+    <div style="margin-bottom:12px;"><label class="anbaryar-label" for="sayadi">شناسه صیادی</label><input class="anbaryar-input" type="text" name="sayadi" id="sayadi" value="{{cheque_sayadi_input}}" required></div>
+    <div style="margin-bottom:12px;"><label class="anbaryar-label" for="bank">بانک</label><input class="anbaryar-input" type="text" name="bank" id="bank" value="{{cheque_bank_input}}" required></div>
+    <div style="margin-bottom:12px;"><label class="anbaryar-label" for="branch">شعبه</label><input class="anbaryar-input" type="text" name="branch" id="branch" value="{{cheque_branch_input}}" required></div>
+    <div style="margin-bottom:12px;"><label class="anbaryar-label" for="account_iban">شماره حساب / شبا</label><input class="anbaryar-input" type="text" name="account_iban" id="account_iban" value="{{cheque_iban_input}}" required></div>
+    <div style="margin-bottom:12px;"><label class="anbaryar-label" for="amount-cheque">مبلغ (تومان)</label><input class="anbaryar-input" type="number" name="amount" id="amount-cheque" value="{{cheque_amount_input}}" min="1" step="1" required></div>
+    <div style="margin-bottom:12px;"><label class="anbaryar-label" for="due_date">تاریخ سررسید (سال/ماه/روز شمسی)</label><input class="anbaryar-input" type="text" name="due_date" id="due_date" value="{{cheque_due_input}}" required></div>
+    <div style="margin-bottom:12px;"><label class="anbaryar-label" for="drawer_name">صادرکننده چک</label><input class="anbaryar-input" type="text" name="drawer_name" id="drawer_name" value="{{cheque_drawer_input}}" required></div>
+    <div style="margin-bottom:12px;"><label class="anbaryar-label" for="socid-cheque">شناسه مشتری</label><input class="anbaryar-input" type="number" name="socid" id="socid-cheque" value="{{cheque_socid_input}}" required></div>
+    <!-- یادداشت ثابت زیر فرم: اگر ماژول facture فعال است «اتصال اختیاری فاکتور
+         در این فرم ارائه نشده است.» وگرنه «ثبت چک بدون اتصال به فاکتور امکان‌پذیر است.» -->
+    <div class="anbaryar-muted">اتصال اختیاری فاکتور در این فرم ارائه نشده است.</div>
+    <div class="anbaryar-sticky-cta"><button class="anbaryar-btn anbaryar-btn-primary" type="submit">ثبت چک دریافتی</button></div>
+  </form>
+</div>
+
+<!-- حالت view — وقتی چک پیدا نشود: <div class="anbaryar-card">چک پیدا نشد.</div>
+     بنر خطای تغییر وضعیت: «تغییر وضعیت انتخاب‌شده مجاز نیست.» -->
+<div class="anbaryar-card">
+  <h2>چک دریافتی</h2>
+  <p>شناسه صیادی: <strong>{{cheque_sayadi}}</strong></p>
+  <p>مشتری: {{cheque_customer_name}}</p>
+  <p>بانک: {{cheque_bank}} — شعبه: {{cheque_branch}}</p>
+  <p>مبلغ: {{cheque_amount}}</p>
+  <p>سررسید: {{cheque_due_jalali}}</p>
+  <p>وضعیت: {{cheque_status_label}}</p>
+  <h3>فاکتورهای مرتبط</h3>
+  <p>{{cheque_invoices_text}}</p>
+  <h3>تاریخچه وضعیت</h3>
+  <!-- ردیف رویداد (×N): «{{event_from_label}} ← {{event_to_label}} — {{event_date_jalali}}»؛
+       from خالی یعنی «ثبت اولیه» -->
+  <p>{{event_from_label}} ← {{event_to_label}} — {{event_date_jalali}}</p>
+
+  <!-- فرم تغییر وضعیت — شرطی: حق نوشتن و وضعیت در registered/deposited/cleared؛
+       گزینه‌ها به وضعیت جاری بستگی دارند (از registered: هر چهار؛ از deposited:
+       وصول/برگشتی/عودت؛ از cleared: فقط برگشتی) -->
+  <form method="POST" action="/anbaryar/credit/cheque_card.php" data-anbaryar-lock>
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="transition">
+    <input type="hidden" name="id" value="{{cheque_id}}">
+    <label class="anbaryar-label" for="to_status">تغییر وضعیت</label>
+    <select class="anbaryar-input" name="to_status" id="to_status">
+      <option value="deposited">واگذار به بانک</option>
+      <option value="cleared">وصول‌شده</option>
+      <option value="bounced">برگشتی</option>
+      <option value="returned">عودت</option>
+    </select>
+    <label class="anbaryar-label" for="action_date">تاریخ اقدام (سال/ماه/روز شمسی، اختیاری)</label>
+    <input class="anbaryar-input" type="text" name="action_date" id="action_date" value="{{cheque_action_date_input}}" placeholder="۱۴۰۵/۰۹/۰۹">
+    <button class="anbaryar-btn anbaryar-btn-primary" type="submit" style="margin-top:12px;">تغییر وضعیت</button>
+  </form>
+</div>
+<!-- قلاب JS انتهای صفحه (عین سورس): روی DOMContentLoaded برای due_date و
+     action_date، AnbaryarJalali.attach(el, id+"_") صدا زده می‌شود، دکمه
+     «بستن تقویم» (.ajp-btn) به .ajp-foot پاپ‌آپ افزوده می‌شود و Escape
+     پاپ‌آپ را می‌بندد. کلاس‌های پاپ‌آپ در css/jalali-picker.css است. -->
+</div>
+</section>
+
+<!-- ============================================================================
+     صفحه ۸ از ۸ — چاپ فاکتور / پیش‌فاکتور / صورت‌حساب مشتری
+     سورس: htdocs/anbaryar/credit/print.php (۳۸۳ خط)
+     سند مستقل: بدون llxHeader/llxFooter و بدون قاب دولیبار؛ خودش
+     <!DOCTYPE html> کامل چاپ می‌کند، css/anbaryar.css را پیوند می‌دهد و
+     سبک چاپ را با anbaryar_print_doc_styles() درون‌خطی می‌آورد (در section.css).
+     پارامترها: ?type=facture&facid=N | ?type=propale&propalid=N | ?type=statement&socid=N
+     ============================================================================ -->
+<section id="page-print" aria-label="چاپ سند">
+<div class="anbaryar-print">
+  <div class="anbaryar-print-actions"><button onclick="window.print()" style="min-height:44px;padding:0.6rem 1.25rem;border-radius:0.375rem;background:#7367f0;color:#fff;border:none;font-weight:500;cursor:pointer;">چاپ</button></div>
+
+  <!-- گونه facture / propale -->
+  <div class="anbaryar-print-head">
+    <div>
+      <div class="anbaryar-print-title-row"><h1>{{doc_title}}</h1><span class="anbaryar-pill {{doc_status_pill_class}}">{{doc_status_label}}</span></div>
+      <div>شماره: {{doc_ref}}</div>
+      <div>تاریخ: {{doc_date_jalali}}</div>
+      <!-- facture: «سررسید: {{doc_due_jalali}}» / propale: «اعتبار قیمت تا: {{doc_due_jalali}}» (شرطی: تاریخ هست) -->
+      <div>سررسید: {{doc_due_jalali}}</div>
+      <!-- شرطی: یادداشت عمومی سند -->
+      <div><strong>توضیحات:</strong> {{doc_note_public}}</div>
+    </div>
+    <div style="text-align:left;">
+      <strong>{{seller_name}}</strong>
+      <div>{{seller_address}}</div>
+      <div>تلفن: {{seller_phone}}</div>
+    </div>
+  </div>
+  <div><strong>خریدار:</strong> {{buyer_name}}</div>
+  <div><strong>نشانی:</strong> {{buyer_address}}</div>
+  <div><strong>تلفن:</strong> {{buyer_phone}}</div>
+  <div><strong>موبایل:</strong> {{buyer_mobile}}</div>
+  <div class="anbaryar-print-table-wrap">
+    <table>
+      <thead><tr><th>ردیف</th><th>شرح کالا</th><th>تعداد</th><th>قیمت واحد</th><th>تخفیف ٪</th><th>مالیات ٪</th><th>جمع</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>{{line_row_no_fa}}</td>
+          <td>{{line_label}}</td>
+          <td>{{line_qty_fa}}</td>
+          <td>{{line_unit_price}}</td>
+          <td>{{line_discount_pct_fa}}</td>
+          <td>{{line_vat_pct_fa}}</td>
+          <td>{{line_total_ttc}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="anbaryar-print-totals">
+    <div><span>جمع اقلام:</span><strong>{{doc_total_ht}}</strong></div>
+    <div><span>مالیات:</span><strong>{{doc_total_vat}}</strong></div>
+    <div><span>مبلغ نهایی:</span><strong>{{doc_total_ttc}}</strong></div>
+  </div>
+  <div class="anbaryar-print-sign"><div>مهر و امضای فروشنده</div><div>امضای خریدار</div></div>
+
+  <!-- گونه statement (صورت‌حساب مشتری) — اسکلت جدا روی همان CSS چاپ:
+       سربرگ «صورت‌حساب مشتری» + تاریخ صدور، بلوک فروشنده/خریدار مثل بالا،
+       نوار خلاصه (مانده کل / سقف اعتبار / درصد مصرف سقف)، سپس: -->
+  <h2>فاکتورهای باز</h2>
+  <div class="anbaryar-print-table-wrap">
+    <table>
+      <thead><tr><th>ردیف</th><th>شماره</th><th>تاریخ</th><th>سررسید</th><th>مبلغ</th><th>پرداخت‌شده</th><th>مانده</th><th>روزهای تأخیر</th></tr></thead>
+      <tbody>
+        <!-- حالت خالی: <tr><td colspan="8">فاکتور بازی ندارد — بدهی این مشتری صفر است.</td></tr> -->
+        <tr><td>{{stmt_row_no_fa}}</td><td>{{stmt_invoice_ref}}</td><td>{{stmt_invoice_date_jalali}}</td><td>{{stmt_invoice_due_jalali}}</td><td>{{stmt_invoice_total}}</td><td>{{stmt_invoice_paid}}</td><td>{{stmt_invoice_remaining}}</td><td>{{stmt_invoice_overdue_text}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>پرداخت‌های اخیر</h2>
+  <!-- شرطی: بیش از ۱۰ پرداخت: «نمایش ۱۰ پرداخت اخیر از {{stmt_payments_total_fa}}» -->
+  <div class="anbaryar-print-sub">نمایش ۱۰ پرداخت اخیر از {{stmt_payments_total_fa}}</div>
+  <div class="anbaryar-print-table-wrap">
+    <table>
+      <thead><tr><th>تاریخ</th><th>فاکتور</th><th>روش</th><th>مبلغ</th></tr></thead>
+      <tbody>
+        <!-- حالت خالی: <tr><td colspan="4">پرداختی ثبت نشده است.</td></tr> -->
+        <tr><td>{{stmt_payment_date_jalali}}</td><td>{{stmt_payment_ref}}</td><td>{{stmt_payment_method}}</td><td>{{stmt_payment_amount}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="anbaryar-print-totals">
+    <div><span>مانده قابل پرداخت:</span><strong>{{stmt_balance}}</strong></div>
+  </div>
+  <div class="anbaryar-print-sign"><div>مهر و امضای فروشنده</div><div>امضای خریدار</div></div>
+</div>
+</section>
+
+</body>
+</html>

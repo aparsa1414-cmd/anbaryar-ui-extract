@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  بسته تنظیمات ظاهر و رنگبندی — settings-appearance
+  بازسازی ایستای صفحه admin/appearance.php (شاخه p1/installer، سرشاخه 07fd7fed).
+  مقادیر پویا با {{...}} مشخص شده‌اند؛ نقشه کامل در SPEC.md.
+  ============================================================================
+-->
+<html lang="fa" dir="rtl" data-anbaryar-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ظاهر و رنگبندی — انباریار</title>
+<link rel="stylesheet" href="section.css">
+</head>
+<body class="mod-admin page-anbaryar-appearance">
+
+<!-- ================= قاب پوسته: نوبار بالایی دولیبار (llxHeader) ================= -->
+<header id="id-top" class="side-nav-vert">
+  <div id="tmenu_tooltip" class="tmenu">
+    <div class="tmenudiv">
+      <ul class="tmenu">
+        <!-- آیتم‌های منوی بالایی هسته دولیبار؛ فقط «انباریار» مال این ماژول است -->
+        <li class="tmenu"><a class="tmenulabel" href="{{url_home}}">خانه</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_thirdparties}}">شخص‌سوم‌ها</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_products}}">محصولات</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_agenda}}">دستور کار</a></li>
+        <li class="tmenu tmenusel"><a class="tmenulabel" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">انباریار</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_tools}}">ابزارها</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="login_block usedropdown">
+    <!-- ابزارک‌های تزریق‌شده با js/anbaryar-shell.js: دکمه موبایل و سوئیچر دارک‌مود -->
+    <div class="anbaryar-vx-nav-tools">
+      <button type="button" class="anbaryar-vx-mobile-btn anbaryar-vx-icon-btn" aria-label="منو">{{icon_menu}}</button>
+      <button type="button" class="anbaryar-vx-icon-btn" id="anbaryar-theme-toggle" aria-label="تغییر تم روشن/تیره">{{icon_theme_toggle}}</button>
+    </div>
+    <div class="login_block_tools valignmiddle">
+      <span class="opacitymedium">{{dolibarr_version}}</span>
+      <a class="atoplogin valignmiddle" href="{{url_user_card}}">{{user_login}}</a>
+      <a accesskey="l" href="{{url_logout}}">{{icon_logout}}</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= قاب پوسته: بدنه (سایدبار + محتوا) ================= -->
+<div id="id-container" class="id-container">
+
+  <!-- سایدبار دولیبار (در RTL سمت راست دیده می‌شود) — منوی ماژول از
+       core/modules/modAnbaryar.class.php؛ بلوک برند و نشانه آیتم جاری
+       (anbaryar-current) با js/anbaryar-shell.js تزریق/نشانه‌گذاری می‌شوند -->
+  <div class="side-nav">
+    <div id="id-left">
+      <div class="anbaryar-vx-brand">
+        <a class="anbaryar-vx-brand-link" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">
+          <span class="anbaryar-vx-logo-mark">ا</span>
+          <span class="anbaryar-vx-brand-name">انباریار</span>
+        </a>
+        <button type="button" class="anbaryar-vx-pin" aria-label="جمع‌کردن منو">{{icon_pin}}</button>
+      </div>
+      <div class="blockvmenusearch">
+        <form method="post" action="{{search_action}}">
+          <input type="text" name="search_keyword" placeholder="جستجو">
+        </form>
+      </div>
+      <div class="vmenu">
+        <div class="blockvmenu blockvmenufirst">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">پیشخوان</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/new-invoice.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_invoice">فاکتور جدید</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/balance.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_balance">مانده مشتری</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/report.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report">گزارش سررسید و مانده</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/groups.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_groups">گروه‌های قیمت</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/credit/requests.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_requests">درخواست‌های افزایش اعتبار</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/stock/history.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_stocklog">تاریخچه موجودی</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/reports/expiry.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_expiry">گزارش انقضای لات‌ها</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/reports/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_reports">گزارش‌ها</a></div>
+          <div class="menu_contenu">
+            <a class="vsmenu" href="/anbaryar/reports/inventory-value.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_invvalue">ارزش موجودی</a>
+            <a class="vsmenu" href="/anbaryar/reports/best-sellers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_bestsellers">پرفروش‌ترین‌ها</a>
+            <a class="vsmenu" href="/anbaryar/reports/slow-moving.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_slowmoving">کالاهای کم‌گردش</a>
+            <a class="vsmenu" href="/anbaryar/reports/profit.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_profit">سود کالا و مشتری</a>
+          </div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/stock/labels.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_labels">چاپ لیبل کالا</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/stock/low-stock.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_low_stock">کم‌موجودی‌ها</a></div>
+        </div>
+        <!-- آیتم‌های مدیریتی زیر فقط برای کاربر مدیر (admin) رندر می‌شوند -->
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu anbaryar-current" href="/anbaryar/admin/appearance.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_appearance">ظاهر و رنگبندی</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/health.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_health">سلامت سیستم</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/backup.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_backup">پشتیبان</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/update.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_update">به‌روزرسانی</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/changelog.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_changelog">تغییرات نسخه</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/roles.php">نقش‌ها و روش ورود</a></div>
+        </div>
+        <div class="blockvmenu">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/sms.php">تنظیمات پیامک</a></div>
+        </div>
+        <div class="blockvmenu blockvmenulast">
+          <div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/sms-log.php">گزارش پیامک‌ها</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- محتوای اصلی -->
+  <div id="id-right">
+    <div class="fiche">
+
+<!-- ================= بدنه تنظیمات ظاهر — htdocs/anbaryar/admin/appearance.php ================= -->
+<h2>ظاهر و رنگبندی</h2>
+<p style="color:var(--anbaryar-text-muted, #6f6b7d);">انتخاب طرح رنگی پوسته و رنگ اصلی سفارشی برای حالت روشن و تیره (با حفظ خوانایی و کنتراست استاندارد).</p>
+
+<!-- پیام‌های نتیجه عملیات (setEventMessages دولیبار: «تنظیمات ظاهر و رنگبندی با موفقیت ذخیره شد.» یا خطاها) بالای بدنه رندر می‌شوند -->
+
+<!-- ناوبری مدیریت انباریار — خروجی تابع anbaryar_admin_tabs($current) در admin/_anbaryar_admin.php.
+     بالای همه صفحه‌های مدیریت ماژول چاپ می‌شود. تب جاری کلاس is-active و aria-current="page" می‌گیرد
+     (در این نمونه، تب «پیامک‌ها» فعال فرض شده است). فهرست اول (سلامت تا اعتبار) فقط برای کاربر
+     admin کامل دیده می‌شود؛ سه تب باشگاه برای admin یا دارنده حق anbaryar->admin اضافه می‌شوند. -->
+<nav class="anbaryar-admin-nav" aria-label="ناوبری مدیریت انباریار">
+  <a href="/anbaryar/admin/health.php" class="anbaryar-admin-tab">سلامت سیستم</a>
+  <a href="/anbaryar/admin/backup.php" class="anbaryar-admin-tab">پشتیبان</a>
+  <a href="/anbaryar/admin/update.php" class="anbaryar-admin-tab">به‌روزرسانی</a>
+  <a href="/anbaryar/admin/changelog.php" class="anbaryar-admin-tab">تغییرات نسخه</a>
+  <a href="/anbaryar/admin/roles.php" class="anbaryar-admin-tab">نقش‌ها و روش ورود</a>
+  <a href="/anbaryar/admin/sms.php" class="anbaryar-admin-tab">پیامک‌ها</a>
+  <a href="/anbaryar/admin/appearance.php" class="anbaryar-admin-tab is-active" aria-current="page">ظاهر و رنگبندی</a>
+  <a href="/anbaryar/admin/sms-log.php" class="anbaryar-admin-tab">گزارش پیامک‌ها</a>
+  <a href="/anbaryar/admin/abandoned_carts.php" class="anbaryar-admin-tab">سبدهای رهاشده</a>
+  <a href="/anbaryar/admin/cart_reminder_settings.php" class="anbaryar-admin-tab">تنظیمات یادآوری سبد</a>
+  <a href="/anbaryar/credit/requests.php" class="anbaryar-admin-tab">اعتبار و مانده‌ها</a>
+  <!-- سه تب زیر فقط برای admin یا دارنده حق anbaryar->admin رندر می‌شوند -->
+  <a href="/anbaryar/admin/customer_club.php" class="anbaryar-admin-tab">تنظیمات باشگاه</a>
+  <a href="/anbaryar/admin/customer_club_list.php" class="anbaryar-admin-tab">فهرست باشگاه</a>
+  <a href="/anbaryar/admin/customer_club_adjust.php" class="anbaryar-admin-tab">تعدیل امتیاز</a>
+</nav>
+
+
+<div class="anb-app-wrap">
+
+  <!-- کارت ۱: فرم انتخاب طرح و رنگ سفارشی -->
+  <section class="anb-app-card">
+    <form method="POST" action="{{self_url}}" id="anb-appearance-form">
+      <input type="hidden" name="token" value="{{csrf_token}}">
+      <input type="hidden" name="action" value="save_appearance">
+
+      <div class="anb-app-field">
+        <label class="anb-app-label" for="anb-theme-scheme">طرح رنگی</label>
+        <select name="theme_scheme" id="anb-theme-scheme" class="anb-app-select">
+          <!-- گزینه‌ها از anbaryar_theme_schemes() در lib/theme.php؛ گزینه جاری selected دارد.
+               حالت نمونه زیر: طرح پیش‌فرض فعال است. -->
+          <option value="default" selected>پیش‌فرض (فعلی)</option>
+          <option value="yazdina">یزدینا</option>
+          <option value="green">سبز</option>
+          <option value="coral">مرجانی</option>
+          <option value="neutral">خنثی</option>
+        </select>
+        <p class="anb-app-help">طرح «پیش‌فرض (فعلی)» همان پالت بنفش ویکسی اصلی است؛ با انتخاب «یزدینا» یا سایر طرح‌ها، رنگ‌های پوسته و نمودارها تغییر می‌کنند.</p>
+      </div>
+
+      <div class="anb-app-field">
+        <label class="anb-app-label" for="anb-theme-primary-hex">رنگ اصلی سفارشی</label>
+        <div class="anb-app-color-row">
+          <!-- پیکر رنگ name ندارد؛ فقط با JS به فیلد hex وصل است. مقدارش: رنگ سفارشی فعال، وگرنه --anb-primary طرح فعال -->
+          <input type="color" id="anb-theme-primary-picker" class="anb-app-color-picker" value="{{picker_value}}" aria-label="رنگ اصلی سفارشی">
+          <input type="text" name="theme_primary" id="anb-theme-primary-hex" class="anb-app-hex-input" dir="ltr" value="{{custom_primary}}" placeholder="#7367F0" maxlength="7" pattern="^#[0-9A-Fa-f]{6}$">
+          <label style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.85rem;cursor:pointer;"><input type="checkbox" name="clear_primary" id="anb-theme-clear-primary" value="1"> استفاده از رنگ پیش‌فرض طرح انتخاب‌شده (حذف رنگ سفارشی)</label>
+        </div>
+        <p class="anb-app-help">کد رنگ شش‌رقمی معتبر مانند #7367F0 وارد کنید یا خالی بگذارید تا دقیقاً رنگ‌بندی طرح انتخاب‌شده اعمال شود.</p>
+      </div>
+
+      <div class="anb-app-actions">
+        <button type="submit" class="button">ذخیره رنگبندی</button>
+      </div>
+    </form>
+
+    <!-- فرم جدا: بازگردانی به پیش‌فرض -->
+    <form method="POST" action="{{self_url}}" style="margin-top:0.75rem;">
+      <input type="hidden" name="token" value="{{csrf_token}}">
+      <input type="hidden" name="action" value="reset_appearance">
+      <button type="submit" class="button button-cancel">بازگردانی به پیش‌فرض فعلی</button>
+    </form>
+  </section>
+
+  <!-- کارت ۲: پیش‌نمایش پالت فعال (روشن و تیره) — مقادیر نمونه زیر برای طرح «پیش‌فرض» بدون رنگ سفارشی است؛
+       مقدار هر سواچ از توکن‌های حل‌شده طرح فعال می‌آید و اگر گرادیان باشد متن «گرادیان» چاپ می‌شود -->
+  <section class="anb-app-card">
+    <h3 style="margin-top:0;">پیش‌نمایش پالت فعال</h3>
+    <div class="anb-app-preview-grid">
+      <div>
+        <div style="font-weight:700;margin-bottom:0.4rem;">حالت روشن</div>
+        <div class="anb-app-swatches">
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:#7367F0;" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">رنگ اصلی</span><span class="anb-app-swatch-val">#7367F0</span></span></div>
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:#5A50C4;" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">متن / پیوند</span><span class="anb-app-swatch-val">#5A50C4</span></span></div>
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:#00CFE8;" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">تاکید</span><span class="anb-app-swatch-val">#00CFE8</span></span></div>
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:linear-gradient(270deg, #5A50C4 0%, #7367F0 100%);" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">منوی فعال</span><span class="anb-app-swatch-val">گرادیان</span></span></div>
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:#7367F0;" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">نمودارها ۱</span><span class="anb-app-swatch-val">#7367F0</span></span></div>
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:#00B8D4;" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">نمودارها ۲</span><span class="anb-app-swatch-val">#00B8D4</span></span></div>
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:#FF9F43;" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">نمودارها ۳</span><span class="anb-app-swatch-val">#FF9F43</span></span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:700;margin-bottom:0.4rem;">حالت تیره</div>
+        <div class="anb-app-swatches">
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:#0DCAF0;" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">رنگ اصلی</span><span class="anb-app-swatch-val">#0DCAF0</span></span></div>
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:#5ED4F3;" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">متن / پیوند</span><span class="anb-app-swatch-val">#5ED4F3</span></span></div>
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:#0DCAF0;" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">تاکید</span><span class="anb-app-swatch-val">#0DCAF0</span></span></div>
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:#0060FF;" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">منوی فعال</span><span class="anb-app-swatch-val">#0060FF</span></span></div>
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:#5080F0;" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">نمودارها ۱</span><span class="anb-app-swatch-val">#5080F0</span></span></div>
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:#0DCAF0;" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">نمودارها ۲</span><span class="anb-app-swatch-val">#0DCAF0</span></span></div>
+          <div class="anb-app-swatch"><span class="anb-app-dot" style="background:#FF9F43;" aria-hidden="true"></span><span class="anb-app-swatch-meta"><span class="anb-app-swatch-name">نمودارها ۳</span><span class="anb-app-swatch-val">#FF9F43</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- اسکریپت درون‌خطی صفحه (عین سورس): همگام‌سازی پیکر رنگ و فیلد hex و چک‌باکس پاک‌کردن -->
+<script>
+(function(){
+var picker=document.getElementById("anb-theme-primary-picker");
+var hex=document.getElementById("anb-theme-primary-hex");
+var clr=document.getElementById("anb-theme-clear-primary");
+var sel=document.getElementById("anb-theme-scheme");
+var schemeDefaults={default:"#7367F0",yazdina:"#2E9DBF",green:"#16A34A",coral:"#F05D43",neutral:"#475569"};
+if(!picker||!hex||!clr)return;
+picker.addEventListener("input",function(){hex.value=picker.value.toUpperCase();clr.checked=false;});
+hex.addEventListener("input",function(){var v=hex.value.trim();if(v!==""){clr.checked=false;if(/^#[0-9A-Fa-f]{6}$/.test(v)){picker.value=v;}}});
+clr.addEventListener("change",function(){if(clr.checked){hex.value="";if(sel&&schemeDefaults[sel.value]){picker.value=schemeDefaults[sel.value];}}});
+if(sel){sel.addEventListener("change",function(){if(clr.checked&&schemeDefaults[sel.value]){picker.value=schemeDefaults[sel.value];}});}
+})();
+</script>
+
+    </div><!-- /.fiche -->
+  </div><!-- /#id-right -->
+</div><!-- /#id-container -->
+
+<!-- فوتر دولیبار (llxFooter): خط نسخه/کپی‌رایت هسته؛ متن دقیق به پیکربندی نصب بستگی دارد -->
+<footer id="dolibarr-footer">{{dolibarr_footer}}</footer>
+
+</body>
+</html>

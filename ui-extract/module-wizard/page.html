@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  بسته استخراج UI — module-wizard / page.html
+  ----------------------------------------------------------------------------
+  بازسازی ایستای دو صفحه مستقل ویزارد نصب انباریار (قاب دولیبار ندارند؛
+  صفحه‌های مستقل نصب‌اند با قاب اختصاصی خودشان):
+    - صفحه ۱: wizard/index.php          (۶۵۳ خط — ویزارد ۴ گامی + دو حالت قفل)
+    - صفحه ۲: wizard/install-service.php (۱۷۱ خط — خدمت نصب، تصمیم D76)
+  مبدأ: شاخه p1/installer ریپوی anbar، سرشاخه 07fd7fed
+  استایل: wizard/wizard.css (۳۶۵ خط) — در همین بسته به‌صورت section.css آمده.
+  منطق گام‌ها/داده: wizard/lib/wizard.php (۶۹۹ خط) — فقط مرجع، صفحه نیست.
+  قرارداد: کلاس‌ها، idها، نام فیلدها، اکشن فرم‌ها و قلاب‌های JS عین سورس‌اند؛
+  هر مقدار پویا جای‌نگهدار {{...}} گرفته است (نقشه کامل در SPEC.md).
+  اسکریپت‌های درون‌خطی (بررسی اتصال دیتابیس و قفل نصب مرحله ۴) عین سورس‌اند.
+  ============================================================================
+-->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>نصب انباریار — ویزارد وب</title>
+<link rel="stylesheet" href="section.css">
+<script src="../js/anbaryar-theme-toggle.js" defer></script>
+</head>
+<body>
+<div class="wizard-wrap">
+
+<!-- ==========================================================================
+     صفحه ۱ از ۲ — wizard/index.php — قاب مشترک ویزارد
+     هدر در همه حالت‌ها (تازه/نصب‌شده/ناقص) عیناً همین است.
+     ========================================================================== -->
+<header class="wizard-header">
+<h1>نصب انباریار</h1>
+<p>ویزارد وب نصب — بدون نیاز به SSH &nbsp;·&nbsp; امروز {{today_jalali}} (تهران)</p>
+</header>
+
+<!-- ==========================================================================
+     حالت قفل ۱ — state=installed (conf.php + installmodules.lock هست):
+     هیچ فرمی رندر نمی‌شود؛ فقط کارت اطلاع + پیوند ورود به پنل.
+     ========================================================================== -->
+<!-- [حالت: installed] -->
+<div class="card">
+<h2>انباریار از پیش نصب شده است</h2>
+<p class="lead">این نصب کامل شده است؛ ویزارد دیگر اجرا نمی‌شود. برای ورود به پنل، از لینک زیر استفاده کنید. اگر می‌خواهید از نو نصب کنید، اول فایل <code>conf/conf.php</code> را حذف کنید و پایگاه‌داده را خالی کنید.</p>
+<p><a class="btn btn-primary" href="{{url_root}}/">ورود به پنل انباریار</a></p>
+</div>
+
+<!-- ==========================================================================
+     حالت قفل ۲ — state=partial (conf.php هست ولی قفل نصب نیست)
+     ========================================================================== -->
+<!-- [حالت: partial] -->
+<div class="card">
+<h2>نصب ناقص مانده است</h2>
+<p class="lead">فایل <code>conf.php</code> هست ولی نصب کامل نشده است (قفل نصب ساخته نشده). نصب نیمه‌کاره را با ویزارد ادامه ندهید؛ اول <code>conf/conf.php</code> را حذف کنید، جدول‌های پایگاه‌داده را خالی کنید (یا پایگاه‌داده تازه بسازید) و بعد ویزارد را از اول اجرا کنید. اگر دولیبار نصب شده ولی فقط فعال‌سازی انباریار مانده است، نصب‌کننده خط فرمان (<code>php anbaryar-installer/install.php --edition=anbarin</code>) را اجرا کنید.</p>
+<p><a class="btn btn-secondary" href="?step=1">بررسی دوباره وضعیت</a></p>
+</div>
+
+<!-- ==========================================================================
+     حالت تازه (fresh) — گام‌شمار: در هر چهار گام رندر می‌شود؛ گام جاری
+     کلاس current و aria-current="step" می‌گیرد، گام‌های قبل done.
+     نمونه زیر گام ۱ را جاری نشان می‌دهد.
+     ========================================================================== -->
+<ol class="steps">
+<li class="current" aria-current="step">۱. پیش‌نیازها</li>
+<li class="">۲. دیتابیس و مدیر</li>
+<li class="">۳. انتخاب ویرایش</li>
+<li class="">۴. نصب و راستی‌آزمایی</li>
+</ol>
+
+<!-- ==========================================================================
+     گام ۱ از ۴ — پیش‌نیازها (wizard/index.php، شاخه step=1)
+     فهرست بررسی از anbaryar_wizard_fresh_checks() در lib/wizard.php می‌آید؛
+     هر ردیف: نشان ✓/✗/! با کلاس ok/fail/warn + نام + پیام + راه‌حل (شرطی).
+     ========================================================================== -->
+<div class="card">
+<h2>مرحله ۱ از ۴ — بررسی پیش‌نیازها</h2>
+<p class="lead">ویزارد اول محیط هاست را بررسی می‌کند. موارد قرمز باید رفع شوند؛ موارد زرد فقط هشدارند و نصب ادامه می‌یابد.</p>
+<!-- [شرطی: فقط وقتی $error خالی نیست] -->
+<div class="alert alert-error">{{error_message}}</div>
+<!-- [شرطی: فقط وقتی پوشه anbaryar-installer پیدا نشده است ($installerDir === null)] -->
+<div class="alert alert-error">پوشه <code>anbaryar-installer</code> کنار پوشه htdocs پیدا نشد. آن را از ZIP کنار پوشه htdocs (در هاست اشتراکی: کنار public_html) آپلود کنید و این صفحه را تازه کنید.</div>
+<ul class="check-list">
+<!-- [تکرارشونده: یک li برای هر بررسی؛ نمونه‌ها: دو ردیف واقعی از lib/wizard.php] -->
+<li>
+<span class="check-mark ok">✓</span>
+<span class="check-body"><strong>{{check_name}}</strong><span>{{check_message}}</span></span>
+</li>
+<li>
+<span class="check-mark fail">✗</span>
+<span class="check-body"><strong>{{check_name}}</strong><span>{{check_message}}</span><span class="fix">راه‌حل: {{check_fix}}</span></span>
+</li>
+<li>
+<span class="check-mark warn">!</span>
+<span class="check-body"><strong>{{check_name}}</strong><span>{{check_message}}</span></span>
+</li>
+</ul>
+<form method="post" action="?step=1">
+<input type="hidden" name="csrf" value="{{csrf_token}}">
+<h3>مسیرها</h3>
+<div class="field">
+<label for="data_root">پوشه داده (documents)<span class="hint">جایی که فایل‌های پیوست، پشتیبان و لاگ ذخیره می‌شوند؛ بیرون از ریشه وب باشد بهتر است.</span></label>
+<input type="text" id="data_root" name="data_root" value="{{data_root}}" dir="ltr" required>
+</div>
+<div class="field">
+<label for="url_root">ریشه URL سایت<span class="hint">آدرس عمومی پنل، بدون / پایانی؛ معمولاً درست تشخیص داده می‌شود.</span></label>
+<input type="text" id="url_root" name="url_root" value="{{url_root}}" dir="ltr" required>
+</div>
+<div class="actions">
+<span></span>
+<!-- [شرطی: صفت disabled فقط وقتی can_proceed نادرست است] -->
+<button class="btn btn-primary" type="submit">ادامه به مرحله ۲</button>
+</div>
+</form>
+<p style="margin-top:16px;font-size:13px;color:#93909e;">پس از نصب، راهنمای کرون سی‌پنل در صفحه پایانی نشان داده می‌شود. اگر نصب به بن‌بست خورد، <a href="install-service.php">خدمت نصب با قیمت قطعی {{install_service_price_label}} تومان</a> در دسترس است.</p>
+</div>
+
+<!-- ==========================================================================
+     گام ۲ از ۴ — دیتابیس و مدیر (شاخه step=2)
+     پیش‌شرط: data_root و url_root در نشست باشند، وگرنه redirect به گام ۱.
+     دکمه «بررسی اتصال» POST JSON به ?step=2&action=check-db می‌فرستد.
+     ========================================================================== -->
+<div class="card">
+<h2>مرحله ۲ از ۴ — اتصال دیتابیس و حساب مدیر</h2>
+<p class="lead">پایگاه‌داده را در سی‌پنل (MySQL Databases) بسازید و کاربر را به آن وصل کنید؛ اگر پایگاه‌داده نیست، ویزارد خودش می‌سازد (به شرطی که کاربر دسترسی CREATE داشته باشد). گذرواژه‌ها فقط در نشست سرور می‌مانند و لاگ نمی‌شوند.</p>
+<!-- [شرطی: فقط وقتی $error خالی نیست] -->
+<div class="alert alert-error">{{error_message}}</div>
+<form method="post" action="?step=2" autocomplete="off">
+<input type="hidden" name="csrf" value="{{csrf_token}}">
+<h3>پایگاه‌داده</h3>
+<div class="field-row">
+<div class="field">
+<label for="db_host">هاست دیتابیس</label>
+<input type="text" id="db_host" name="db_host" value="{{db_host}}" dir="ltr" required>
+</div>
+<div class="field">
+<label for="db_port">پورت</label>
+<input type="text" id="db_port" name="db_port" value="{{db_port}}" dir="ltr" required>
+</div>
+</div>
+<div class="field-row">
+<div class="field">
+<label for="db_name">نام پایگاه‌داده</label>
+<input type="text" id="db_name" name="db_name" value="{{db_name}}" dir="ltr" required>
+</div>
+<div class="field">
+<label for="db_user">کاربر دیتابیس</label>
+<input type="text" id="db_user" name="db_user" value="{{db_user}}" dir="ltr" required>
+</div>
+</div>
+<div class="field">
+<label for="db_pass">گذرواژه دیتابیس</label>
+<input type="password" id="db_pass" name="db_pass" value="{{db_pass}}" dir="ltr" autocomplete="new-password" required>
+</div>
+<div class="field">
+<label for="db_prefix">پیشوند جدول‌ها<span class="hint">معمولاً llx_ بماند، مگر اینکه چند نصب در یک پایگاه‌داده داشته باشید.</span></label>
+<input type="text" id="db_prefix" name="db_prefix" value="{{db_prefix}}" dir="ltr" required>
+</div>
+<div class="actions" style="margin-top:4px;">
+<button type="button" class="btn btn-secondary" id="check-db">بررسی اتصال</button>
+</div>
+<div id="db-check-result" style="margin-top:12px;"></div>
+<script>
+(function () {
+  var btn = document.getElementById('check-db');
+  var out = document.getElementById('db-check-result');
+  btn.addEventListener('click', function () {
+    out.innerHTML = '<div class="alert alert-info">در حال بررسی اتصال…</div>';
+    var payload = {
+      csrf: document.querySelector('input[name="csrf"]').value,
+      db_host: document.getElementById('db_host').value,
+      db_port: document.getElementById('db_port').value,
+      db_name: document.getElementById('db_name').value,
+      db_user: document.getElementById('db_user').value,
+      db_pass: document.getElementById('db_pass').value,
+      db_prefix: document.getElementById('db_prefix').value
+    };
+    fetch('?step=2&action=check-db', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)})
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var safe = String(d.message).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        out.innerHTML = '<div class="alert ' + (d.ok ? 'alert-ok' : 'alert-error') + '">' + safe + '</div>';
+      })
+      .catch(function () {
+        out.innerHTML = '<div class="alert alert-error">بررسی اتصال ممکن نشد؛ صفحه را تازه کنید و دوباره تلاش کنید.</div>';
+      });
+  });
+})();
+</script>
+<h3>حساب مدیر پنل</h3>
+<div class="field">
+<label for="admin_login">ورود مدیر</label>
+<input type="text" id="admin_login" name="admin_login" value="{{admin_login}}" dir="ltr" required>
+</div>
+<div class="field-row">
+<div class="field">
+<label for="admin_pass">گذرواژه مدیر<span class="hint">دست‌کم ۸ کاراکتر؛ جایی امن نگه دارید.</span></label>
+<input type="password" id="admin_pass" name="admin_pass" value="" dir="ltr" autocomplete="new-password" required>
+</div>
+<div class="field">
+<label for="admin_pass2">تکرار گذرواژه مدیر</label>
+<input type="password" id="admin_pass2" name="admin_pass2" value="" dir="ltr" autocomplete="new-password" required>
+</div>
+</div>
+<div class="field">
+<label for="company_name">نام شرکت / فروشگاه (اختیاری)<span class="hint">در سربرگ فاکتور و پنل نشان داده می‌شود؛ بعداً هم از تنظیمات عوض می‌شود.</span></label>
+<input type="text" id="company_name" name="company_name" value="{{company_name}}">
+</div>
+<div class="actions">
+<a class="btn btn-secondary" href="?step=1">بازگشت</a>
+<button class="btn btn-primary" type="submit">ادامه به مرحله ۳</button>
+</div>
+</form>
+</div>
+
+<!-- ==========================================================================
+     گام ۳ از ۴ — انتخاب ویرایش (شاخه step=3)
+     پیش‌شرط: داده دیتابیس در نشست باشد، وگرنه redirect به گام ۲.
+     ========================================================================== -->
+<div class="card">
+<h2>مرحله ۳ از ۴ — انتخاب ویرایش</h2>
+<p class="lead">ویرایشی را که خریده‌اید انتخاب کنید. دامنه لایسنس همان دامنه‌ای است که پنل روی آن باز می‌شود (قانون یک نصب، یک دامنه)؛ اگر خالی بماند، دامنه ثبت نمی‌شود و صفحه سلامت آن را «ثبت نشده» نشان می‌دهد — بعداً از صفحه سلامت ثبت/منتقل می‌شود.</p>
+<!-- [شرطی: فقط وقتی $error خالی نیست] -->
+<div class="alert alert-error">{{error_message}}</div>
+<form method="post" action="?step=3">
+<input type="hidden" name="csrf" value="{{csrf_token}}">
+<div class="edition-cards">
+<label class="edition-card">
+<input type="radio" name="edition" value="anbarin" checked>
+<h3>انبارین</h3>
+<p>انبار چندگانه، کالا و قیمت، ورود و خروج انبار</p>
+<p class="modules">۱۵ ماژول</p>
+</label>
+<label class="edition-card">
+<input type="radio" name="edition" value="pakhshin">
+<h3>پخشین</h3>
+<p>انبارین + فروش، خرید، مشتری و تأمین‌کننده</p>
+<p class="modules">۳۰ ماژول</p>
+</label>
+</div>
+<div class="field" style="margin-top:16px;">
+<label for="license_domain">دامنه لایسنس (اختیاری)<span class="hint">معمولاً همان دامنه سایت است؛ بدون http و بدون www.</span></label>
+<input type="text" id="license_domain" name="license_domain" value="{{license_domain}}" dir="ltr" placeholder="example.com">
+</div>
+<div class="actions">
+<a class="btn btn-secondary" href="?step=2">بازگشت</a>
+<button class="btn btn-primary" type="submit">ادامه به مرحله ۴</button>
+</div>
+</form>
+</div>
+
+<!-- ==========================================================================
+     گام ۴ از ۴ — نصب و راستی‌آزمایی (شاخه step=4) — زیرحالت الف: آماده اجرا
+     (هنوز POST نشده است). جدول خلاصه با استایل درون‌خطی عین سورس است.
+     ========================================================================== -->
+<div class="card">
+<h2>مرحله ۴ از ۴ — نصب و راستی‌آزمایی</h2>
+<!-- [زیرحالت الف: !$ran] -->
+<p class="lead">همه‌چیز آماده است؛ با زدن «شروع نصب»، دولیبار نصب می‌شود، حساب مدیر ساخته می‌شود، ویرایش فعال و راستی‌آزمایی می‌شود. این کار ممکن است یکی دو دقیقه طول بکشد؛ صفحه را نبندید.</p>
+<table style="width:100%;border-collapse:collapse;font-size:14px;">
+<tr><td style="padding:6px 0;color:#93909e;">ویرایش</td><td style="padding:6px 0;font-weight:700;">{{edition_label}}</td></tr>
+<tr><td style="padding:6px 0;color:#93909e;">پایگاه‌داده</td><td style="padding:6px 0;" dir="ltr">{{db_name}} @ {{db_host}}</td></tr>
+<tr><td style="padding:6px 0;color:#93909e;">ورود مدیر</td><td style="padding:6px 0;" dir="ltr">{{admin_login}}</td></tr>
+<tr><td style="padding:6px 0;color:#93909e;">ریشه URL</td><td style="padding:6px 0;" dir="ltr">{{url_root}}</td></tr>
+<tr><td style="padding:6px 0;color:#93909e;">پوشه داده</td><td style="padding:6px 0;" dir="ltr">{{data_root}}</td></tr>
+</table>
+<form method="post" action="?step=4" data-anbaryar-wizard-lock>
+<input type="hidden" name="csrf" value="{{csrf_token}}">
+<div id="anbaryar-wizard-install-progress" class="alert alert-info" style="display:none;" role="status">نصب در حال انجام است؛ صفحه را نبندید.</div>
+<div class="actions">
+<a class="btn btn-secondary" href="?step=3">بازگشت</a>
+<button class="btn btn-primary" type="submit" id="anbaryar-wizard-install-btn">شروع نصب</button>
+</div>
+</form>
+
+<!-- [زیرحالت ب: $installOk — نصب کامل و همه راستی‌آزمایی‌ها سبز] -->
+<div class="alert alert-ok">نصب کامل شد و همه راستی‌آزمایی‌ها سبز شدند. امروز {{today_jalali}} (تهران).</div>
+<ul class="check-list">
+<!-- [تکرارشونده: یک li برای هر بررسی راستی‌آزمایی؛ در این زیرحالت همه ok] -->
+<li><span class="check-mark ok">✓</span><span class="check-body"><strong>{{verify_check_name}}</strong><span>{{verify_check_message}}</span></span></li>
+</ul>
+<p><a class="btn btn-primary" href="{{url_root}}/">ورود به پنل انباریار</a></p>
+<h3>راهنمای کرون سی‌پنل (کارهای زمان‌بندی‌شده)</h3>
+<p class="lead">دولیبار کارهای زمان‌بندی‌شده (یادآوری، گزارش‌ها) را با کرون هاست اجرا می‌کند. دو کار لازم است:</p>
+<p><strong>۱) کلید امنیتی کرون:</strong> وارد پنل شوید ← «تنظیمات» ← «کارهای زمان‌بندی‌شده» (Scheduled jobs) ← در همان صفحه کلید امنیتی (security key) را بسازید و کپی کنید. دولیبار دستور دقیق را در همان صفحه هم نشان می‌دهد.</p>
+<p><strong>۲) کرون هاست:</strong> در سی‌پنل ← Cron Jobs ← Add New Cron Job ← هر ۵ دقیقه (*/5) ← این دستور را بگذارید (به‌جای <code>&lt;کلید-امنیتی&gt;</code> کلید مرحله ۱ را بگذارید):</p>
+<div class="code-box"><code>{{cron_command}}</code></div>
+<p style="font-size:13px;color:#93909e;margin-top:8px;">اگر مسیر scripts در هاست شما جای دیگری است، مسیر را با مسیر واقعی پوشه scripts عوض کنید (پوشه scripts کنار htdocs است).</p>
+<h3>قدم‌های بعد</h3>
+<ul class="done-links">
+<li>اولین پشتیبان را از صفحه «پشتیبان» در پنل بگیرید (مدیریت ← پشتیبان).</li>
+<li>انبار اول و اولین کالا را بسازید؛ راهنمای تصویری گام‌به‌گام در <code>anbaryar-installer/wizard/GUIDE.md</code> است.</li>
+<li>پس از ورود و اطمینان از سالم‌بودن نصب، پوشه <code>anbaryar/wizard</code> را حذف کنید (ویزارد پس از نصب قفل می‌شود، ولی حذف آن امن‌تر است).</li>
+<li>اگر جایی به بن‌بست خوردید، <a href="install-service.php">خدمت نصب با قیمت قطعی {{install_service_price_label}} تومان</a> در دسترس است.</li>
+</ul>
+<!-- [شرطی: فقط وقتی گزارش نصب خالی نیست] -->
+<h3>گزارش نصب</h3>
+<details><summary>نمایش گزارش کامل نصب</summary><div class="log-box">{{install_log}}</div></details>
+
+<!-- [زیرحالت ج: اجرا شد ولی ناموفق/راستی‌آزمایی ناقص] -->
+<!-- [شرطی: فقط وقتی $error خالی نیست] -->
+<div class="alert alert-error">{{error_message}}</div>
+<!-- [شرطی: فقط وقتی $verify ساخته شده است] -->
+<div class="alert alert-warn">نصب انجام شد ولی یک یا چند راستی‌آزمایی سبز نشد؛ موارد زیر را بررسی کنید.</div>
+<ul class="check-list">
+<li><span class="check-mark ok">✓</span><span class="check-body"><strong>{{verify_check_name}}</strong><span>{{verify_check_message}}</span></span></li>
+<li><span class="check-mark fail">✗</span><span class="check-body"><strong>{{verify_check_name}}</strong><span>{{verify_check_message}}</span></span></li>
+</ul>
+<!-- [شرطی: فقط وقتی گزارش نصب خالی نیست؛ در این زیرحالت بدون details باز است] -->
+<h3>گزارش نصب</h3>
+<div class="log-box">{{install_log}}</div>
+<p style="margin-top:16px;">اگر نصب نیمه‌کاره ماند، پس از رفع خطا همین مرحله را دوباره اجرا کنید (جدول‌های ساخته‌شده و مدیر موجود تحمل می‌شوند). اگر راه‌حل را نمی‌دانید، <a href="install-service.php">خدمت نصب ({{install_service_price_label}} تومان مقطوع)</a> را ببینید.</p>
+<form method="post" action="?step=4" data-anbaryar-wizard-lock>
+<input type="hidden" name="csrf" value="{{csrf_token}}">
+<div id="anbaryar-wizard-install-progress" class="alert alert-info" style="display:none;" role="status">نصب در حال انجام است؛ صفحه را نبندید.</div>
+<div class="actions">
+<a class="btn btn-secondary" href="?step=3">بازگشت</a>
+<button class="btn btn-primary" type="submit" id="anbaryar-wizard-install-btn">تلاش دوباره</button>
+</div>
+</form>
+</div>
+<script>
+// قفل «در حال انجام» مرحله ۴ ویزارد (AUD-MGR-UX-006): در نخستین submit،
+// دکمه «شروع نصب»/«تلاش دوباره» غیرفعال و متن «در حال نصب…» می‌گیرد و
+// نشانگر «نصب در حال انجام است؛ صفحه را نبندید» دیده می‌شود؛ submit دوم
+// همان فرم رد می‌شود تا نصب دوباره روی همان پایگاه‌داده اجرا نشود.
+// قلاب‌ها: form[data-anbaryar-wizard-lock] و #anbaryar-wizard-install-progress
+(function () {
+  var forms = document.querySelectorAll('form[data-anbaryar-wizard-lock]');
+  forms.forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      if (f.dataset.anbaryarSubmitted === '1') { e.preventDefault(); return; }
+      f.dataset.anbaryarSubmitted = '1';
+      var btns = f.querySelectorAll('button[type=submit]');
+      btns.forEach(function (b) { b.disabled = true; b.textContent = 'در حال نصب…'; });
+      var p = document.getElementById('anbaryar-wizard-install-progress');
+      if (p) { p.style.display = 'block'; }
+    });
+  });
+})();
+</script>
+
+<!-- فوتر مشترک ویزارد (در هر دو حالت قفل و تازه، انتهای .wizard-wrap) -->
+<footer class="wizard-footer">انباریار — ویزارد وب نصب {{wizard_version}} · بر پایه Dolibarr 24.0.3</footer>
+</div>
+
+<!-- ==========================================================================
+     صفحه ۲ از ۲ — wizard/install-service.php — خدمت نصب (تصمیم D76، A-08)
+     صفحه مستقل با همان قاب ویزارد (.wizard-wrap/.wizard-header/.card) ولی
+     بدون گام‌شمار. قیمت از ثابت ANBARYAR_INSTALL_SERVICE_PRICE_TOMAN در
+     lib/wizard.php می‌آید و هرگز در این فایل سخت‌نوشته نیست.
+     ========================================================================== -->
+<div class="wizard-wrap">
+<header class="wizard-header">
+<h1>خدمت نصب انباریار</h1>
+<p>نصب را به ما بسپارید — بدون SSH، بدون دردسر</p>
+</header>
+<div class="card">
+<!-- [حالت الف: فرم درخواست (پیش‌فرض)] -->
+<p class="lead">اگر نمی‌خواهید خودتان نصب کنید، تیم انباریار نصب را روی هاست شما انجام می‌دهد: آپلود ZIP، نصب دولیبار و انباریار، فعال‌سازی ویرایش، و تحویل پنل آماده به کار با حساب مدیر.</p>
+<div class="alert alert-info"><strong>هزینه: {{install_service_price}} تومان مقطوع</strong> — برای هر ویرایش همین است (تصمیم D76)؛ پس از تکمیل نصب پرداخت می‌شود.</div>
+<!-- [شرطی: فقط وقتی $error خالی نیست] -->
+<div class="alert alert-error">{{error_message}}</div>
+<form method="post" action="install-service.php" autocomplete="off">
+<input type="hidden" name="csrf" value="{{csrf_token}}">
+<div class="field">
+<label for="name">نام و نام خانوادگی</label>
+<input type="text" id="name" name="name" value="{{svc_name}}" required>
+</div>
+<div class="field">
+<label for="mobile">موبایل<span class="hint">۱۱ رقم، با 09 شروع شود؛ پشتیبانی برای هماهنگی تماس می‌گیرد.</span></label>
+<input type="text" id="mobile" name="mobile" value="{{svc_mobile}}" dir="ltr" inputmode="tel" required>
+</div>
+<div class="field">
+<label for="domain">دامنه سایت (اختیاری)<span class="hint">دامنه‌ای که پنل روی آن باز می‌شود؛ اگر هنوز دامنه ندارید خالی بگذارید.</span></label>
+<input type="text" id="domain" name="domain" value="{{svc_domain}}" dir="ltr" placeholder="example.com">
+</div>
+<div class="field">
+<label for="edition">ویرایش</label>
+<select id="edition" name="edition">
+<option value="anbarin" selected>انبارین — انبار چندگانه، کالا و قیمت</option>
+<option value="pakhshin">پخشین — انبارین + فروش و خرید</option>
+</select>
+</div>
+<div class="field">
+<label for="notes">توضیح اضافه (اختیاری)<span class="hint">مثلاً: دسترسی هاست آماده است / دامنه هنوز ثبت نشده است.</span></label>
+<textarea id="notes" name="notes" rows="3">{{svc_notes}}</textarea>
+</div>
+<div class="actions">
+<a class="btn btn-secondary" href="index.php?step=1">بازگشت به ویزارد نصب</a>
+<button class="btn btn-primary" type="submit">ثبت درخواست نصب</button>
+</div>
+</form>
+
+<!-- [حالت ب: درخواست ثبت شد ($submitted) — شماره پیگیری INS-سالجلالی-۶رقم] -->
+<div class="alert alert-ok">درخواست شما ثبت شد. شماره پیگیری را نگه دارید.</div>
+<p style="font-size:20px;font-weight:700;">شماره پیگیری: <span dir="ltr">{{tracking_ref}}</span></p>
+<p class="lead">پشتیبانی پس از دریافت درخواست، برای هماهنگی دسترسی هاست و زمان نصب با شما تماس می‌گیرد. هزینه خدمت نصب {{install_service_price}} تومان مقطوع است و پس از تکمیل نصب پرداخت می‌شود.</p>
+<!-- [شرطی: فقط وقتی ذخیره روی سرور ممکن نشده است (!$submitted['saved'])] -->
+<div class="alert alert-warn">ذخیره درخواست روی سرور ممکن نشد؛ پیام زیر را کپی کنید و از راه تیکت پشتیبانی فروشگاه بفرستید.</div>
+<h3>پیام آماده برای پشتیبانی</h3>
+<div class="code-box" style="direction:rtl;text-align:right;"><code>درخواست خدمت نصب انباریار
+شماره پیگیری: {{tracking_ref}}
+نام: {{svc_name}}
+موبایل: {{svc_mobile}}
+دامنه: {{svc_domain}}
+ویرایش: {{svc_edition_label}}
+هزینه: {{install_service_price}} تومان مقطوع</code></div>
+<p><a class="btn btn-primary" href="index.php?step=1">بازگشت به ویزارد نصب</a></p>
+</div>
+<footer class="wizard-footer">انباریار — خدمت نصب {{install_service_price}} تومان مقطوع (D76) · بر پایه Dolibarr 24.0.3</footer>
+</div>
+</body>
+</html>

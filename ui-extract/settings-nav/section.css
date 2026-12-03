@@ -1,0 +1,10 @@
+/* =====================================================================
+ * بسته ناوبری مدیریت انباریار (settings-nav) — section.css
+ * ---------------------------------------------------------------------
+ * گزیده مبدأدار از css/anbaryar-shell.css (شاخه p1/installer، سرشاخه
+ * 07fd7fed) + سبک‌های درون‌خطی که خود صفحه با print '<style>' چاپ می‌کند.
+ * روی هر بلوک، مبدأ دقیقش نوشته شده. فایل کامل پوسته ۶٬۸۶۳ خط است.
+ * ===================================================================== */
+
+/* ===== مبدأ: admin/_anbaryar_admin.php — سبک درون‌خطی ناوبری مدیریت (anbaryar_admin_tabs) که بالای همه صفحه‌های مدیریت چاپ می‌شود ===== */
+.anbaryar-admin-nav{display:flex;gap:8px;margin:12px 0 20px;flex-wrap:wrap}.anbaryar-admin-tab{display:inline-flex;align-items:center;min-height:44px;padding:0.55rem 1.15rem;border-radius:var(--anbaryar-radius,0.375rem);text-decoration:none;font-weight:600;background:var(--anbaryar-card-bg,#fff);color:var(--colortextlink,#5a50c4);border:1px solid var(--anbaryar-border,#dbdade);box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));transition:background-color 150ms ease,border-color 150ms ease}.anbaryar-admin-tab:hover{background:var(--anbaryar-primary-soft,#f4f3fe);border-color:var(--anbaryar-primary-border,#c7c2f9)}.anbaryar-admin-tab.is-active{background:var(--anbaryar-primary-dark,#685dd8);color:var(--anb-btn-text,#fff);border-color:var(--anbaryar-primary-dark,#685dd8);box-shadow:var(--anb-menu-active-shadow,0 2px 6px rgba(115,103,240,0.48))}.anbaryar-admin-cell{padding:10px 8px;color:var(--anbaryar-text,#6f6b7d)}.anbaryar-admin-cell-label{padding:10px 8px;font-weight:700;color:var(--anbaryar-text-strong,#4b465c)}</style>

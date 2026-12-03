@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دریافت فایل — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="index.php">خانه</a>
+    <a href="support.php">پشتیبانی</a>
+    <a href="faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+<!-- store-downloads — سطوح دانلود فروشگاه. مبدأها:
+     ۱) customer-download-issue.php — صفحه «دریافت فایل» (صدور پیوند ۱۰دقیقه‌ای) — سند اصلی زیر.
+     ۲) checkout/download.php — دانلود مستقیم با token+key؛ در خطا صفحه خطای .box می‌دهد و وقتی بسته
+        منتشر نشده باشد صفحه وضعیت «پرداخت ثبت شده، بسته هنوز منتشر نشده» — در templateهای انتها.
+     ۳) customer-download.php — اندپوینت POST خالص (دانلود فایل ZIP)؛ هیچ UI ندارد، فقط پاسخ‌های متنی خطا. -->
+<main class="box">
+<h1>دریافت فایل</h1>
+<p>پیوند دریافت تا ۱۰ دقیقه و فقط برای همین حساب معتبر است.</p>
+<form method="post" action="customer-download.php">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <input type="hidden" name="token" value="{{download_token}}">
+  <button type="submit">دریافت فایل</button>
+</form>
+</main>
+</body>
+</html>
+
+<!-- checkout/download.php — حالت خطا (download_error): لینک ناقص / سفارش پرداخت‌نشده / کلید نامنطبق / کلید نامعتبر / پوشه دانلود در دسترس نیست / مسیر نامعتبر -->
+<template data-state="download-error">
+<main class="box"><h1>{{download_title}}</h1><div class="error" role="alert">{{error_message}}</div></main>
+</template>
+
+<!-- checkout/download.php — حالت «پرداخت معتبر ولی بسته هنوز منتشر نشده» (وضعیت فعلی همه ویرایش‌ها: پوشه downloads خالی است) -->
+<template data-state="package-not-published">
+<main class="box"><h1>دانلود بسته {{product_name}}</h1>
+<div class="success">پرداخت شما ثبت شده و کلید لایسنس شما معتبر است.</div>
+<p>بسته <strong dir="ltr">{{package_file}}</strong> هنوز توسط فرایند انتشار در پوشه دانلود قرار نگرفته است (بسته {{product_name}} هنوز منتشر نشده است). به‌محض انتشار، با همین لینک و کلید لایسنس می‌توانید آن را دانلود کنید.</p>
+<p class="muted">کلید لایسنس شما: <span dir="ltr">{{license_key}}</span></p>
+</main>
+</template>

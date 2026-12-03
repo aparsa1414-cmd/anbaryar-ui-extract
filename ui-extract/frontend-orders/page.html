@@ -1,0 +1,50 @@
+<!-- صفحه فهرست سفارش‌ها — بازسازی رندرشده از apps/bazarin/src/pages/OrdersPage.vue
+     ریشه <main>؛ ZagCard با stateهای loading/error/empty/data -->
+<main class="bz-page" data-testid="page-orders">
+  <article class="zag-card zag-card--data">
+    <header class="zag-card__header"><h2 class="zag-card__title">سفارش‌های نمونه</h2></header>
+    <div class="zag-card__body">
+      <!-- حالت خطا (اسلات error):
+      <div class="bz-stack">
+        <p class="bz-muted">{{error_message}}</p>
+        <div class="bz-actions"><button class="zag-button zag-button--primary">تلاش دوباره</button></div> (فقط اگر retryable)
+      </div> -->
+      <!-- حالت خالی (اسلات empty): <p class="bz-muted">هنوز سفارشی ثبت نشده است.</p> -->
+      <div class="zag-table-wrapper">
+        <table class="zag-table" role="table" aria-label="فهرست سفارش‌های بازارین">
+          <thead>
+            <tr role="row">
+              <th scope="col" role="columnheader">شماره سفارش</th>
+              <th scope="col" role="columnheader">تاریخ</th>
+              <th scope="col" role="columnheader">وضعیت</th>
+              <th scope="col" role="columnheader">مبلغ کل</th>
+              <th scope="col" role="columnheader">عملیات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- تکرار برای هر سفارش صفحه جاری (اندازه صفحه ۶) -->
+            <tr class="zag-table__row" role="row" tabindex="0">
+              <td role="cell"><span>{{order.id}}</span></td>
+              <td role="cell"><span>{{order.created_jalali}}</span></td>
+              <td role="cell">
+                <!-- variant بج بر اساس وضعیت: registered=primary، ‏preparing=warning، ‏shipped=neutral، ‏delivered=success، ‏cancelled=danger -->
+                <span class="zag-badge zag-badge--primary" role="status">{{order.status_label}}</span>
+              </td>
+              <td role="cell"><span class="bz-price">{{order.total_formatted}}</span></td>
+              <td role="cell">
+                <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">جزئیات</span></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- صفحه‌بندی (فقط در حالت data و وقتی totalPages > 1) -->
+      <div class="bz-pagination">
+        <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">قبلی</span></button>
+        <span class="bz-muted">صفحه {{page_fa}} از {{total_pages_fa}}</span>
+        <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">بعدی</span></button>
+      </div>
+    </div>
+  </article>
+</main>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فهرست عمومی کالاها — بازارین</title>
+  <link rel="stylesheet" href="bazarin.css">
+  <script src="../js/anbaryar-theme-toggle.js" defer></script>
+</head>
+<body>
+<!--
+  مبدأ: htdocs/anbaryar/bazarin/public-catalog.php
+  این صفحه مهمان است: هدرش با bazarin_header_html ساخته نمی‌شود (هدر ساده‌ترِ خود صفحه است: برند + دکمه ورود).
+  پیش‌شرط: فقط وقتی ثابت ANBARYAR_BAZARIN_PUBLIC_CATALOG دقیقاً '1' باشد در دسترس است؛ در غیر این صورت بدون هیچ خروجی به login.php ریدایرکت می‌شود.
+  قرارداد سخت این صفحه: هیچ قیمتی (پایه/سطح/ویژه) هرگز نمایش داده نمی‌شود — فقط نام، دسته و وضعیت کیفی موجودی.
+-->
+<header class="bazarin-header">
+  <a class="bazarin-brand" href="{{url_login}}">
+    <span class="logo">ا</span><span class="brand-name">انباریار <small>بازارین</small></span>
+  </a>
+  <span class="bazarin-actions">
+    <a class="btn" href="{{url_login}}">ورود مشتریان</a>
+  </span>
+</header>
+<div class="wrap wrap-wide">
+  <h1 class="page-title">فهرست عمومی کالاها</h1>
+  <p class="muted">برای دیدن «قیمت تو» و ثبت سفارش آنلاین، با شماره موبایل ثبت‌شده <a href="{{url_login}}">وارد شوید</a>.</p>
+  <form method="GET" action="" class="filters">
+    <label class="filter-search" for="q">جست‌وجوی کالا</label>
+    <input type="text" id="q" name="q" value="{{search_query}}" placeholder="نام یا کد کالا…">
+    <label for="cat">دسته‌بندی</label>
+    <select id="cat" name="cat">
+      <option value="0">همه دسته‌ها</option>
+      <!-- تکرار به‌ازای هر دسته: <option value="{{category_id}}" selected?>{{category_label}}</option> -->
+      <option value="{{category_id}}">{{category_label}}</option>
+    </select>
+    <button type="submit" class="btn">جست‌وجو</button>
+  </form>
+
+  <!-- حالت خالی الف: فیلتر بی‌نتیجه -->
+  <div class="card">
+    <p class="muted">با این فیلترها کالایی پیدا نشد.</p>
+    <p><a class="btn secondary" href="{{url_public_catalog}}">دیدن همه کالاها</a></p>
+  </div>
+  <!-- حالت خالی ب: کاتالوگ خالی -->
+  <div class="card">
+    <p class="muted">هنوز کالایی در کاتالوگ نیست.</p>
+  </div>
+
+  <!-- خط شمار نتایج — پسوند «با این فیلتر» فقط وقتی فیلتری فعال است -->
+  <p class="muted">{{public_total_fa}} کالا</p>
+  <div class="catalog-grid">
+    <!-- تکرار کارت به‌ازای هر کالا (۴۸ قلم در هر صفحه) — بدون عکس، بدون قیمت، بدون فرم -->
+    <div class="product-card">
+      <h2>{{product_label}}</h2>
+      <!-- حالت موجود -->
+      <p class="stock">موجود در انبار</p>
+      <!-- حالت ناموجود -->
+      <p class="stock"><span class="badge-out">ناموجود</span></p>
+      <a class="btn secondary btn-block" href="{{url_login}}">ورود برای مشاهده قیمت</a>
+    </div>
+  </div>
+
+  <!-- صفحه‌بندی — فقط وقتی بیش از یک صفحه است؛ q و cat در پیوندها حفظ می‌شوند -->
+  <div class="pagination">
+    <a class="btn secondary" href="{{url_page_prev}}">قبلی</a>
+    <span class="muted">صفحهٔ {{page_current_fa}} از {{page_total_fa}}</span>
+    <a class="btn secondary" href="{{url_page_next}}">بعدی</a>
+  </div>
+</div>
+</body>
+</html>

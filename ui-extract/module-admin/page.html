@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  بسته استخراج UI — module-admin / page.html
+  ----------------------------------------------------------------------------
+  بازسازی ایستای پنج صفحه مدیریت ماژول انباریار (شاخه p1/installer،
+  سرشاخه 07fd7fed). همه داخل قاب دولیبار (llxHeader/llxFooter) رندر می‌شوند
+  و کلاس بدنه هر صفحه mod-admin page-anbaryar-<...> است:
+    - صفحه ۱: admin/health.php    (۳۳۰ خط) — بدنه: page-anbaryar-health
+    - صفحه ۲: admin/backup.php    (۶۳۲ خط) — بدنه: page-anbaryar-backup
+    - صفحه ۳: admin/update.php    (۱۱۷ خط) — بدنه: page-anbaryar-update
+    - صفحه ۴: admin/changelog.php (۱۱۴ خط) — بدنه: page-anbaryar-changelog
+    - صفحه ۵: admin/roles.php     (۲۶۶ خط) — بدنه: page-anbaryar-roles
+  ابزار مشترک هر پنج صفحه: admin/_anbaryar_admin.php — توابع
+  anbaryar_admin_tabs() (ناوبری تب‌ها)، anbaryar_admin_check_row() (ردیف
+  بررسی با pill)، anbaryar_admin_pill()، anbaryar_admin_bytes() و
+  anbaryar_admin_jalali_datetime().
+  admin/samples.php صفحه دیداری ندارد (نقطه دانلود CSV) — در SPEC.md ثبت است.
+  قرارداد: کلاس‌ها، idها، نام فیلدها، اکشن‌ها و توکن‌ها عین سورس‌اند؛ هر
+  مقدار پویا جای‌نگهدار {{...}} است (نقشه کامل در SPEC.md).
+  ============================================================================
+-->
+<html lang="fa" dir="rtl" data-anbaryar-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت — انباریار</title>
+<link rel="stylesheet" href="section.css">
+</head>
+<body class="mod-admin page-anbaryar-health">
+
+<!-- ==========================================================================
+     قاب مشترک (هر پنج صفحه) — خروجی llxHeader() هسته دولیبار + پوسته
+     css/anbaryar-shell.css. ساختار کامل قاب در بسته پایلوت داشبورد هست؛
+     این‌جا فقط اسکلت و نقطه ورود محتوای صفحه آمده است.
+     کلاس بدنه به‌ازای صفحه عوض می‌شود (فهرست در بنر بالای فایل).
+     ========================================================================== -->
+<header id="id-top" class="side-nav-vert">
+  <div id="tmenu_tooltip" class="tmenu">
+    <div class="tmenudiv">
+      <ul class="tmenu">
+        <li class="tmenu"><a class="tmenulabel" href="{{url_home}}">خانه</a></li>
+        <li class="tmenu tmenusel"><a class="tmenulabel" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">انباریار</a></li>
+        <li class="tmenu"><a class="tmenulabel" href="{{url_tools}}">ابزارها</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="login_block usedropdown">
+    <div class="anbaryar-vx-nav-tools">
+      <button type="button" class="anbaryar-vx-mobile-btn anbaryar-vx-icon-btn" aria-label="منو">{{icon_menu}}</button>
+      <button type="button" class="anbaryar-vx-icon-btn" id="anbaryar-theme-toggle" aria-label="تغییر تم روشن/تیره">{{icon_theme_toggle}}</button>
+    </div>
+    <div class="login_block_tools valignmiddle">
+      <span class="opacitymedium">{{dolibarr_version}}</span>
+      <a class="atoplogin valignmiddle" href="{{url_user_card}}">{{user_login}}</a>
+      <a accesskey="l" href="{{url_logout}}">{{icon_logout}}</a>
+    </div>
+  </div>
+</header>
+<div id="id-container" class="id-container">
+  <div class="side-nav">
+    <div id="id-left">
+      <!-- منوی چپ ماژول: ۲۸ آیتم از آرایه $this->menu در
+           core/modules/modAnbaryar.class.php — جدول کامل در SPEC.md همین بسته.
+           نمونه زیر فقط آیتم‌های همین قلمرو (مدیریت) را نشان می‌دهد. -->
+      <div class="vmenu">
+        <div class="blockvmenu"><div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/appearance.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_appearance">ظاهر و رنگبندی</a></div></div>
+        <div class="blockvmenu"><div class="menu_titre"><a class="vsmenu anbaryar-current" href="/anbaryar/admin/health.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_health">سلامت سیستم</a></div></div>
+        <div class="blockvmenu"><div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/backup.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_backup">پشتیبان</a></div></div>
+        <div class="blockvmenu"><div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/update.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_update">به‌روزرسانی</a></div></div>
+        <div class="blockvmenu"><div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/changelog.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_changelog">تغییرات نسخه</a></div></div>
+        <div class="blockvmenu"><div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/roles.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_roles">نقش‌ها و روش ورود</a></div></div>
+        <div class="blockvmenu"><div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/sms.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_sms">تنظیمات پیامک</a></div></div>
+        <div class="blockvmenu"><div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/sms-log.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_sms_log">گزارش پیامک‌ها</a></div></div>
+        <div class="blockvmenu"><div class="menu_titre"><a class="vsmenu" href="/anbaryar/admin/abandoned_carts.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_abandoned">سبدهای رهاشده</a></div></div>
+      </div>
+    </div>
+  </div>
+  <div id="id-right">
+    <div class="fiche">
+
+<!-- ==========================================================================
+     ناوبری تب‌های مدیریت — anbaryar_admin_tabs() در _anbaryar_admin.php
+     در ابتدای بدنه هر پنج صفحه چاپ می‌شود؛ تب جاری کلاس is-active و
+     aria-current="page" می‌گیرد (نمونه: سلامت). ۱۴ تب برای مدیر: ۱۱ تب اصلی
+     + ۳ تب باشگاه. استایل این ناوبری درون‌خطی در همان تابع چاپ می‌شود
+     (بلوک آن در section.css هست).
+     ========================================================================== -->
+<nav class="anbaryar-admin-nav" aria-label="ناوبری مدیریت انباریار">
+<a href="/anbaryar/admin/health.php" class="anbaryar-admin-tab is-active" aria-current="page">سلامت سیستم</a>
+<a href="/anbaryar/admin/backup.php" class="anbaryar-admin-tab">پشتیبان</a>
+<a href="/anbaryar/admin/update.php" class="anbaryar-admin-tab">به‌روزرسانی</a>
+<a href="/anbaryar/admin/changelog.php" class="anbaryar-admin-tab">تغییرات نسخه</a>
+<a href="/anbaryar/admin/roles.php" class="anbaryar-admin-tab">نقش‌ها و روش ورود</a>
+<a href="/anbaryar/admin/sms.php" class="anbaryar-admin-tab">پیامک‌ها</a>
+<a href="/anbaryar/admin/appearance.php" class="anbaryar-admin-tab">ظاهر و رنگبندی</a>
+<a href="/anbaryar/admin/sms-log.php" class="anbaryar-admin-tab">گزارش پیامک‌ها</a>
+<a href="/anbaryar/admin/abandoned_carts.php" class="anbaryar-admin-tab">سبدهای رهاشده</a>
+<a href="/anbaryar/admin/cart_reminder_settings.php" class="anbaryar-admin-tab">تنظیمات یادآوری سبد</a>
+<a href="/anbaryar/credit/requests.php" class="anbaryar-admin-tab">اعتبار و مانده‌ها</a>
+<a href="/anbaryar/admin/customer_club.php" class="anbaryar-admin-tab">تنظیمات باشگاه</a>
+<a href="/anbaryar/admin/customer_club_list.php" class="anbaryar-admin-tab">فهرست باشگاه</a>
+<a href="/anbaryar/admin/customer_club_adjust.php" class="anbaryar-admin-tab">تعدیل امتیاز</a>
+</nav>
+
+<!-- پیام‌های رویداد دولیبار (setEventMessages) بالای بدنه هر صفحه می‌نشینند:
+     موفقیت با کلاس mesgs و خطا با errors در قاب هسته رندر می‌شوند. -->
+
+<!-- ==========================================================================
+     صفحه ۱ از ۵ — admin/health.php — سلامت سیستم
+     عنوان با load_fiche_titre('سلامت سیستم — انباریار', '', 'title_setup').
+     هر بخش یک جدول .noborder.anbaryar-check-table است و هر ردیف خروجی
+     anbaryar_admin_check_row() است: سلول برچسب .anbaryar-admin-cell-label،
+     نشان .anbaryar-pill.anbaryar-pill-ok|warn|bad، سلول توضیح
+     .anbaryar-admin-cell (+ راه‌حل/فرم اقدام زیر توضیح، پس از <br>).
+     ========================================================================== -->
+<h2>سلامت سیستم — انباریار</h2>
+<p style="color:var(--anbaryar-text-muted,#6f6b7d);">این صفحه وضعیت نصب را می‌سنجد؛ هر مورد قرمز راه‌حل فارسی دارد. رفع خودکار فقط برای کارهای امن (ساخت پوشه، ثبت دامنه) دکمه دارد.</p>
+
+<h3>لایسنس و دامنه</h3>
+<table class="noborder anbaryar-check-table" style="width:100%;">
+<tr><td class="anbaryar-admin-cell-label">دامنه لایسنس (یک نصب، یک دامنه — D53-6)</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{domain_status_label}}</span></td><td class="anbaryar-admin-cell">{{domain_status_message}}<br>
+<!-- [شرطی الف: status=not-recorded و دامنه جاری خوانا است — فرم ثبت دامنه] -->
+<form method="POST" action="/anbaryar/admin/health.php" style="display:inline;"><input type="hidden" name="token" value="{{csrf_token}}"><input type="hidden" name="action" value="fix_domain_register"><label><input type="checkbox" name="confirm_transfer" value="yes"> دامنه جاری ({{current_domain}}) را به‌عنوان دامنه لایسنس ثبت کن</label> <input type="submit" class="button" value="ثبت دامنه جاری"></form>
+<!-- [شرطی ب: status=mismatch — فرم انتقال دامنه] -->
+<form method="POST" action="/anbaryar/admin/health.php" style="display:inline;"><input type="hidden" name="token" value="{{csrf_token}}"><input type="hidden" name="action" value="fix_domain_transfer"><label><input type="checkbox" name="confirm_transfer" value="yes"> می‌دانم دامنه لایسنس از «{{recorded_domain}}» به «{{current_domain}}» عوض می‌شود</label> <input type="submit" class="button" value="انتقال دامنه به دامنه جاری"></form>
+</td></tr>
+<tr><td class="anbaryar-admin-cell-label">ویرایش لایسنس</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{license_edition_label}}</span></td><td class="anbaryar-admin-cell">ویرایش فعال نصب: {{license_edition}}</td></tr>
+<tr><td class="anbaryar-admin-cell-label">نسخه نصب‌شده</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{license_version}}</span></td><td class="anbaryar-admin-cell">ثبت‌شده در ثابت ANBARYAR_VERSION (آپدیتر آن را بالا می‌برد).</td></tr>
+<tr><td class="anbaryar-admin-cell-label">شناسه نصب</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{install_id_status}}</span></td><td class="anbaryar-admin-cell">{{install_id_detail}}</td></tr>
+<tr><td class="anbaryar-admin-cell-label">زمان نخستین نصب</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{installed_at_status}}</span></td><td class="anbaryar-admin-cell">{{installed_at_jalali}}</td></tr>
+</table>
+
+<h3>سیستم</h3>
+<table class="noborder anbaryar-check-table" style="width:100%;">
+<tr><td class="anbaryar-admin-cell-label">نسخه PHP</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{php_status_label}}</span></td><td class="anbaryar-admin-cell">{{php_version_detail}}</td></tr>
+<tr><td class="anbaryar-admin-cell-label">افزونه‌های PHP</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{extensions_status_label}}</span></td><td class="anbaryar-admin-cell">{{extensions_detail}}</td></tr>
+<tr><td class="anbaryar-admin-cell-label">افزونه intl (توصیه‌شده)</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-warn">{{intl_status_label}}</span></td><td class="anbaryar-admin-cell">{{intl_detail}}</td></tr>
+<tr><td class="anbaryar-admin-cell-label">حافظه PHP</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{memory_status_label}}</span></td><td class="anbaryar-admin-cell">لازم: دست‌کم ۱۲۸ مگابایت.</td></tr>
+<tr><td class="anbaryar-admin-cell-label">فضای خالی دیسک</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{disk_free_label}}</span></td><td class="anbaryar-admin-cell">پوشه داده: {{data_root}}</td></tr>
+<tr><td class="anbaryar-admin-cell-label">پوشه پشتیبان</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-warn">{{backup_dir_status_label}}</span></td><td class="anbaryar-admin-cell">پوشه: {{backup_dir}}<br>
+<!-- [شرطی: فقط وقتی پوشه آماده نیست — فرم ساخت پوشه] -->
+<form method="POST" action="/anbaryar/admin/health.php" style="display:inline;"><input type="hidden" name="token" value="{{csrf_token}}"><input type="hidden" name="action" value="fix_backup_dir"><input type="submit" class="button" value="ساخت پوشه پشتیبان"></form>
+</td></tr>
+<tr><td class="anbaryar-admin-cell-label">قفل نصب ماژول از وب (installmodules.lock)</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{install_lock_status_label}}</span></td><td class="anbaryar-admin-cell">{{install_lock_detail}}</td></tr>
+</table>
+
+<h3>پایگاه‌داده</h3>
+<table class="noborder anbaryar-check-table" style="width:100%;">
+<tr><td class="anbaryar-admin-cell-label">پایگاه‌داده</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{db_status_label}}</span></td><td class="anbaryar-admin-cell">نام: {{db_name}} — {{db_tables_count}} جدول.</td></tr>
+<tr><td class="anbaryar-admin-cell-label">اندازه پایگاه‌داده</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{db_size_label}}</span></td><td class="anbaryar-admin-cell"></td></tr>
+<tr><td class="anbaryar-admin-cell-label">مهاجرت‌های انباریار</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{migrations_status_label}}</span></td><td class="anbaryar-admin-cell">{{migrations_detail}}</td></tr>
+</table>
+
+<h3>کرون و پیامک</h3>
+<table class="noborder anbaryar-check-table" style="width:100%;">
+<tr><td class="anbaryar-admin-cell-label">کارهای زمان‌بندی‌شده (کرون)</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{cron_count_label}}</span></td><td class="anbaryar-admin-cell">{{cron_last_run_detail}}</td></tr>
+<tr><td class="anbaryar-admin-cell-label">پیامک (کاوه‌نگار)</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-warn">{{sms_key_status_label}}</span></td><td class="anbaryar-admin-cell">{{sms_key_detail}}</td></tr>
+</table>
+
+<h3>ماژول‌ها و API</h3>
+<table class="noborder anbaryar-check-table" style="width:100%;">
+<tr><td class="anbaryar-admin-cell-label">ماژول‌های روشن</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{modules_count_label}}</span></td><td class="anbaryar-admin-cell">{{modules_detail}}</td></tr>
+<tr><td class="anbaryar-admin-cell-label">API (رابط REST)</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{api_status_label}}</span></td><td class="anbaryar-admin-cell">{{api_detail}}</td></tr>
+</table>
+
+<h3>نقش‌ها و دسترسی</h3>
+<table class="noborder anbaryar-check-table" style="width:100%;">
+<tr><td class="anbaryar-admin-cell-label">گروه‌های نقش</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{role_groups_status_label}}</span></td><td class="anbaryar-admin-cell">{{role_groups_detail}}</td></tr>
+</table>
+
+<h3>به‌روزرسانی</h3>
+<table class="noborder anbaryar-check-table" style="width:100%;">
+<tr><td class="anbaryar-admin-cell-label">کانال به‌روزرسانی</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-warn">{{update_channel_label}}</span></td><td class="anbaryar-admin-cell">{{update_channel_detail}}</td></tr>
+<!-- [شرطی: فقط وقتی کانال تنظیم شده است] -->
+<tr><td class="anbaryar-admin-cell-label">آخرین نسخه در کانال</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{channel_version_label}}</span></td><td class="anbaryar-admin-cell">{{channel_version_detail}}</td></tr>
+</table>
+
+<h3>نت ملی — صفر وابستگی خارجی در کد انباریار</h3>
+<table class="noborder anbaryar-check-table" style="width:100%;">
+<tr><td class="anbaryar-admin-cell-label">URL خارجی در فایل‌های anbaryar/</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{external_urls_label}}</span></td><td class="anbaryar-admin-cell">{{external_urls_detail}}</td></tr>
+</table>
+
+<h3>ورود انبوه کالا و مشتری</h3>
+<p style="color:var(--anbaryar-text-muted,#6f6b7d);">برای مهاجرت از نرم‌افزار قبلی یا اکسل، قالب‌های نمونه فارسی را دانلود کنید، ردیف‌های خودتان را با همان ستون‌ها پر کنید و در ویزارد ورود، پروفایل آماده «قالب انباریار» را انتخاب کنید — نگاشت ستون‌ها از پیش انجام شده است. راهنمای گام‌به‌گام در فایل راهنمای بسته (بخش «ورود انبوه») هست.</p>
+<!-- استایل دکمه‌های نمونه در سورس متغیر درون‌خطی $sampleBtn است؛ در section.css ثبت شده -->
+<div style="display:flex;gap:8px;margin:12px 0 20px;flex-wrap:wrap;">
+<a href="/anbaryar/admin/samples.php?f=products" style="display:inline-block;padding:0.6rem 1.25rem;border-radius:0.375rem;text-decoration:none;font-weight:500;background:var(--anbaryar-card-bg,#fff);color:var(--anbaryar-primary,#7367f0);border:1px solid var(--anbaryar-border,#dbdade);box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));">دانلود قالب کالاها</a>
+<a href="/anbaryar/admin/samples.php?f=prices" style="display:inline-block;padding:0.6rem 1.25rem;border-radius:0.375rem;text-decoration:none;font-weight:500;background:var(--anbaryar-card-bg,#fff);color:var(--anbaryar-primary,#7367f0);border:1px solid var(--anbaryar-border,#dbdade);box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));">دانلود قالب قیمت‌های چندسطحی</a>
+<a href="/anbaryar/admin/samples.php?f=customers" style="display:inline-block;padding:0.6rem 1.25rem;border-radius:0.375rem;text-decoration:none;font-weight:500;background:var(--anbaryar-card-bg,#fff);color:var(--anbaryar-primary,#7367f0);border:1px solid var(--anbaryar-border,#dbdade);box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));">دانلود قالب مشتری‌ها</a>
+<a href="/anbaryar/admin/samples.php?f=stock" style="display:inline-block;padding:0.6rem 1.25rem;border-radius:0.375rem;text-decoration:none;font-weight:500;background:var(--anbaryar-card-bg,#fff);color:var(--anbaryar-primary,#7367f0);border:1px solid var(--anbaryar-border,#dbdade);box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));">دانلود قالب موجودی اولیه</a>
+<a href="/imports/import.php?step=1" style="display:inline-block;padding:0.6rem 1.25rem;border-radius:0.375rem;text-decoration:none;font-weight:500;background:var(--anbaryar-card-bg,#fff);color:var(--anbaryar-primary,#7367f0);border:1px solid var(--anbaryar-border,#dbdade);box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));">رفتن به ویزارد ورود</a>
+</div>
+<p style="color:var(--anbaryar-text-muted,#6f6b7d);margin-top:20px;">آدرس صفحه‌ها: سلامت <code>/anbaryar/admin/health.php</code> — پشتیبان <code>/anbaryar/admin/backup.php</code> — به‌روزرسانی <code>/anbaryar/admin/update.php</code>. منوی این صفحه‌ها در پوسته AdminLTE (A-09) چیده می‌شود.</p>
+
+<!-- ==========================================================================
+     صفحه ۲ از ۵ — admin/backup.php — پشتیبان
+     عنوان با load_fiche_titre('پشتیبان — انباریار', '', 'title_setup').
+     اکشن‌ها: create / upload / restore_preview / restore_test / restore_apply
+     (همه POST + توکن) و download (GET + توکن، فقط مدیر).
+     ========================================================================== -->
+<h2>پشتیبان — انباریار</h2>
+<p style="color:var(--anbaryar-text-muted, #6f6b7d);">پشتیبان کامل = پایگاه‌داده + پوشه documents. پیش از هر به‌روزرسانی، پشتیبان بگیرید. بازیابی روی پایگاه‌داده زنده می‌نویسد — فقط با تأیید انجام می‌شود.</p>
+<!-- [شرطی: فقط وقتی وضعیت دامنه mismatch است] -->
+<div class="anbaryar-alert anbaryar-alert-danger">{{domain_mismatch_message}} به <a href="/anbaryar/admin/health.php">صفحه سلامت</a> بروید.</div>
+<!-- [شرطی: فقط وقتی حجم پوشه پشتیبان‌ها از سقف هشدار (۱ گیگابایت) گذشته است] -->
+<div class="anbaryar-alert anbaryar-alert-warning">حجم پوشه پشتیبان‌ها به {{backups_total_size}} رسیده است؛ پشتیبان‌های قدیمیِ لازم‌نبودنی را دانلود و حذف کنید تا دیسک هاست پر نشود.</div>
+
+<!-- [شرطی: بلوک پیش‌نمایش بازیابی — فقط پس از POST اکشن restore_preview] -->
+<h3>پیش‌نمایش بازیابی: {{preview_filename}}</h3>
+<p style="color:var(--anbaryar-text-muted, #6f6b7d);">مشخصات این پشتیبان را با نصب فعلی مقایسه کنید؛ بازیابی روی پایگاه‌داده زنده می‌نویسد و داده‌های پس از این پشتیبان را برمی‌گرداند.</p>
+<table class="noborder anbaryar-check-table" style="width:100%;">
+<tr><th></th><th>پشتیبان</th><th>نصب فعلی</th><th></th></tr>
+<tr><td>نام دیتابیس</td><td>{{preview_manifest_db_name}}</td><td>{{current_db_name}}</td><td><span style="color:var(--anbaryar-danger-text, #5e2222);">متفاوت</span></td></tr>
+<tr><td>نسخه</td><td>{{preview_manifest_version}}</td><td>{{current_version}}</td><td></td></tr>
+<tr><td>ویرایش</td><td>{{preview_manifest_edition}}</td><td>{{current_edition}}</td><td></td></tr>
+<tr><td>دامنه</td><td>{{preview_manifest_domain}}</td><td>{{current_domain}}</td><td></td></tr>
+<tr><td>روش دامپ</td><td>{{preview_manifest_dump_method}}</td><td>—</td><td></td></tr>
+<tr><td>زمان ساخت</td><td>{{preview_manifest_created_jalali}}</td><td>—</td><td></td></tr>
+</table>
+<!-- [شرطی: فقط وقتی روش دامپ بسته php-dump است] -->
+<div class="anbaryar-alert anbaryar-alert-warning">این پشتیبان با دامپ PHP ساخته شده است (مسیر جایگزین mysqldump).</div>
+<!-- [شرطی: فقط وقتی ناهماهنگی بین‌نصبی هست (نام دیتابیس یا نسخه متفاوت)] -->
+<div class="anbaryar-alert anbaryar-alert-danger">این پشتیبان از نصب دیگری است (نام دیتابیس یا نسخه با نصب فعلی فرق دارد)؛ بازیابی آن، داده‌های فعلی را با داده‌های آن نصب جایگزین می‌کند.</div>
+<form method="POST" action="/anbaryar/admin/backup.php">
+<input type="hidden" name="token" value="{{csrf_token}}">
+<input type="hidden" name="action" value="restore_apply">
+<input type="hidden" name="id" value="{{backup_id}}">
+<label><input type="checkbox" name="confirm_restore" value="yes"> تأیید می‌کنم که بازیابی روی پایگاه‌داده زنده بنویسد</label><br>
+<!-- [شرطی: فقط در ناهماهنگی بین‌نصبی] -->
+<label><input type="checkbox" name="confirm_cross_install" value="yes"> می‌دانم این پشتیبان از نصب دیگری است و داده‌های فعلی با داده‌های آن جایگزین می‌شود</label><br>
+<input type="submit" class="button" value="اجرای بازیابی">
+</form>
+
+<h3>پشتیبان تازه</h3>
+<form method="POST" action="/anbaryar/admin/backup.php">
+<input type="hidden" name="token" value="{{csrf_token}}">
+<input type="hidden" name="action" value="create">
+<!-- [شرطی: صفت disabled فقط وقتی عملیات لایسنس مجاز نیست] -->
+<input type="submit" class="button" value="گرفتن پشتیبان کامل">
+<span style="color:var(--anbaryar-text-muted, #6f6b7d);">دامپ پایگاه‌داده (mysqldump) + پوشه documents + manifest.</span>
+</form>
+
+<h3>بارگذاری پشتیبان (برای بازیابی)</h3>
+<form method="POST" action="/anbaryar/admin/backup.php" enctype="multipart/form-data">
+<input type="hidden" name="token" value="{{csrf_token}}">
+<input type="hidden" name="action" value="upload">
+<input type="file" name="backup_file" accept=".zip">
+<input type="submit" class="button" value="بارگذاری">
+</form>
+
+<h3>پشتیبان‌های ثبت‌شده</h3>
+<!-- [حالت الف: جدول ثبت پشتیبان‌ها نیست (مهاجرت ۰۰۳ انجام نشده)] -->
+<p>جدول ثبت پشتیبان‌ها نیست (مهاجرت ۰۰۳ انجام نشده است) — نصب‌کننده یا آپدیتر را اجرا کنید.</p>
+<!-- [حالت ب: جدول هست ولی ردیفی نیست] -->
+<p>هنوز پشتیبانی ثبت نشده است.</p>
+<!-- [حالت ج: فهرست — تکرارشونده به‌ازای هر پشتیبان] -->
+<table class="noborder anbaryar-check-table" style="width:100%;">
+<tr><th>فایل</th><th>اندازه</th><th>نوع</th><th>زمان (جلالی)</th><th></th></tr>
+<tr>
+<td>{{backup_filename}} <span style="color:var(--anbaryar-danger-text, #5e2222);">(فایل نیست)</span></td>
+<td>{{backup_size_label}}</td>
+<td>{{backup_type}}</td>
+<td>{{backup_created_jalali}}</td>
+<td style="white-space:nowrap;">
+<!-- [شرطی: فقط وقتی فایل روی دیسک هست] -->
+<a class="button" href="/anbaryar/admin/backup.php?action=download&amp;id={{backup_id}}&amp;token={{csrf_token_urlencoded}}">دانلود</a>
+<!-- [شرطی: فقط وقتی فایل هست و عملیات لایسنس مجاز است] -->
+<form method="POST" action="/anbaryar/admin/backup.php" style="display:inline;"><input type="hidden" name="token" value="{{csrf_token}}"><input type="hidden" name="action" value="restore_preview"><input type="hidden" name="id" value="{{backup_id}}"><input type="submit" class="button" value="بازیابی"></form>
+<form method="POST" action="/anbaryar/admin/backup.php" style="display:inline;"><input type="hidden" name="token" value="{{csrf_token}}"><input type="hidden" name="action" value="restore_test"><input type="hidden" name="id" value="{{backup_id}}"><input type="submit" class="button" value="آزمودن بازیابی"></form>
+</td></tr>
+</table>
+<p style="color:var(--anbaryar-text-muted, #6f6b7d);margin-top:20px;">پشتیبان‌ها در <code>{{backup_dir}}</code> می‌مانند. پس از بازیابی، tests/verify-install.php را اجرا کنید.</p>
+
+<!-- ==========================================================================
+     صفحه ۳ از ۵ — admin/update.php — به‌روزرسانی (فقط خواندنی؛ هیچ فرمی ندارد)
+     عنوان با load_fiche_titre('به‌روزرسانی — انباریار', '', 'title_setup').
+     ========================================================================== -->
+<h2>به‌روزرسانی — انباریار</h2>
+<table class="noborder anbaryar-check-table" style="width:100%;">
+<tr><td class="anbaryar-admin-cell-label">نسخه نصب‌شده</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{current_version}}</span></td><td class="anbaryar-admin-cell">ثبت‌شده در ثابت ANBARYAR_VERSION.</td></tr>
+<tr><td class="anbaryar-admin-cell-label">کانال به‌روزرسانی</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{update_channel_label}}</span></td><td class="anbaryar-admin-cell">کانال فقط هاست داخلی (.ir) یا localhost می‌تواند باشد؛ آپدیتر هرگز از دولیبار/سورس‌فورج دانلود نمی‌کند.</td></tr>
+<tr><td class="anbaryar-admin-cell-label">آخرین به‌روزرسانی ثبت‌شده</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-warn">{{last_update_label}}</span></td><td class="anbaryar-admin-cell">{{last_update_detail}}</td></tr>
+</table>
+<!-- [شرطی: فقط وقتی سابقه‌ای هست — پنج رویداد آخر فایل JSONL] -->
+<h3>سابقه به‌روزرسانی</h3>
+<table class="noborder" style="width:100%;border-collapse:collapse;"><thead><tr><th style="text-align:right;padding:8px;">زمان</th><th style="text-align:right;padding:8px;">از نسخه</th><th style="text-align:right;padding:8px;">به نسخه</th></tr></thead><tbody>
+<tr><td style="padding:8px;">{{history_at}}</td><td style="padding:8px;">{{history_from}}</td><td style="padding:8px;">{{history_to}}</td></tr>
+</tbody></table>
+<!-- [حالت الف: کانال تنظیم نشده است] -->
+<p>کانال به‌روزرسانی تنظیم نشده است؛ نصب‌کننده پیش‌فرض https://updates.anbaryar.ir/releases/ را می‌گذارد (هاست کانال هنوز زنده نیست — وقتی زنده شد، همین صفحه نسخه تازه را نشان می‌دهد).</p>
+<!-- [حالت ب: کانال هست — بررسی نسخه تازه] -->
+<h3>بررسی نسخه تازه</h3>
+<!-- [ب۱: خطای خواندن کانال] -->
+<div class="anbaryar-alert anbaryar-alert-warning" role="alert">{{update_check_error}}</div>
+<p style="color:var(--anbaryar-text-muted, #6f6b7d);">اگر کانال در دسترس نیست، شبکه یا هاست کانال را بررسی کنید؛ نصب با همین نسخه به کار ادامه می‌دهد.</p>
+<!-- [ب۲: به‌روز است] -->
+<div class="anbaryar-alert anbaryar-alert-success" role="status">نصب به‌روز است — نسخه {{current_version}} با آخرین نسخه کانال برابر است.</div>
+<!-- [ب۳: نسخه تازه هست] -->
+<div class="anbaryar-alert anbaryar-alert-warning" role="alert">نسخه تازه در کانال هست: <b>{{new_version}}</b> (نصب‌شده: {{current_version}}).</div>
+<h3>یادداشت انتشار</h3>
+<p>{{release_notes_fa}}</p>
+<h3>اعمال به‌روزرسانی (از خط فرمان)</h3>
+<p>پیش از اعمال، از صفحه <a href="/anbaryar/admin/backup.php">پشتیبان</a> پشتیبان کامل بگیرید. بعد روی سرور، در پوشه نصب‌کننده:</p>
+<pre dir="ltr" style="background:#4b465c;color:#f8f7fa;padding:12px;border-radius:0.375rem;overflow-x:auto;">php update.php --apply --dolibarr-root={{dol_document_root}}</pre>
+<p style="color:var(--anbaryar-text-muted, #6f6b7d);">آپدیتر بسته را دانلود می‌کند، checksum (SHA-256) را با manifest می‌سنجد، فایل‌ها را روی htdocs می‌نویسد (به‌جز conf/conf.php و install/install.lock)، مهاجرت‌های نسخه‌دار بسته را اجرا می‌کند و نسخه تازه را ثبت می‌کند. پس از اعمال، tests/verify-install.php را اجرا کنید.</p>
+<p style="color:var(--anbaryar-text-muted, #6f6b7d);margin-top:20px;">به‌روزرسانی وب با یک کلیک (بدون خط فرمان) وقتی می‌آید که آپدیتر staging اتمی داشته باشد — در نسخه اول، اعمال از خط فرمان است (پیشینه نصب‌کننده، D63).</p>
+
+<!-- ==========================================================================
+     صفحه ۴ از ۵ — admin/changelog.php — تغییرات نسخه (فقط خواندنی)
+     متن از anbaryar-installer/CHANGELOG.fa.md خوانده و خطی پارس می‌شود:
+     «## » = عنوان بخش نسخه (h3)، «### » = زیرعنوان گروه (h4)، «- » = بولت.
+     بخشی که شماره‌اش با ANBARYAR_VERSION یکی است pill «نسخه نصب‌شده شما»
+     می‌گیرد.
+     ========================================================================== -->
+<h2>تغییرات نسخه — انباریار</h2>
+<p style="color:var(--anbaryar-text-muted, #6f6b7d);">نسخه نصب‌شده شما: <strong>{{installed_version_fa}}</strong></p>
+<!-- [حالت الف: فایل تغییرنگار پیدا نشد] -->
+<p style="color:var(--anbaryar-danger-text, #b42318);">فایل تغییرات نسخه در بسته پیدا نشد. اگر پوشه anbaryar-installer را پس از نصب حذف یا جابه‌جا کرده‌اید، متن تغییرات داخل همان پوشه در بسته ZIP هست.</p>
+<!-- [حالت ب: فایل هست — تکرارشونده به‌ازای هر بخش نسخه] -->
+<h3 style="margin-top:28px;">{{changelog_version_heading}} <span class="anbaryar-pill anbaryar-pill-ok">نسخه نصب‌شده شما</span></h3>
+<h4 style="margin:16px 0 6px;">{{changelog_group_heading}}</h4>
+<ul style="margin:0;padding-right:20px;line-height:2;">
+<li>{{changelog_item}}</li>
+</ul>
+
+<!-- ==========================================================================
+     صفحه ۵ از ۵ — admin/roles.php — نقش‌ها و روش ورود
+     این صفحه load_fiche_titre ندارد؛ عنوان h2 ساده است و تب‌ها بعد از
+     پاراگراف معرفی می‌آیند. تعریف پنج نقش از lib/roles.php
+     (anbaryar_roles_definition) می‌آید: مالک/حسابدار/انباردار/بازاریاب/
+     مشاهده‌گر. اکشن‌ها: repair_auth / rebuild_roles / assign_user /
+     remove_user / save_login_method (همه POST + توکن).
+     ========================================================================== -->
+<h2>نقش‌ها و روش ورود</h2>
+<p style="color:var(--anbaryar-text-muted, #6f6b7d);">پنج نقش پیش‌فرض انباریار؛ هر کاربر را به یک نقش بسپارید تا فقط صفحه‌های خودش را ببیند. ورود با موبایل و گذرواژه همیشه کار می‌کند؛ ورود با پیامک اختیاری است و مدیر آن را روشن/خاموش می‌کند.</p>
+<!-- ناوبری تب‌ها این‌جا هم چاپ می‌شود (anbaryar_admin_tabs('roles')) — همان بلوک مشترک بالای فایل -->
+
+<table class="noborder" style="width:100%;margin-bottom:20px;"><tr><th>مورد</th><th>وضعیت</th><th>توضیح</th></tr>
+<tr><td class="anbaryar-admin-cell-label">ماژول انباریار</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-ok">{{module_status_label}}</span></td><td class="anbaryar-admin-cell">{{module_status_detail}}</td></tr>
+<tr><td class="anbaryar-admin-cell-label">زنجیره احراز هویت</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-warn">{{auth_chain_label}}</span></td><td class="anbaryar-admin-cell">{{auth_chain_detail}}</td></tr>
+<tr><td class="anbaryar-admin-cell-label">ورود با پیامک (OTP)</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-warn">{{otp_status_label}}</span></td><td class="anbaryar-admin-cell">{{otp_status_detail}}</td></tr>
+<tr><td class="anbaryar-admin-cell-label">کلید کاوه‌نگار</td><td class="anbaryar-admin-cell"><span class="anbaryar-pill anbaryar-pill-warn">{{sms_key_status_label}}</span></td><td class="anbaryar-admin-cell">{{sms_key_status_detail}}</td></tr>
+</table>
+
+<form method="POST" action="/anbaryar/admin/roles.php" style="margin-bottom:24px;">
+<input type="hidden" name="token" value="{{csrf_token}}">
+<input type="hidden" name="action" value="repair_auth">
+<button type="submit" class="button">تعمیر ماژول، منوها، زنجیره احراز هویت و نقش‌ها</button>
+<span style="color:var(--anbaryar-text-muted, #6f6b7d);">برای نصب‌های ارتقایافته از نسخه پیش از A-11 که ماژول هنوز فعال نشده است.</span>
+</form>
+
+<h3>نقش‌های پیش‌فرض</h3>
+<table class="noborder" style="width:100%;margin-bottom:8px;"><tr><th>نقش</th><th>توضیح</th><th>اعضا</th><th>دسترسی</th><th></th></tr>
+<!-- [تکرارشونده: یک ردیف برای هر یک از پنج نقش] -->
+<tr>
+<td style="padding:10px 8px;font-weight:700;">{{role_name}}</td>
+<td style="padding:10px 8px;">{{role_desc}}</td>
+<td style="padding:10px 8px;">
+<!-- [حالت خالی اعضا] -->
+<span style="color:#a8aaae;">—</span>
+<!-- [تکرارشونده: هر عضو + فرم برداشتن از نقش] -->
+<div style="display:flex;gap:6px;align-items:center;">
+<span>{{member_label}}</span>
+<form method="POST" action="/anbaryar/admin/roles.php" style="display:inline;margin:0;">
+<input type="hidden" name="token" value="{{csrf_token}}">
+<input type="hidden" name="action" value="remove_user">
+<input type="hidden" name="user_id" value="{{member_user_id}}">
+<input type="hidden" name="role_key" value="{{role_key}}">
+<button type="submit" class="button" style="padding:2px 8px;font-size:12px;" onclick="return confirm('کاربر از این نقش برداشته شود؟')">برداشتن</button>
+</form></div>
+</td>
+<td style="padding:10px 8px;">{{role_rights_label}}</td>
+<td></td>
+</tr>
+</table>
+
+<form method="POST" action="/anbaryar/admin/roles.php" style="margin-bottom:24px;">
+<input type="hidden" name="token" value="{{csrf_token}}">
+<input type="hidden" name="action" value="rebuild_roles">
+<button type="submit" class="button">بازسازی نقش‌ها</button>
+<span style="color:var(--anbaryar-text-muted, #6f6b7d);">گروه‌های پنج نقش را می‌سازد و دسترسی‌هایشان را با تعریف تازه همگام می‌کند؛ اعضا دست نمی‌خورند.</span>
+</form>
+
+<h3>سپردن کاربر به نقش</h3>
+<form method="POST" action="/anbaryar/admin/roles.php" style="margin-bottom:24px;">
+<input type="hidden" name="token" value="{{csrf_token}}">
+<input type="hidden" name="action" value="assign_user">
+<label>کاربر: <select name="user_id" required>
+<option value="{{option_user_id}}">{{option_user_label}}</option>
+</select></label>
+<label>نقش: <select name="role_key" required>
+<option value="{{role_key}}">{{role_name}}</option>
+</select></label>
+<button type="submit" class="button">سپردن به نقش</button>
+</form>
+
+<h3>روش ورود</h3>
+<form method="POST" action="/anbaryar/admin/roles.php" style="margin-bottom:24px;">
+<input type="hidden" name="token" value="{{csrf_token}}">
+<input type="hidden" name="action" value="save_login_method">
+<p><label><input type="checkbox" name="otp_enabled" value="1" checked> ورود با پیامک (OTP) روشن باشد</label></p>
+<p style="color:var(--anbaryar-text-muted, #6f6b7d);">وقتی خاموش است، ورود فقط با نام کاربری/موبایل + گذرواژه انجام می‌شود. وقتی روشن است، در صفحه ورود پیوند «ورود با پیامک» دیده می‌شود و کاربر با کد ۶ رقمی (۱۰ دقیقه اعتبار، ۵ تلاش) وارد می‌شود.</p>
+<p><label>کلید API کاوه‌نگار: <input type="password" name="sms_api_key" value="" placeholder="{{sms_api_key_placeholder}}" style="width:320px;direction:ltr;text-align:left;"></label>
+<label><input type="checkbox" name="sms_api_key_clear" value="1"> پاک کردن کلید (برگشت به حالت آزمایشی)</label></p>
+<p><label>شماره خط اختصاصی: <input type="text" name="sms_sender" value="" placeholder="{{sms_sender_placeholder}}" style="width:200px;direction:ltr;text-align:left;"></label></p>
+<p style="color:var(--anbaryar-text-muted, #6f6b7d);">کلید هرگز در این صفحه نشان داده نمی‌شود. بدون کلید، کد در حالت آزمایشی روی صفحه درخواست کد با برچسب روشن نشان داده می‌شود و هیچ پیامکی ارسال نمی‌شود.</p>
+<button type="submit" class="button">ذخیره روش ورود</button>
+</form>
+
+<p style="color:var(--anbaryar-text-muted, #6f6b7d);">نکته: «مالک» همه دسترسی‌ها را دارد، ولی مدیریت این صفحه فقط برای کاربر مدیر (admin) است. کاربر demo (نسخه نمایشی) در هیچ نقشی نیست و دسترسی‌های فقط‌خواندنی خودش را دارد.</p>
+
+    </div><!-- /.fiche -->
+  </div><!-- /#id-right -->
+</div><!-- /#id-container -->
+<!-- فوتر llxFooter() هسته دولیبار: {{dolibarr_footer}} -->
+</body>
+</html>

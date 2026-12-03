@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خریدهای من — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="index.php">خانه</a>
+    <a href="support.php">پشتیبانی</a>
+    <a href="faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+<!-- store-club — نمای مشتری باشگاه مشتریان فروشگاه.
+     مبدأ: بخش باشگاه (section#club-card) در purchases.php + منطق lib/club.php (شاخه store).
+     این بخش صفحه جدا ندارد؛ بالای خریدهای مشتری داخل purchases.php رندر می‌شود.
+     نمای ادمین باشگاه در بسته store-admin-club است. قاب: page_head. -->
+<main class="box">
+<h1>خریدهای من</h1>
+<p><a href="customer.php">حساب مشتری</a></p>
+
+<section class="admin-section-card" id="club-card">
+  <h2>باشگاه مشتریان</h2>
+  <div class="summary">
+    <div><span>مانده امتیاز</span><strong>{{club_balance}} امتیاز</strong></div>
+    <div><span>سطح فعلی</span><strong>{{club_tier_label}}</strong></div>
+    <div><span>رو به انقضا</span><strong>{{club_expiring_text}}</strong></div>
+    <div><span>نرخ کسب</span><strong>۱ امتیاز به‌ازای هر {{club_toman_per_point}}</strong></div>
+    <div><span>نرخ بازخرید</span><strong>هر {{club_redeem_min_points}} امتیاز = {{club_redeem_min_value}} (حداکثر {{club_redeem_max_percent}}٪)</strong></div>
+  </div>
+  <!-- شرطی: اگر بیش از یک بسته (lot) امتیاز رو به انقضا باشد:
+  <p class="muted">جزئیات امتیازهای رو به انقضا: {{expiring_lots_detail}}</p> -->
+  <!-- حالت خالی تاریخچه: -->
+  <p class="muted">هنوز امتیازی در باشگاه مشتریان برای این حساب ثبت نشده است.</p>
+  <!-- وگرنه جدول تاریخچه — ستون‌ها: تاریخ (جلالی) / رویداد / سفارش / امتیاز / تخفیف؛ ردیف نمونه: -->
+  <table class="admin-table">
+    <thead><tr><th scope="col">تاریخ</th><th scope="col">رویداد</th><th scope="col">سفارش</th><th scope="col">امتیاز</th><th scope="col">تخفیف</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>{{entry_date_jalali}}</td>
+        <td>{{entry_label}}</td>
+        <td>#{{entry_order_id}}</td>
+        <td>{{entry_points_text}}</td>
+        <td>{{entry_discount_text}}</td>
+      </tr>
+      <!-- × {{club_history_count}} ردیف -->
+    </tbody>
+  </table>
+</section>
+<!-- ادامه صفحه (فهرست خریدها و لایسنس‌ها) در بسته store-purchases است. -->
+</main>
+</body>
+</html>

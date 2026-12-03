@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<!--
+  بسته module-reports — page.html — هر ۷ صفحه گزارش ماژول انباریار با کامنت بنر جدا
+  مبدأ: شاخه p1/installer، سرشاخه 07fd7fed — htdocs/anbaryar/reports/*.php + lib/reports.php + credit/_credit_head.php
+  قرارداد: کلاس/id/نام فیلد/اکشن فرم/قلاب JS عین سورس؛ مقادیر پویا {{...}}؛ نقشه کامل در SPEC.md
+  قاب llxHeader()/llxFooter() هسته دولیبار در این فایل تکرار نشده؛ فقط بدنه هر صفحه آمده (کلاس بدنه: mod-stock page-anbaryar-reports).
+  همه صفحه‌ها: llxHeader + anbaryar_credit_styles() در ابتدا؛ گارد فقط مدیر ($user->admin وگرنه accessforbidden()).
+-->
+<html lang="fa" dir="rtl" data-anbaryar-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش‌ها — انباریار</title>
+<link rel="stylesheet" href="section.css">
+</head>
+<body class="mod-stock page-anbaryar-reports">
+<div id="id-right"><div class="fiche">
+
+<!-- ================================================================
+  صفحه ۱ از ۷ — فهرست گزارش‌ها — مبدأ: reports/index.php (۶۷ خط)
+  ناوبری این صفحه: anbaryar_credit_nav('reports') در credit/_credit_head.php
+  (نه anbaryar_reports_nav) — ۷ پیوند که «گزارش‌ها» فقط برای مدیر افزوده می‌شود.
+  ================================================================ -->
+<section data-page="reports-index">
+<h2>گزارش‌ها</h2>
+<p class="anbaryar-muted">گزارش‌های مدیریتی انبار و فروش؛ همه فقط برای مدیر نمایش داده می‌شوند.</p>
+<nav class="anbaryar-credit-nav" aria-label="ناوبری درون‌ماژولی">
+<a href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard" class="anbaryar-credit-navlink">پیشخوان</a>
+<a href="/anbaryar/credit/new-invoice.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_invoice" class="anbaryar-credit-navlink">فاکتور جدید</a>
+<a href="/anbaryar/credit/balance.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_balance" class="anbaryar-credit-navlink">مانده مشتری</a>
+<a href="/anbaryar/credit/report.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report" class="anbaryar-credit-navlink">گزارش سررسید و مانده</a>
+<a href="/anbaryar/credit/requests.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_requests" class="anbaryar-credit-navlink">درخواست‌های افزایش اعتبار</a>
+<a href="/anbaryar/credit/groups.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_groups" class="anbaryar-credit-navlink">گروه‌های قیمت</a>
+<a href="/anbaryar/reports/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_reports" class="anbaryar-credit-navlink active" aria-current="page">گزارش‌ها</a>
+</nav>
+<div class="anbaryar-reports-grid">
+<div class="anbaryar-card anbaryar-report-card"><h3 class="anbaryar-report-card-title">گزارش انقضای لات‌ها</h3><p class="anbaryar-muted anbaryar-report-card-desc">لات‌های دارای موجودی که نزدیک انقضاست یا گذشته است، با روزهای مانده و ارزش لات.</p><div class="anbaryar-report-card-actions"><a class="anbaryar-btn anbaryar-btn-primary" href="/anbaryar/reports/expiry.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_expiry">مشاهده</a></div></div>
+<div class="anbaryar-card anbaryar-report-card"><h3 class="anbaryar-report-card-title">گزارش ارزش موجودی</h3><p class="anbaryar-muted anbaryar-report-card-desc">چقدر پول در انبار خوابیده است؛ به‌تفکیک انبار و دسته، با جزئیات هر قلم.</p><div class="anbaryar-report-card-actions"><a class="anbaryar-btn anbaryar-btn-primary" href="/anbaryar/reports/inventory-value.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_invvalue">مشاهده</a></div></div>
+<div class="anbaryar-card anbaryar-report-card"><h3 class="anbaryar-report-card-title">گزارش پرفروش‌ترین‌ها</h3><p class="anbaryar-muted anbaryar-report-card-desc">چه کالایی می‌فروشد؛ در بازه شمسی، با تعداد و مبلغ فروش و نمودار میله‌ای.</p><div class="anbaryar-report-card-actions"><a class="anbaryar-btn anbaryar-btn-primary" href="/anbaryar/reports/best-sellers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_bestsellers">مشاهده</a></div></div>
+<div class="anbaryar-card anbaryar-report-card"><h3 class="anbaryar-report-card-title">گزارش کالاهای کم‌گردش</h3><p class="anbaryar-muted anbaryar-report-card-desc">چه کالایی نچرخیده است؛ روزهای از آخرین فروش و ارزش خوابیده هر کالا.</p><div class="anbaryar-report-card-actions"><a class="anbaryar-btn anbaryar-btn-primary" href="/anbaryar/reports/slow-moving.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_slowmoving">مشاهده</a></div></div>
+<div class="anbaryar-card anbaryar-report-card"><h3 class="anbaryar-report-card-title">گزارش سود ناخالص هر کالا و مشتری</h3><p class="anbaryar-muted anbaryar-report-card-desc">سود ناخالص هر کالا و هر مشتری از فاکتورهای تأییدشده، با مبنای محاسبه شفاف.</p><div class="anbaryar-report-card-actions"><a class="anbaryar-btn anbaryar-btn-primary" href="/anbaryar/reports/profit.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_profit">مشاهده</a></div></div>
+<div class="anbaryar-card anbaryar-report-card"><h3 class="anbaryar-report-card-title">گزارش سررسید و مانده مشتریان</h3><p class="anbaryar-muted anbaryar-report-card-desc">مانده نسیه هر مشتری، سررسیدها و سقف اعتبار (گزارش اعتبار).</p><div class="anbaryar-report-card-actions"><a class="anbaryar-btn anbaryar-btn-primary" href="/anbaryar/credit/report.php">مشاهده</a></div></div>
+</div>
+<!-- نکته: کارت ششم به credit/report.php می‌رود (بیرون پوشه reports)؛ کارت «عملکرد بازاریاب» در این فهرست نیست، فقط در ناوبری گزارش‌ها هست. -->
+</section>
+
+<!-- ================================================================
+  صفحه ۲ از ۷ — انقضای لات‌ها — مبدأ: reports/expiry.php (۱۶۴ خط)
+  ناوبری: anbaryar_reports_nav('expiry') — lib/reports.php خط‌های ۱۵۵–۱۶۹
+  ================================================================ -->
+<section data-page="reports-expiry">
+<h2>گزارش انقضای لات‌ها</h2>
+<p class="anbaryar-muted">لات‌های دارای موجودی که تا آستانه انتخابی منقضی می‌شوند یا گذشته‌اند؛ ارزش هر لات = موجودی × میانگین قیمت خرید کالا.</p>
+<nav class="anbaryar-credit-nav" aria-label="ناوبری درون‌ماژولی">
+<a href="/anbaryar/reports/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_reports" class="anbaryar-credit-navlink">گزارش‌ها</a>
+<a href="/anbaryar/reports/expiry.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_expiry" class="anbaryar-credit-navlink active" aria-current="page">انقضای لات‌ها</a>
+<a href="/anbaryar/reports/inventory-value.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_invvalue" class="anbaryar-credit-navlink">ارزش موجودی</a>
+<a href="/anbaryar/reports/best-sellers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_bestsellers" class="anbaryar-credit-navlink">پرفروش‌ترین‌ها</a>
+<a href="/anbaryar/reports/slow-moving.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_slowmoving" class="anbaryar-credit-navlink">کالاهای کم‌گردش</a>
+<a href="/anbaryar/reports/profit.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_profit" class="anbaryar-credit-navlink">سود کالا و مشتری</a>
+<a href="/anbaryar/reports/marketers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_marketers" class="anbaryar-credit-navlink">عملکرد بازاریاب</a>
+</nav>
+<form method="GET" action="/anbaryar/reports/expiry.php" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:flex-end;">
+<div><label class="anbaryar-label" for="days">آستانه انقضا</label><select name="days" id="days" class="anbaryar-input"><option value="30">تا ۳۰ روز آینده</option><option value="60">تا ۶۰ روز آینده</option><option value="90" selected>تا ۹۰ روز آینده</option></select></div>
+<div><label class="anbaryar-label" for="warehouse">انبار</label><select name="warehouse" id="warehouse" class="anbaryar-input"><option value="0" selected>همه انبارها</option><option value="{{warehouse_id}}">{{warehouse_name}}</option></select></div>
+<button type="submit" class="anbaryar-btn anbaryar-btn-primary">نمایش</button>
+<a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/reports/expiry.php?days={{days}}&amp;warehouse={{warehouse_id}}&amp;export=csv">خروجی CSV</a>
+</form>
+<!-- حالت خالی: <div class="anbaryar-card"><p>لاتی تا {{days_fa}} روز آینده منقضی نمی‌شود.</p></div> -->
+<div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;">
+<table class="anbaryar-table anbaryar-cards-table"><thead><tr><th>کالا</th><th>لات/سری ساخت</th><th>انبار</th><th>موجودی لات</th><th>تاریخ انقضا</th><th>روزهای مانده</th><th>ارزش (میانگین قیمت خرید)</th></tr></thead><tbody>
+<!-- رنگ ردیف درون‌خطی عین سورس (تابع anbaryar_expiry_row_style): گذشته و زیر ۳۰ روز background:#fdecec؛ ۳۰ تا ۵۹ روز background:#fff4d6؛ ۶۰ تا ۹۰ روز background:#f3f4f6 -->
+<tr style="background:#fdecec;"><td data-label="کالا"><strong>{{lot_product_label}}</strong> <span class="anbaryar-muted">({{lot_product_ref}})</span></td><td data-label="لات/سری ساخت">{{lot_batch}}</td><td data-label="انبار">{{lot_warehouse}}</td><td data-label="موجودی لات">{{lot_qty}}</td><td data-label="تاریخ انقضا">{{lot_expiry_jalali}}</td><td data-label="روزهای مانده">{{lot_days_left_text}}</td><td data-label="ارزش (میانگین قیمت خرید)">{{lot_value}}</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ================================================================
+  صفحه ۳ از ۷ — ارزش موجودی — مبدأ: reports/inventory-value.php (۱۵۱ خط)
+  ناوبری: anbaryar_reports_nav('inventory-value') — فرم فیلتر ندارد؛ فقط CSV و چاپ.
+  ================================================================ -->
+<section data-page="reports-inventory-value">
+<h2>گزارش ارزش موجودی</h2>
+<p class="anbaryar-muted">ارزش هر قلم = موجودی × میانگین قیمت خرید کالا.</p>
+<nav class="anbaryar-credit-nav" aria-label="ناوبری درون‌ماژولی">
+<a href="/anbaryar/reports/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_reports" class="anbaryar-credit-navlink">گزارش‌ها</a>
+<a href="/anbaryar/reports/expiry.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_expiry" class="anbaryar-credit-navlink">انقضای لات‌ها</a>
+<a href="/anbaryar/reports/inventory-value.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_invvalue" class="anbaryar-credit-navlink active" aria-current="page">ارزش موجودی</a>
+<a href="/anbaryar/reports/best-sellers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_bestsellers" class="anbaryar-credit-navlink">پرفروش‌ترین‌ها</a>
+<a href="/anbaryar/reports/slow-moving.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_slowmoving" class="anbaryar-credit-navlink">کالاهای کم‌گردش</a>
+<a href="/anbaryar/reports/profit.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_profit" class="anbaryar-credit-navlink">سود کالا و مشتری</a>
+<a href="/anbaryar/reports/marketers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_marketers" class="anbaryar-credit-navlink">عملکرد بازاریاب</a>
+</nav>
+<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+<a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/reports/inventory-value.php?export=csv">خروجی CSV</a>
+<button class="anbaryar-btn anbaryar-btn-secondary" onclick="window.print()">چاپ گزارش</button>
+</div>
+<!-- حالت خالی: <div class="anbaryar-card"><p>موجودی قابل ارزش‌گذاری نیست؛ هیچ کالایی موجودی مثبت ندارد.</p></div> -->
+<div style="display:flex;gap:16px;flex-wrap:wrap;">
+<div class="anbaryar-card" style="flex:1;min-width:200px;"><div class="anbaryar-muted">جمع کل ارزش موجودی</div><div class="anbaryar-kpi-big">{{inv_total_value}}</div></div>
+<div class="anbaryar-card" style="flex:1;min-width:200px;"><div class="anbaryar-muted">کالاهای دارای موجودی</div><div class="anbaryar-kpi-big">{{inv_product_count}} کالا</div></div>
+<div class="anbaryar-card" style="flex:1;min-width:200px;"><div class="anbaryar-muted">انبارها</div><div class="anbaryar-kpi-big">{{inv_warehouse_count}} انبار</div></div>
+</div>
+<h3>تفکیک انبار</h3>
+<div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;"><table class="anbaryar-table anbaryar-cards-table"><thead><tr><th>انبار</th><th>شمار کالا</th><th>مجموع موجودی</th><th>ارزش</th></tr></thead><tbody>
+<tr><td data-label="انبار"><strong>{{wh_name}}</strong></td><td data-label="شمار کالا">{{wh_products}}</td><td data-label="مجموع موجودی">{{wh_qty}}</td><td data-label="ارزش">{{wh_value}}</td></tr>
+<tr><td data-label="انبار"><strong>جمع کل</strong></td><td data-label="شمار کالا"><strong>{{inv_product_count}}</strong></td><td data-label="مجموع موجودی"><strong>{{inv_total_qty}}</strong></td><td data-label="ارزش"><strong>{{inv_total_value}}</strong></td></tr>
+</tbody></table></div>
+<h3>تفکیک دسته</h3>
+<!-- حالت خالی دسته: <div class="anbaryar-card"><p>کالای دارای موجودی در هیچ دسته‌ای نیست.</p></div> -->
+<div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;"><table class="anbaryar-table anbaryar-cards-table"><thead><tr><th>دسته</th><th>شمار کالا</th><th>ارزش</th></tr></thead><tbody>
+<tr><td data-label="دسته"><strong>{{cat_name}}</strong></td><td data-label="شمار کالا">{{cat_products}}</td><td data-label="ارزش">{{cat_value}}</td></tr>
+</tbody></table><p class="anbaryar-muted" style="margin:12px 0 0;">کالای عضو چند دسته در هر دسته حساب شده است؛ جمع کل گزارش، جدول انبارهاست.</p></div>
+<h3>جزئیات کالا × انبار</h3>
+<div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;"><table class="anbaryar-table anbaryar-cards-table"><thead><tr><th>کالا</th><th>انبار</th><th>موجودی</th><th>میانگین قیمت خرید</th><th>ارزش</th></tr></thead><tbody>
+<tr><td data-label="کالا"><strong>{{detail_label}}</strong> <span class="anbaryar-muted">({{detail_ref}})</span></td><td data-label="انبار">{{detail_warehouse}}</td><td data-label="موجودی">{{detail_qty}}</td><td data-label="میانگین قیمت خرید">{{detail_pmp}}</td><td data-label="ارزش">{{detail_value}}</td></tr>
+</tbody></table></div>
+<!-- شرطی (no_pmp_count &gt; 0): <p class="anbaryar-muted">{{no_pmp_count}} کالا میانگین قیمت خرید ندارند و ارزششان صفر حساب شده است.</p> -->
+</section>
+
+<!-- ================================================================
+  صفحه ۴ از ۷ — پرفروش‌ترین‌ها — مبدأ: reports/best-sellers.php (۱۵۲ خط)
+  ناوبری: anbaryar_reports_nav('best-sellers')
+  ================================================================ -->
+<section data-page="reports-best-sellers">
+<h2>گزارش پرفروش‌ترین‌ها</h2>
+<p class="anbaryar-muted">بازه: {{range_from_jalali}} تا {{range_to_jalali}} — مبلغ فروش با مالیات است (عین مبنای پیشخوان).</p>
+<!-- شرطی (custom_invalid): بنر هشدار زیر با role="alert" -->
+<div class="anbaryar-card" style="border-right:4px solid #ff9f43;background:#fff8ec;padding:10px 14px;margin-bottom:14px;" role="alert">تاریخ‌های واردشده معتبر یا کامل نیستند؛ بازه پیش‌فرض نشان داده شد. هر دو تاریخ را با قالب سال/ماه/روز (مثل {{jalali_year_fa}}/۰۹/۰۱) وارد کنید.</div>
+<nav class="anbaryar-credit-nav" aria-label="ناوبری درون‌ماژولی">
+<a href="/anbaryar/reports/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_reports" class="anbaryar-credit-navlink">گزارش‌ها</a>
+<a href="/anbaryar/reports/expiry.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_expiry" class="anbaryar-credit-navlink">انقضای لات‌ها</a>
+<a href="/anbaryar/reports/inventory-value.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_invvalue" class="anbaryar-credit-navlink">ارزش موجودی</a>
+<a href="/anbaryar/reports/best-sellers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_bestsellers" class="anbaryar-credit-navlink active" aria-current="page">پرفروش‌ترین‌ها</a>
+<a href="/anbaryar/reports/slow-moving.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_slowmoving" class="anbaryar-credit-navlink">کالاهای کم‌گردش</a>
+<a href="/anbaryar/reports/profit.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_profit" class="anbaryar-credit-navlink">سود کالا و مشتری</a>
+<a href="/anbaryar/reports/marketers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_marketers" class="anbaryar-credit-navlink">عملکرد بازاریاب</a>
+</nav>
+<form method="GET" action="/anbaryar/reports/best-sellers.php" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:flex-end;">
+<div><label class="anbaryar-label" for="preset">بازه</label><select name="preset" id="preset" class="anbaryar-input"><option value="last30">۳۰ روز گذشته</option><option value="month">ماه جاری شمسی</option><option value="year">سال جاری شمسی</option><option value="all">همه</option><!-- شرطی: <option value="custom">بازه سفارشی</option> فقط وقتی preset سفارشی فعال است --></select></div>
+<div><label class="anbaryar-label" for="jfrom">از تاریخ (شمسی)</label><input type="text" name="jfrom" id="jfrom" class="anbaryar-input" style="width:140px;" placeholder="{{jalali_year_fa}}/۰۹/۰۱" value="{{jfrom}}"></div>
+<div><label class="anbaryar-label" for="jto">تا تاریخ (شمسی)</label><input type="text" name="jto" id="jto" class="anbaryar-input" style="width:140px;" placeholder="{{jalali_year_fa}}/۰۹/۳۰" value="{{jto}}"></div>
+<div><label class="anbaryar-label" for="sort">مرتب‌سازی</label><select name="sort" id="sort" class="anbaryar-input"><option value="amount">مبلغ فروش</option><option value="qty">تعداد</option></select></div>
+<button type="submit" class="anbaryar-btn anbaryar-btn-primary">نمایش</button>
+<a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/reports/best-sellers.php?{{query_base}}&amp;export=csv">خروجی CSV</a>
+<button type="button" class="anbaryar-btn anbaryar-btn-secondary" onclick="window.print()">چاپ گزارش</button>
+</form>
+<!-- حالت خالی: کارت «در این بازه فروشی ثبت نشده است.» + دکمه «بازگشت به بازه پیش‌فرض» به best-sellers.php بدون پارامتر -->
+<!-- شرطی (سقف ۵۰): <p class="anbaryar-muted">فقط ۵۰ کالای اول نشان داده شد؛ برای فهرست کامل، بازه را کوچک‌تر کنید.</p> -->
+<div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;"><table class="anbaryar-table anbaryar-cards-table"><thead><tr><th>رتبه</th><th>کالا</th><th>تعداد</th><th>مبلغ فروش (با مالیات)</th><th>نمودار</th></tr></thead><tbody>
+<tr><td data-label="رتبه">{{rank}}</td><td data-label="کالا"><strong>{{bs_label}}</strong> <span class="anbaryar-muted">({{bs_ref}})</span></td><td data-label="تعداد">{{bs_qty}}</td><td data-label="مبلغ فروش (با مالیات)">{{bs_amount}}</td><td data-label="نمودار"><div style="width:100%;background:#f3f4f6;"><div style="width:{{bar_pct}}%;height:14px;background:#7367f0;"></div></div></td></tr>
+</tbody></table></div>
+<!-- برچسب کالای حذف‌شده در سورس: «(کالای حذف‌شده)» وقتی label خالی است. -->
+</section>
+
+<!-- ================================================================
+  صفحه ۵ از ۷ — کالاهای کم‌گردش — مبدأ: reports/slow-moving.php (۱۱۶ خط)
+  ناوبری: anbaryar_reports_nav('slow-moving')
+  ================================================================ -->
+<section data-page="reports-slow-moving">
+<h2>گزارش کالاهای کم‌گردش</h2>
+<p class="anbaryar-muted">کالاهای دارای موجودی که تا آستانه انتخابی نفروخته‌اند؛ ارزش خوابیده = موجودی × میانگین قیمت خرید کالا.</p>
+<nav class="anbaryar-credit-nav" aria-label="ناوبری درون‌ماژولی">
+<a href="/anbaryar/reports/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_reports" class="anbaryar-credit-navlink">گزارش‌ها</a>
+<a href="/anbaryar/reports/expiry.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_expiry" class="anbaryar-credit-navlink">انقضای لات‌ها</a>
+<a href="/anbaryar/reports/inventory-value.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_invvalue" class="anbaryar-credit-navlink">ارزش موجودی</a>
+<a href="/anbaryar/reports/best-sellers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_bestsellers" class="anbaryar-credit-navlink">پرفروش‌ترین‌ها</a>
+<a href="/anbaryar/reports/slow-moving.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_slowmoving" class="anbaryar-credit-navlink active" aria-current="page">کالاهای کم‌گردش</a>
+<a href="/anbaryar/reports/profit.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_profit" class="anbaryar-credit-navlink">سود کالا و مشتری</a>
+<a href="/anbaryar/reports/marketers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_marketers" class="anbaryar-credit-navlink">عملکرد بازاریاب</a>
+</nav>
+<form method="GET" action="/anbaryar/reports/slow-moving.php" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:flex-end;">
+<div><label class="anbaryar-label" for="days-slow">آستانه کم‌گردشی</label><select name="days" id="days-slow" class="anbaryar-input"><option value="30">دست‌کم ۳۰ روز بدون فروش</option><option value="60">دست‌کم ۶۰ روز بدون فروش</option><option value="90" selected>دست‌کم ۹۰ روز بدون فروش</option><option value="180">دست‌کم ۱۸۰ روز بدون فروش</option></select></div>
+<button type="submit" class="anbaryar-btn anbaryar-btn-primary">نمایش</button>
+<a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/reports/slow-moving.php?days={{days}}&amp;export=csv">خروجی CSV</a>
+<button type="button" class="anbaryar-btn anbaryar-btn-secondary" onclick="window.print()">چاپ گزارش</button>
+</form>
+<!-- حالت خالی: <div class="anbaryar-card"><p>کالای کم‌گردشی در این آستانه نیست.</p></div> -->
+<div style="display:flex;gap:16px;flex-wrap:wrap;">
+<div class="anbaryar-card" style="flex:1;min-width:200px;"><div class="anbaryar-muted">جمع ارزش خوابیده</div><div class="anbaryar-kpi-big">{{tied_value}}</div></div>
+<div class="anbaryar-card" style="flex:1;min-width:200px;"><div class="anbaryar-muted">کالاهای کم‌گردش</div><div class="anbaryar-kpi-big">{{slow_count}} کالا</div></div>
+</div>
+<div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;"><table class="anbaryar-table anbaryar-cards-table"><thead><tr><th>کالا</th><th>موجودی</th><th>ارزش خوابیده</th><th>آخرین فروش</th><th>روزهای از آخرین فروش</th></tr></thead><tbody>
+<!-- ردیف هرگزنفروخته در سورس سبک درون‌خطی background:#fdecec می‌گیرد؛ آخرین فروش «فروش نداشته» و روزها «—» -->
+<tr style="background:#fdecec;"><td data-label="کالا"><strong>{{slow_label}}</strong> <span class="anbaryar-muted">({{slow_ref}})</span></td><td data-label="موجودی">{{slow_qty}}</td><td data-label="ارزش خوابیده">{{slow_value}}</td><td data-label="آخرین فروش">{{slow_last_sale}}</td><td data-label="روزهای از آخرین فروش">{{slow_days_since}}</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ================================================================
+  صفحه ۶ از ۷ — سود ناخالص — مبدأ: reports/profit.php (۱۹۳ خط)
+  ناوبری: anbaryar_reports_nav('profit')
+  ================================================================ -->
+<section data-page="reports-profit">
+<h2>گزارش سود ناخالص هر کالا و مشتری</h2>
+<p class="anbaryar-muted">سود ناخالص = فروش بدون مالیات − بهای خرید ثبت‌شده روی ردیف فاکتور؛ برای ردیف‌های بدون بهای ثبت‌شده، میانگین قیمت خرید فعلی کالا. بازه: {{range_from_jalali}} تا {{range_to_jalali}}</p>
+<div class="anbaryar-card" style="border-right:4px solid #ff9f43;background:#fff8ec;padding:10px 14px;margin-bottom:14px;" role="alert">تاریخ‌های واردشده معتبر یا کامل نیستند؛ بازه پیش‌فرض نشان داده شد. هر دو تاریخ را با قالب سال/ماه/روز (مثل {{jalali_year_fa}}/۰۹/۰۱) وارد کنید.</div>
+<!-- بنر بالا فقط شرطی (custom_invalid) است. -->
+<nav class="anbaryar-credit-nav" aria-label="ناوبری درون‌ماژولی">
+<a href="/anbaryar/reports/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_reports" class="anbaryar-credit-navlink">گزارش‌ها</a>
+<a href="/anbaryar/reports/expiry.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_expiry" class="anbaryar-credit-navlink">انقضای لات‌ها</a>
+<a href="/anbaryar/reports/inventory-value.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_invvalue" class="anbaryar-credit-navlink">ارزش موجودی</a>
+<a href="/anbaryar/reports/best-sellers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_bestsellers" class="anbaryar-credit-navlink">پرفروش‌ترین‌ها</a>
+<a href="/anbaryar/reports/slow-moving.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_slowmoving" class="anbaryar-credit-navlink">کالاهای کم‌گردش</a>
+<a href="/anbaryar/reports/profit.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_profit" class="anbaryar-credit-navlink active" aria-current="page">سود کالا و مشتری</a>
+<a href="/anbaryar/reports/marketers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_marketers" class="anbaryar-credit-navlink">عملکرد بازاریاب</a>
+</nav>
+<form method="GET" action="/anbaryar/reports/profit.php" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:flex-end;">
+<div><label class="anbaryar-label" for="preset-profit">بازه</label><select name="preset" id="preset-profit" class="anbaryar-input"><option value="last30">۳۰ روز گذشته</option><option value="month">ماه جاری شمسی</option><option value="year">سال جاری شمسی</option><option value="all">همه</option></select></div>
+<div><label class="anbaryar-label" for="jfrom-profit">از تاریخ (شمسی)</label><input type="text" name="jfrom" id="jfrom-profit" class="anbaryar-input" style="width:140px;" placeholder="{{jalali_year_fa}}/۰۹/۰۱" value="{{jfrom}}"></div>
+<div><label class="anbaryar-label" for="jto-profit">تا تاریخ (شمسی)</label><input type="text" name="jto" id="jto-profit" class="anbaryar-input" style="width:140px;" placeholder="{{jalali_year_fa}}/۰۹/۳۰" value="{{jto}}"></div>
+<button type="submit" class="anbaryar-btn anbaryar-btn-primary">نمایش</button>
+<a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/reports/profit.php?{{query_base}}&amp;export=csv">خروجی CSV</a>
+<button type="button" class="anbaryar-btn anbaryar-btn-secondary" onclick="window.print()">چاپ گزارش</button>
+</form>
+<!-- حالت خالی: کارت «در این بازه فاکتور تأییدشده‌ای نیست.» + دکمه بازگشت به بازه پیش‌فرض -->
+<div style="display:flex;gap:16px;flex-wrap:wrap;">
+<div class="anbaryar-card" style="flex:1;min-width:200px;"><div class="anbaryar-muted">فروش بدون مالیات</div><div class="anbaryar-kpi-big">{{total_revenue}}</div></div>
+<div class="anbaryar-card" style="flex:1;min-width:200px;"><div class="anbaryar-muted">بهای خرید</div><div class="anbaryar-kpi-big">{{total_cost}}</div></div>
+<div class="anbaryar-card" style="flex:1;min-width:200px;"><div class="anbaryar-muted">سود ناخالص کل</div><div class="anbaryar-kpi-big">{{total_profit}}</div></div>
+</div>
+<h3>سود هر کالا</h3>
+<div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;"><table class="anbaryar-table anbaryar-cards-table"><thead><tr><th>کالا</th><th>تعداد</th><th>فروش (بدون مالیات)</th><th>بها</th><th>سود ناخالص</th><th>حاشیه</th></tr></thead><tbody>
+<!-- سلول سود منفی در سورس سبک درون‌خطی background:#fdecec می‌گیرد؛ نام کالا می‌تواند «بدون کالا» یا «(کالای حذف‌شده)» باشد. -->
+<tr><td data-label="کالا"><strong>{{profit_product_name}}</strong> <span class="anbaryar-muted">({{profit_product_ref}})</span></td><td data-label="تعداد">{{profit_qty}}</td><td data-label="فروش (بدون مالیات)">{{profit_revenue}}</td><td data-label="بها">{{profit_cost}}</td><td data-label="سود ناخالص">{{profit_amount}}</td><td data-label="حاشیه">{{profit_margin}}</td></tr>
+</tbody></table></div>
+<h3>سود هر مشتری</h3>
+<div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;"><table class="anbaryar-table anbaryar-cards-table"><thead><tr><th>مشتری</th><th>شمار فاکتور</th><th>فروش (بدون مالیات)</th><th>سود ناخالص</th></tr></thead><tbody>
+<tr><td data-label="مشتری"><strong>{{cust_name}}</strong></td><td data-label="شمار فاکتور">{{cust_invoices}}</td><td data-label="فروش (بدون مالیات)">{{cust_revenue}}</td><td data-label="سود ناخالص">{{cust_profit}}</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ================================================================
+  صفحه ۷ از ۷ — عملکرد بازاریاب — مبدأ: reports/marketers.php (۱۰۶ خط)
+  ناوبری: anbaryar_reports_nav('marketers')
+  تفاوت مهم: جدول این صفحه کلاس noborder هسته دولیبار + سبک درون‌خطی دارد،
+  نه anbaryar-table/anbaryar-cards-table؛ سلول‌ها data-label ندارند.
+  ================================================================ -->
+<section data-page="reports-marketers">
+<h2>گزارش عملکرد بازاریاب</h2>
+<p class="anbaryar-muted">بازه: {{range_from_jalali}} تا {{range_to_jalali}} — فروش با مالیات (عین مبنای پرفروش‌ترین‌ها). مبنای انتساب: فیلد بازاریاب فاکتور (commercial_id).</p>
+<div class="anbaryar-card" style="border-right:4px solid #ff9f43;background:#fff8ec;padding:10px 14px;margin-bottom:14px;" role="alert">تاریخ‌های واردشده معتبر یا کامل نیستند؛ بازه پیش‌فرض نشان داده شد. هر دو تاریخ را با قالب سال/ماه/روز (مثل {{jalali_year_fa}}/۰۹/۰۱) وارد کنید.</div>
+<!-- بنر بالا فقط شرطی (custom_invalid) است. -->
+<nav class="anbaryar-credit-nav" aria-label="ناوبری درون‌ماژولی">
+<a href="/anbaryar/reports/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_reports" class="anbaryar-credit-navlink">گزارش‌ها</a>
+<a href="/anbaryar/reports/expiry.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_expiry" class="anbaryar-credit-navlink">انقضای لات‌ها</a>
+<a href="/anbaryar/reports/inventory-value.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_invvalue" class="anbaryar-credit-navlink">ارزش موجودی</a>
+<a href="/anbaryar/reports/best-sellers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_bestsellers" class="anbaryar-credit-navlink">پرفروش‌ترین‌ها</a>
+<a href="/anbaryar/reports/slow-moving.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_slowmoving" class="anbaryar-credit-navlink">کالاهای کم‌گردش</a>
+<a href="/anbaryar/reports/profit.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_profit" class="anbaryar-credit-navlink">سود کالا و مشتری</a>
+<a href="/anbaryar/reports/marketers.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_report_marketers" class="anbaryar-credit-navlink active" aria-current="page">عملکرد بازاریاب</a>
+</nav>
+<form method="GET" action="/anbaryar/reports/marketers.php" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:flex-end;">
+<div><label class="anbaryar-label" for="preset-mk">بازه</label><select name="preset" id="preset-mk" class="anbaryar-input"><option value="last30">۳۰ روز گذشته</option><option value="month">ماه جاری شمسی</option><option value="year">سال جاری شمسی</option><option value="all">همه</option></select></div>
+<div><label class="anbaryar-label" for="jfrom-mk">از تاریخ (شمسی)</label><input type="text" name="jfrom" id="jfrom-mk" class="anbaryar-input" style="width:140px;" placeholder="{{jalali_year_fa}}/۰۹/۰۱" value="{{jfrom}}"></div>
+<div><label class="anbaryar-label" for="jto-mk">تا تاریخ (شمسی)</label><input type="text" name="jto" id="jto-mk" class="anbaryar-input" style="width:140px;" placeholder="{{jalali_year_fa}}/۰۹/۳۰" value="{{jto}}"></div>
+<input type="hidden" name="mainmenu" value="anbaryar"><input type="hidden" name="leftmenu" value="anbaryar_report_marketers">
+<button type="submit" class="anbaryar-btn anbaryar-btn-primary">نمایش</button>
+<a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/reports/marketers.php?export=csv&amp;{{query_base}}">خروجی CSV</a>
+</form>
+<!-- حالت خالی: <div class="anbaryar-card"><p class="anbaryar-muted">در این بازه فاکتور تأییدشده‌ای با بازاریاب ثبت‌شده نیست. یک فاکتور با فیلد «بازاریاب» صادر کنید یا بازه را عوض کنید.</p></div> -->
+<!-- نکته سورس: این صفحه llxFooter()/$db->close() در انتهای خوانده‌شده ندارد و دکمه چاپ هم ندارد. -->
+<div class="anbaryar-card" style="overflow-x:auto;"><table class="noborder" style="width:100%;border-collapse:collapse;"><thead><tr><th style="text-align:right;padding:8px;">بازاریاب</th><th style="text-align:right;padding:8px;">شمار فاکتور</th><th style="text-align:right;padding:8px;">فروش با مالیات (تومان)</th></tr></thead><tbody>
+<tr><td style="padding:8px;">{{marketer_name}}</td><td style="padding:8px;">{{marketer_invoices}}</td><td style="padding:8px;">{{marketer_amount}}</td></tr>
+</tbody></table></div>
+<!-- ستون «نام کاربری» (login) فقط در خروجی CSV هست، در جدول صفحه نیست. -->
+</section>
+
+</div></div>
+</body>
+</html>

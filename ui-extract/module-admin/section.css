@@ -1,0 +1,303 @@
+/* ============================================================================
+ * بسته استخراج UI — module-admin / section.css
+ * ----------------------------------------------------------------------------
+ * صفحه‌های مدیریت انباریار فایل CSS اختصاصی ندارند؛ سبکشان از سه جا می‌آید:
+ *   بلوک ۱: سبک درون‌خطی تابع anbaryar_admin_tabs() در
+ *           admin/_anbaryar_admin.php (چاپ <style> در نخستین فراخوانی تب‌ها)
+ *   بلوک ۲ تا ۵: بازه‌های مرتبط css/anbaryar-shell.css (پوسته پنل، ۶٬۸۶۳ خط)
+ *   بلوک ۶: سبک‌های درون‌خطی (style="...") خود صفحه‌ها، به‌صورت مرجع
+ * روی سربرگ هر بلوک مبدأ دقیق (فایل + بازه خط) نوشته شده است.
+ * ========================================================================== */
+
+/* ============================================================================
+ * بلوک ۱ — admin/_anbaryar_admin.php — سبک درون‌خطی anbaryar_admin_tabs()
+ * (عین رشته <style> همان تابع؛ سلول‌های ردیف بررسی هم این‌جا تعریف می‌شوند)
+ * ========================================================================== */
+.anbaryar-admin-nav{display:flex;gap:8px;margin:12px 0 20px;flex-wrap:wrap}
+.anbaryar-admin-tab{display:inline-flex;align-items:center;min-height:44px;padding:0.55rem 1.15rem;border-radius:var(--anbaryar-radius,0.375rem);text-decoration:none;font-weight:600;background:var(--anbaryar-card-bg,#fff);color:var(--colortextlink,#5a50c4);border:1px solid var(--anbaryar-border,#dbdade);box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));transition:background-color 150ms ease,border-color 150ms ease}
+.anbaryar-admin-tab:hover{background:var(--anbaryar-primary-soft,#f4f3fe);border-color:var(--anbaryar-primary-border,#c7c2f9)}
+.anbaryar-admin-tab.is-active{background:var(--anbaryar-primary-dark,#685dd8);color:var(--anb-btn-text,#fff);border-color:var(--anbaryar-primary-dark,#685dd8);box-shadow:var(--anb-menu-active-shadow,0 2px 6px rgba(115,103,240,0.48))}
+.anbaryar-admin-cell{padding:10px 8px;color:var(--anbaryar-text,#6f6b7d)}
+.anbaryar-admin-cell-label{padding:10px 8px;font-weight:700;color:var(--anbaryar-text-strong,#4b465c)}
+
+/* ============================================================================
+ * بلوک ۲ — css/anbaryar-shell.css خط‌های ۷۵۳ تا ۸۳۵: pillهای وضعیت
+ * (.anbaryar-pill-ok/warn/bad/info) و هشدارها (.anbaryar-alert-*)
+ * ========================================================================== */
+/* ---------- ۷. نشانگرهای وضعیت و هشدارهای ویکسی ---------- */
+.badge-status0,
+.badge-status1,
+.badge-status2,
+.badge-status4,
+.badge-status6,
+.badge-status8,
+.badge-status9,
+.anbaryar-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--anbaryar-radius-sm);
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.badge-status0 {
+    background: var(--anbaryar-surface-subtle);
+    border-color: var(--anbaryar-border);
+    color: var(--anbaryar-text-strong);
+}
+
+.badge-status4,
+.badge-status6,
+.anbaryar-pill-ok {
+    background: var(--anbaryar-success-bg);
+    border-color: var(--anbaryar-success-border);
+    color: var(--anbaryar-success-text);
+}
+
+.badge-status1,
+.badge-status2,
+.anbaryar-pill-warn {
+    background: var(--anbaryar-warning-bg);
+    border-color: var(--anbaryar-warning-border);
+    color: var(--anbaryar-warning-text);
+}
+
+.badge-status8,
+.badge-status9,
+.anbaryar-pill-bad {
+    background: var(--anbaryar-danger-bg);
+    border-color: var(--anbaryar-danger-border);
+    color: var(--anbaryar-danger-text);
+}
+
+.anbaryar-pill-info {
+    background: var(--anbaryar-info-bg);
+    border-color: var(--anbaryar-info-border);
+    color: var(--anbaryar-info-text);
+}
+
+.anbaryar-alert {
+    padding: 0.875rem 1rem;
+    border-radius: var(--anbaryar-radius);
+    border: 1px solid var(--anbaryar-border);
+    margin: 0.75rem 0;
+    font-size: 0.925rem;
+    line-height: 1.6;
+}
+
+.anbaryar-alert-success {
+    background: var(--anbaryar-success-bg);
+    border-color: var(--anbaryar-success-border);
+    color: var(--anbaryar-success-text);
+}
+
+.anbaryar-alert-warning {
+    background: var(--anbaryar-warning-bg);
+    border-color: var(--anbaryar-warning-border);
+    color: var(--anbaryar-warning-text);
+}
+
+.anbaryar-alert-danger {
+    background: var(--anbaryar-danger-bg);
+    border-color: var(--anbaryar-danger-border);
+    color: var(--anbaryar-danger-text);
+}
+
+/* ---------- ۸. صفحه ورود و فراموشی/تغییر رمز (auth-login-basic ویکسی، روشن و تیره) ---------- */
+body.bodylogin {
+
+/* ============================================================================
+ * بلوک ۳ — css/anbaryar-shell.css خط‌های ۲۴۱۷ تا ۲۵۲۰: ناوبری مدیریت
+ * داخل قاب (#id-right .anbaryar-admin-nav) + رفتار موبایل آن
+ * ========================================================================== */
+body#mainbody #id-right .anbaryar-admin-nav,
+body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.375rem !important;
+    margin: 0.5rem 0 1.125rem !important;
+    padding: 0.25rem !important;
+    background: var(--anbaryar-card-bg) !important;
+    border: 1px solid var(--anbaryar-border-soft) !important;
+    border-radius: var(--anbaryar-radius-lg) !important;
+    box-shadow: none !important;
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* ۲) آیتم‌های تب غیرفعال: نازک، بدون سایه، بدون بوردر سنگین و با تایپوگرافی آرام (وزن 500) */
+body#mainbody #id-right .anbaryar-credit-nav .anbaryar-credit-navlink,
+body#mainbody #id-right .anbaryar-admin-nav .anbaryar-admin-tab,
+body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) > a.anbaryar-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 0.35rem 0.85rem !important;
+    border-radius: var(--anbaryar-radius) !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: var(--anbaryar-text-secondary) !important;
+    font-size: 0.84375rem !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+    transition: background-color var(--anbaryar-transition), color var(--anbaryar-transition) !important;
+}
+
+/* حالت هاور تب غیرفعال در روشن و دارک‌مود */
+body#mainbody #id-right .anbaryar-credit-nav .anbaryar-credit-navlink:hover:not(.active),
+body#mainbody #id-right .anbaryar-admin-nav .anbaryar-admin-tab:hover:not(.is-active),
+body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) > a.anbaryar-btn-secondary:hover {
+    background: var(--anbaryar-primary-soft) !important;
+    color: var(--colortextlink) !important;
+    border-color: transparent !important;
+}
+
+/* ۳) تب فعال: پیل بنفش ویکسی با متن سفید خالص (#ffffff) و کنتراست AA در روشن و دارک‌مود */
+body#mainbody #id-right .anbaryar-credit-nav .anbaryar-credit-navlink.active,
+body#mainbody #id-right .anbaryar-admin-nav .anbaryar-admin-tab.is-active,
+body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) > a.anbaryar-btn-primary {
+    background: var(--anbaryar-primary-dark) !important;
+    border-color: var(--anbaryar-primary-dark) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 6px rgba(115, 103, 240, 0.32) !important;
+}
+
+/* ۴) موبایل و تبلت کوچک (≤ 767.98px): نوار تب تک‌ردیفه با اسکرول افقی داخلی (تبدیل ۳ ردیف ۲۲۰px به ۱ ردیف ۴۴px) */
+@media (max-width: 767.98px) {
+    body#mainbody #id-right .anbaryar-credit-nav,
+    body#mainbody #id-right .anbaryar-admin-nav,
+    body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0.25rem !important;
+        gap: 0.25rem !important;
+    }
+
+    body#mainbody #id-right .anbaryar-credit-nav::-webkit-scrollbar,
+    body#mainbody #id-right .anbaryar-admin-nav::-webkit-scrollbar,
+    body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"])::-webkit-scrollbar {
+        display: none;
+    }
+
+    body#mainbody #id-right .anbaryar-credit-nav .anbaryar-credit-navlink,
+    body#mainbody #id-right .anbaryar-admin-nav .anbaryar-admin-tab,
+    body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) > a.anbaryar-btn {
+        flex: 0 0 auto !important;
+        min-height: 38px !important;
+        height: 38px !important;
+        padding: 0.35rem 0.75rem !important;
+        font-size: 0.8125rem !important;
+    }
+}
+
+/* پنهان ماندن نوار تب‌ها در چاپ */
+@media print {
+    body#mainbody #id-right .anbaryar-credit-nav,
+    body#mainbody #id-right .anbaryar-admin-nav,
+    body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) {
+        display: none !important;
+    }
+}/* ==========================================================================
+   ۱۵. بج‌های طبیعت هسته دولیبار (Nature Badges: *-back)
+   بازگرداندن رنگ متن سفید هسته (#ffffff) برای پیوندهای بج طبیعت در هر دو تم
+   (روشن و دارک). پس‌زمینه‌های هسته دست‌نخورده می‌مانند.
+
+   قیدهای ویژگی (Specificity):
+   ۱. بافت جدول کارت: سلکتور زیر با افزودن کلاس بج به زنجیره :not(...)،
+
+/* ============================================================================
+ * بلوک ۴ — css/anbaryar-shell.css خط‌های ۶۲۶۳ تا ۶۲۷۹: دارک‌مود ناوبری مدیریت
+ * ========================================================================== */
+/* تب‌های مسیر A، تب‌های کارت و دکمه‌های اصلی در hover و focus دارک */
+html[data-anbaryar-theme="dark"] body#mainbody #id-right .anbaryar-credit-nav .anbaryar-credit-navlink.active,
+html[data-anbaryar-theme="dark"] body#mainbody #id-right .anbaryar-admin-nav .anbaryar-admin-tab.is-active,
+html[data-anbaryar-theme="dark"] body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) > a.anbaryar-btn-primary {
+    background: var(--anb-btn-bg, #0060ff) !important;
+    border-color: var(--anb-btn-bg, #0060ff) !important;
+    color: var(--anb-btn-text, #ffffff) !important;
+    box-shadow: var(--anb-menu-active-shadow, 0 2px 8px rgba(0, 96, 255, 0.42)) !important;
+}
+
+html[data-anbaryar-theme="dark"] body#mainbody #id-right .anbaryar-credit-nav .anbaryar-credit-navlink:hover:not(.active),
+html[data-anbaryar-theme="dark"] body#mainbody #id-right .anbaryar-admin-nav .anbaryar-admin-tab:hover:not(.is-active),
+html[data-anbaryar-theme="dark"] body#mainbody.page-anbaryar-reports #id-right > .fiche > div:has(> a.anbaryar-btn[href*="/anbaryar/reports/"]) > a.anbaryar-btn-secondary:hover {
+    background: var(--anbaryar-surface-subtle, #414150) !important;
+    color: var(--anbaryar-text-strong, #ffffff) !important;
+    border-color: var(--anbaryar-primary-border, rgba(13, 202, 240, 0.42)) !important;
+}
+
+/* ============================================================================
+ * بلوک ۵ — css/anbaryar-shell.css خط‌های ۶۸۴۰ تا ۶۸۶۳: موبایل (انتهای فایل)
+ * ========================================================================== */
+  color: #5ed4f3 !important;
+}
+/* ADM — زبانه‌های مدیریت در موبایل بدون اسکرول افقی داخلی */
+@media (max-width: 767.98px) {
+    body#mainbody #id-right .anbaryar-admin-nav {
+        flex-wrap: wrap !important;
+        overflow-x: visible !important;
+        overflow-y: visible !important;
+    }
+    body#mainbody #id-right .anbaryar-admin-nav .anbaryar-admin-tab {
+        max-width: 100%;
+        min-height: 44px !important;
+        height: auto !important;
+        white-space: normal !important;
+        box-sizing: border-box;
+    }
+}
+
+/* ==========================================================================
+   بخش ۴۱ — برچسب‌های یادداشت در تب note در دارک
+   ========================================================================== */
+html[data-anbaryar-theme="dark"] div.tableforfield div.tagtr > div.tagtd.tagtdnote:first-of-type {
+  color: #cfd3ec !important;
+}
+
+/* ============================================================================
+ * بلوک ۶ — سبک‌های درون‌خطی صفحه‌ها (در shell.css نیستند؛ عین سورس، مرجع)
+ * ========================================================================== */
+
+/* هر پنج صفحه — پاراگراف‌های راهنما/پانویس خاکستری:
+   style="color:var(--anbaryar-text-muted, #6f6b7d);" (در health.php با
+   ویرگولِ بدون فاصله هم آمده: var(--anbaryar-text-muted,#6f6b7d)) */
+/* health.php — جدول‌ها: <table class="noborder anbaryar-check-table"
+   style="width:100%;"> و فرم‌های اقدام: style="display:inline;" */
+/* health.php — دکمه‌های قالب نمونه (متغیر $sampleBtn در health.php):
+   display:inline-block;padding:0.6rem 1.25rem;border-radius:0.375rem;
+   text-decoration:none;font-weight:500;background:var(--anbaryar-card-bg,#fff);
+   color:var(--anbaryar-primary,#7367f0);border:1px solid var(--anbaryar-border,#dbdade);
+   box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));
+   و ظرفشان: <div style="display:flex;gap:8px;margin:12px 0 20px;flex-wrap:wrap;"> */
+/* backup.php — سلول عملیات فهرست: style="white-space:nowrap;" ؛
+   فرم‌های ردیف: style="display:inline;" ؛ نشان «متفاوت»/«(فایل نیست)»:
+   style="color:var(--anbaryar-danger-text, #5e2222);" */
+/* update.php — جدول سابقه: th/td با style="text-align:right;padding:8px;" و
+   style="padding:8px;" ؛ بلوک دستور خط فرمان:
+   <pre dir="ltr" style="background:#4b465c;color:#f8f7fa;padding:12px;
+   border-radius:0.375rem;overflow-x:auto;"> */
+/* changelog.php — عنوان بخش: <h3 style="margin-top:28px;"> ؛ زیرعنوان:
+   <h4 style="margin:16px 0 6px;"> ؛ فهرست:
+   <ul style="margin:0;padding-right:20px;line-height:2;"> ؛ پیام نبود فایل:
+   style="color:var(--anbaryar-danger-text, #b42318);" */
+/* roles.php — جدول وضعیت و جدول نقش‌ها: style="width:100%;margin-bottom:20px;"
+   و style="width:100%;margin-bottom:8px;" ؛ سلول‌های نقش:
+   style="padding:10px 8px;" و نام نقش +font-weight:700 ؛ عضو خالی:
+   <span style="color:#a8aaae;">—</span> ؛ ردیف عضو:
+   <div style="display:flex;gap:6px;align-items:center;"> ؛ دکمه برداشتن:
+   style="padding:2px 8px;font-size:12px;" ؛ فرم‌ها:
+   style="margin-bottom:24px;" ؛ ورودی کلید: style="width:320px;direction:ltr;
+   text-align:left;" ؛ ورودی خط ارسال: style="width:200px;direction:ltr;
+   text-align:left;" */

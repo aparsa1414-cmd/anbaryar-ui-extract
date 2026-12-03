@@ -1,0 +1,142 @@
+<!-- صفحه کاتالوگ بازارین — بازسازی رندرشده از apps/bazarin/src/pages/CatalogPage.vue
+     ZagTable به جدول واقعی باز شده است؛ اسلات‌های سلولی (cell-*) عین سورس در ردیف نمونه آمده‌اند. -->
+<section class="bz-page" data-testid="page-catalog">
+  <article class="zag-card zag-card--data" aria-label="کاتالوگ کالاهای نمونه">
+    <header class="zag-card__header">
+      <div class="bz-catalog-header">
+        <div class="bz-catalog-header__title-group">
+          <h2 class="bz-catalog-header__title">کاتالوگ کالاهای نمونه</h2>
+          <!-- فقط وقتی کاربر وارد شده: -->
+          <p class="bz-muted" data-testid="catalog-user-greeting">کاربر: {{user.name}}</p>
+        </div>
+        <span class="zag-badge zag-badge--neutral" role="status" data-testid="catalog-updated-date">به‌روزرسانی: {{today_jalali}}</span>
+      </div>
+    </header>
+
+    <div class="zag-card__body">
+      <div class="bz-stack">
+
+        <!-- ===== نوار ابزار فیلترها ===== -->
+        <div class="bz-toolbar">
+          <div class="bz-toolbar__search">
+            <!-- ZagInput جست‌وجو (با کوئری هدر پوسته همگام است) -->
+            <div class="zag-input">
+              <label class="zag-input__label" for="catalog-search"><span>جست‌وجو در کاتالوگ</span></label>
+              <div class="zag-input__control">
+                <input id="catalog-search" class="zag-input__field" type="search" placeholder="نام کالا، دسته‌بندی یا کد..." value="{{search_query}}">
+              </div>
+            </div>
+          </div>
+
+          <div class="bz-toolbar__filter">
+            <label for="catalog-category">دسته‌بندی</label>
+            <select id="catalog-category">
+              <option value="all">همه دسته‌ها</option>
+              <!-- تکرار برای هر دسته یکتای صفحه جاری: <option value="{{category}}">{{category}}</option> -->
+            </select>
+          </div>
+
+          <div class="bz-toolbar__filter">
+            <label for="catalog-sort">مرتب‌سازی</label>
+            <select id="catalog-sort">
+              <option value="default">پیش‌فرض</option>
+              <option value="price-asc">ارزان‌ترین</option>
+              <option value="price-desc">گران‌ترین</option>
+              <option value="name-asc">نام (الفبا)</option>
+            </select>
+          </div>
+
+          <div class="bz-toolbar__filter bz-toolbar__filter--price">
+            <label for="catalog-price-min">حداقل قیمت (تومان) <span class="bz-toolbar__price-preview">({{min_price_preview}})</span></label>
+            <input id="catalog-price-min" type="number" min="0" inputmode="numeric" placeholder="مثلاً ۲۰۰٬۰۰۰" value="{{min_price}}">
+          </div>
+
+          <div class="bz-toolbar__filter bz-toolbar__filter--price">
+            <label for="catalog-price-max">حداکثر قیمت (تومان) <span class="bz-toolbar__price-preview">({{max_price_preview}})</span></label>
+            <input id="catalog-price-max" type="number" min="0" inputmode="numeric" placeholder="مثلاً ۱٬۰۰۰٬۰۰۰" value="{{max_price}}">
+          </div>
+
+          <label class="bz-checkbox-field">
+            <input id="catalog-in-stock" type="checkbox">
+            فقط کالاهای موجود
+          </label>
+
+          <div class="bz-toolbar__meta">
+            <!-- فقط وقتی فیلتری فعال است: -->
+            <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">پاک‌کردن فیلترها</span></button>
+            <span class="zag-badge zag-badge--neutral" role="status" data-testid="catalog-count">{{filtered_count_fa}} کالا (از {{total_count_fa}})</span>
+            <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">مشاهده سبد خرید</span></button>
+          </div>
+        </div>
+
+        <!-- ===== جدول کالاها (ZagTable) ===== -->
+        <div class="zag-table-wrapper">
+          <table class="zag-table" role="table" aria-label="فهرست کالاهای بازارین">
+            <thead>
+              <tr role="row">
+                <th scope="col" role="columnheader">نام کالا</th>
+                <th scope="col" role="columnheader">دسته‌بندی</th>
+                <th scope="col" role="columnheader">قیمت واحد</th>
+                <th scope="col" role="columnheader">موجودی</th>
+                <th scope="col" role="columnheader">عملیات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- تکرار برای هر ردیف صفحه جاری (پس از فیلتر/مرتب‌سازی سمت‌کاربر) -->
+              <tr class="zag-table__row" role="row" tabindex="0">
+                <td role="cell">
+                  <div class="bz-stack">
+                    <strong>{{product.name}}</strong>
+                    <span class="bz-muted">{{product.unit}} — {{product.sku}}</span>
+                  </div>
+                </td>
+                <td role="cell">{{product.category}}</td>
+                <td role="cell"><span class="bz-price">{{product.price_formatted}}</span></td>
+                <td role="cell">
+                  <span class="zag-badge zag-badge--success" role="status">{{product.stock_fa}} عدد موجود</span>
+                </td>
+                <td role="cell">
+                  <div class="bz-actions">
+                    <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">جزئیات</span></button>
+                    <button type="button" class="zag-button zag-button--primary"><span class="zag-button__content">افزودن به سبد</span></button>
+                    <!-- علاقه‌مندی: وقتی فعال است برچسب «در علاقه‌مندی‌ها ✓» -->
+                    <button type="button" class="zag-button zag-button--ghost"><span class="zag-button__content">علاقه‌مندی</span></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- حالت بارگذاری جدول:
+          <div class="zag-table__state" role="status"><span class="zag-table__spinner" aria-hidden="true"></span><span>در حال بارگذاری</span></div> -->
+
+          <!-- حالت خالی جدول (اسلات empty صفحه):
+          <div class="zag-table__state">
+            <div class="bz-table-error">
+              <span>{{empty_message}}</span>  (با فیلتر فعال: «موردی مطابق جستجو یا فیلتر شما یافت نشد.» / بدون فیلتر: «در حال حاضر کالایی در کاتالوگ وجود ندارد.»)
+              <button type="button" class="zag-button zag-button--secondary">پاک‌کردن فیلترها</button> (فقط با فیلتر فعال)
+            </div>
+          </div> -->
+
+          <!-- حالت خطای جدول (اسلات error صفحه):
+          <div class="zag-table__state zag-table__state--error" role="alert">
+            <div class="bz-table-error">
+              <span>{{error_message}}</span>
+              <button type="button" class="zag-button zag-button--secondary">تلاش دوباره</button> (فقط اگر retryable)
+            </div>
+          </div> -->
+        </div>
+
+        <!-- ===== صفحه‌بندی (فقط وقتی totalPages > 1) ===== -->
+        <div class="bz-pagination">
+          <span class="bz-muted">صفحه {{page_fa}} از {{total_pages_fa}}</span>
+          <div class="bz-actions">
+            <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">صفحه قبل</span></button>
+            <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">صفحه بعد</span></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </article>
+</section>

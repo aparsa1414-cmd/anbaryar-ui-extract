@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خریدهای من — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="index.php">خانه</a>
+    <a href="support.php">پشتیبانی</a>
+    <a href="faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+<!-- store-purchases — مبدأ: purchases.php (شاخه store). قاب: page_head.
+     فقط برای مشتری واردشده؛ مهمان با ریدایرکت 303 به customer.php می‌رود.
+     بخش باشگاه همین صفحه در بسته جدا (store-club) هم استخراج شده است. -->
+<main class="box">
+<h1>خریدهای من</h1>
+<p><a href="customer.php">حساب مشتری</a></p>
+
+<!-- بخش باشگاه مشتریان: در بسته store-club به‌صورت مستقل آمده؛ این‌جا عیناً در جای خودش داخل صفحه است -->
+<section class="admin-section-card" id="club-card">
+  <h2>باشگاه مشتریان</h2>
+  <div class="summary">
+    <div><span>مانده امتیاز</span><strong>{{club_balance}} امتیاز</strong></div>
+    <div><span>سطح فعلی</span><strong>{{club_tier_label}}</strong></div>
+    <div><span>رو به انقضا</span><strong>{{club_expiring_text}}</strong></div>
+    <div><span>نرخ کسب</span><strong>۱ امتیاز به‌ازای هر {{club_toman_per_point}}</strong></div>
+    <div><span>نرخ بازخرید</span><strong>هر {{club_redeem_min_points}} امتیاز = {{club_redeem_min_value}} (حداکثر {{club_redeem_max_percent}}٪)</strong></div>
+  </div>
+  <!-- شرطی: اگر بیش از یک بسته امتیاز رو به انقضا باشد:
+  <p class="muted">جزئیات امتیازهای رو به انقضا: {{expiring_lots_detail}}</p> -->
+  <!-- حالت خالی تاریخچه: -->
+  <p class="muted">هنوز امتیازی در باشگاه مشتریان برای این حساب ثبت نشده است.</p>
+  <!-- وگرنه جدول تاریخچه (ردیف نمونه): -->
+  <table class="admin-table">
+    <thead><tr><th scope="col">تاریخ</th><th scope="col">رویداد</th><th scope="col">سفارش</th><th scope="col">امتیاز</th><th scope="col">تخفیف</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>{{entry_date_jalali}}</td>
+        <td>{{entry_label}}</td>
+        <td>#{{entry_order_id}}</td>
+        <td>{{entry_points_text}}</td>
+        <td>{{entry_discount_text}}</td>
+      </tr>
+      <!-- × {{club_history_count}} ردیف -->
+    </tbody>
+  </table>
+</section>
+
+<!-- حالت خالی خریدها: -->
+<p>خرید متصل‌شده‌ای برای این حساب ثبت نشده است.</p>
+
+<!-- برای هر قلم خرید پرداخت‌شده (ردیف نمونه): -->
+<section>
+  <h2>{{product_name}}</h2>
+  <p>کلید لایسنس: <span dir="ltr">{{license_key}}</span></p>
+  <!-- اگر کلید هنوز صادر نشده: «کلید لایسنس: هنوز صادر نشده است.» -->
+  <!-- اگر فایل نسخه آماده است: -->
+  <form method="post" action="customer-download-issue.php">
+    <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+    <input type="hidden" name="item_id" value="{{item_id}}">
+    <button type="submit">آماده‌سازی دانلود امن</button>
+  </form>
+  <!-- وگرنه:
+  <p>فایل این نسخه هنوز برای دانلود آماده نیست.</p> -->
+</section>
+<!-- × {{items_count}} قلم -->
+</main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!-- صفحه تنظیمات حساب — بازسازی رندرشده از apps/bazarin/src/pages/SettingsPage.vue
+     سه فیلدست: نمایش (تم)، اعلان‌ها (ترجیح‌ها)، حساب کاربری -->
+<main class="bz-page" data-testid="page-settings">
+  <article class="zag-card zag-card--data">
+    <header class="zag-card__header"><h2 class="zag-card__title">تنظیمات</h2></header>
+    <div class="zag-card__body">
+      <div class="bz-stack">
+
+        <fieldset class="bz-fieldset">
+          <legend>نمایش</legend>
+          <div class="bz-stack">
+            <p class="bz-muted">{{theme_status_text}}</p>
+            <div class="bz-actions">
+              <!-- برچسب دکمه بر اساس تم فعلی: «تغییر به حالت تاریک» یا «تغییر به حالت روشن» -->
+              <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">{{theme_toggle_label}}</span></button>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="bz-fieldset">
+          <legend>اعلان‌ها</legend>
+          <div class="bz-stack">
+            <label class="bz-checkbox-field" for="settings-pref-order-updates">
+              <input id="settings-pref-order-updates" type="checkbox" checked>
+              <span>اعلان به‌روزرسانی سفارش</span>
+            </label>
+            <label class="bz-checkbox-field" for="settings-pref-offers">
+              <input id="settings-pref-offers" type="checkbox" checked>
+              <span>اعلان پیشنهادها و تخفیف‌ها</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="bz-fieldset">
+          <legend>حساب کاربری</legend>
+          <div class="bz-stack">
+            <!-- با نشست: فهرست نام/موبایل؛ بدون نشست: <p class="bz-muted">وارد نشده‌اید.</p> -->
+            <dl class="bz-detail-list">
+              <div class="bz-detail-row"><dt>نام</dt><dd>{{user.name}}</dd></div>
+              <div class="bz-detail-row"><dt>موبایل</dt><dd>{{user.mobile_fa}}</dd></div>
+            </dl>
+            <div class="bz-actions">
+              <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">مشاهده حساب کاربری</span></button>
+              <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">مدیریت آدرس‌ها</span></button>
+              <!-- فقط با نشست: -->
+              <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">خروج از حساب</span></button>
+            </div>
+          </div>
+        </fieldset>
+
+      </div>
+    </div>
+  </article>
+</main>

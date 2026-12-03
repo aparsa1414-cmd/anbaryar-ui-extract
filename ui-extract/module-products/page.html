@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  بسته استخراج UI — محصولات (هسته دولیبار)
+  ============================================================================
+  این بخش صفحه اختصاصی ماژول ندارد: کارت و فهرست کالا، صفحه‌های هسته دولیبارند
+  (htdocs/product/card.php و htdocs/product/list.php) که داخل قاب llxHeader
+  دولیبار رندر می‌شوند و لایه دیداری‌شان در این پروژه = تم هسته + پوسته
+  css/anbaryar-shell.css است (گزیده‌اش در section.css همین بسته).
+  قاب کامل (نوبار/سایدبار) عین بسته پایلوت داشبورد است؛ اینجا اسکلت فشرده قاب
+  و بدنه هسته آمده است. بدنه کارت/فهرست هسته با کلاس‌های استاندارد دولیبار
+  (Form/Card) تولید می‌شود؛ ردیف‌های مشخصات با جای‌نگهدار عمومی آمده‌اند، چون
+  فهرست دقیق فیلدها را هسته بر اساس پیکربندی و فیلدهای اضافی می‌سازد.
+  دو زبانه‌ای که ماژول به کارت کالا اضافه می‌کند (قلاب completeTabsHead در
+  htdocs/anbaryar/class/actions_anbaryar.class.php، فقط برای مدیر) عین سورس‌اند:
+  «تاریخچه موجودی» و «چاپ لیبل» — مقصدشان صفحه‌های ماژول در بسته module-stock است.
+-->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>{{page_title}}</title>
+<!-- سبک‌ها: تم هسته دولیبار + <style id="anbaryar-theme-tokens"> (تزریق قلاب addHtmlHeader ماژول) + css/anbaryar-shell.css -->
+</head>
+<body>
+<div id="id-container">
+
+  <!-- ===== قاب: نوبار بالا (هسته دولیبار + ابزارک‌های پوسته) ===== -->
+  <header id="id-top" class="side-nav-vert">
+    <ul class="tmenu">
+      <li class="tmenu">{{top_menu_item}}</li>
+      <li class="tmenusel">{{top_menu_item_active}}</li>
+    </ul>
+    <div class="login_block">
+      <span class="anbaryar-vx-nav-tools"><!-- دکمه منوی موبایل و سوئیچر دارک‌مود #anbaryar-theme-toggle؛ تزریق JS پوسته --></span>
+      <span>{{dolibarr_version}}</span>
+      <a href="{{url_user_card}}">{{user_login}}</a>
+      <a href="{{url_logout}}">{{label_logout}}</a>
+    </div>
+  </header>
+
+  <!-- ===== قاب: سایدبار (منوی هسته + منوی ماژول انباریار) ===== -->
+  <div class="side-nav">
+    <div id="id-left">
+      <div class="anbaryar-vx-brand"><!-- برند پوسته؛ تزریق JS --></div>
+      <div class="blockvmenusearch">
+        <form method="post" action="{{search_action}}">
+          <input type="text" name="search_menu" placeholder="{{search_placeholder}}">
+        </form>
+      </div>
+      <div class="vmenu">
+        <!-- آیتم‌های منوی ماژول از آرایه $this->menu در modAnbaryar.class.php می‌آیند؛
+             منوی کالاها/انبار هسته دولیبار هم در همین سایدبار است. -->
+        <div class="blockvmenu"><div class="menu_titre"><a class="vsmenu" href="{{url_menu_item}}">{{menu_item_label}}</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== محتوای اصلی ===== -->
+  <div id="id-right">
+    <div class="fiche">
+
+      <!-- ================================================================
+           صفحه ۱ از ۲ — فهرست کالاها: htdocs/product/list.php (هسته)
+           ================================================================ -->
+      <section data-core-page="product-list">
+        <div class="titre">{{list_title}}</div>
+
+        <form method="post" action="{{list_action}}">
+          <input type="hidden" name="token" value="{{csrf_token}}">
+          <input type="hidden" name="action" value="{{list_form_action}}">
+          <table class="liste centpercent">
+            <tr class="liste_titre">
+              <th>{{column_label}}</th>
+            </tr>
+            <tr class="liste_titre_filter">
+              <td><input type="text" class="flat" name="{{filter_field_name}}" value="{{filter_value}}"></td>
+            </tr>
+            <!-- ردیف داده؛ به‌ازای هر کالا تکرار می‌شود -->
+            <tr class="oddeven">
+              <td><a href="{{url_product_card}}">{{product_ref}}</a></td>
+              <td>{{product_label}}</td>
+              <td class="right">{{product_stock}}</td>
+              <td><span class="badge badge-status{{status_code}}">{{status_label}}</span></td>
+            </tr>
+            <!-- حالت خالی: هسته به‌جای ردیف‌ها ردیف «رکوردی نیست» می‌گذارد -->
+          </table>
+          <div class="pagination">{{pagination}}</div>
+        </form>
+      </section>
+
+      <!-- ================================================================
+           صفحه ۲ از ۲ — کارت کالا: htdocs/product/card.php (هسته)
+           ================================================================ -->
+      <section data-core-page="product-card">
+        <!-- زبانه‌های کارت (هسته + دو زبانه ماژول برای مدیر) -->
+        <div class="tabs">
+          <a class="tab" href="{{url_tab_card}}">{{tab_card_label}}</a>
+          <!-- زبانه‌های استاندارد دیگر هسته با جای‌نگهدار عمومی -->
+          <a class="tab" href="{{url_tab}}">{{tab_label}}</a>
+          <!-- زبانه ماژول (قلاب completeTabsHead، فقط مدیر) -->
+          <a class="tab" href="/anbaryar/stock/history.php?id={{product_id}}">تاریخچه موجودی</a>
+          <a class="tab" href="/anbaryar/stock/labels.php?id={{product_id}}">چاپ لیبل</a>
+        </div>
+
+        <div class="tabBar">
+          <div class="arearef">
+            <div class="refid">{{product_ref}}</div>
+            <div class="refidno">{{product_label}}</div>
+            <span class="badge badge-status{{status_code}}">{{status_label}}</span>
+          </div>
+
+          <div class="fichecenter">
+            <div class="fichehalfleft">
+              <table class="border centpercent">
+                <!-- ردیف مشخصات؛ به‌ازای هر فیلد کارت تکرار می‌شود (هسته + فیلدهای اضافی پیکربندی) -->
+                <tr>
+                  <td class="titlefield">{{field_label}}</td>
+                  <td>{{field_value}}</td>
+                </tr>
+              </table>
+            </div>
+            <div class="fichehalfright">
+              <table class="border centpercent">
+                <tr>
+                  <td class="titlefield">{{field_label}}</td>
+                  <td>{{field_value}}</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- نوار عملیات پایین کارت (هسته) -->
+          <div class="tabsAction">
+            <a class="butAction" href="{{url_action}}">{{action_label}}</a>
+            <a class="butActionDelete" href="{{url_delete_action}}">{{delete_label}}</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div id="id-footer">{{dolibarr_footer}}</div>
+</div>
+</body>
+</html>

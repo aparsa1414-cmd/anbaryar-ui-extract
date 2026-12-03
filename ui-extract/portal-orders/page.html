@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سفارش‌های من — بازارین</title>
+  <link rel="stylesheet" href="bazarin.css">
+  <script src="../js/anbaryar-theme-toggle.js" defer></script>
+</head>
+<body>
+<!-- قاب مشترک پرتال — bazarin_header_html($soc, 'orders') -->
+<header class="bazarin-header">
+  <a class="bazarin-brand" href="{{url_home}}"><span class="logo">ا</span><span class="brand-name">انباریار <small>بازارین</small></span></a>
+  <span class="bazarin-greeting">سلام، {{customer_name}}</span>
+  <span class="bazarin-actions">
+    <a class="nav-link" href="{{url_catalog}}">کاتالوگ</a>
+    <a class="nav-link active" href="{{url_orders}}">سفارش‌های من</a>
+    <a class="nav-link" href="{{url_club}}">باشگاه مشتریان</a>
+    <a class="cart cart-trigger" href="{{url_catalog}}?open_cart=1">سبد ({{cart_distinct_count_fa}})</a>
+    <form method="POST" action="{{url_logout}}" class="logout-form"><input type="hidden" name="token" value="{{csrf_token}}"><button type="submit" class="logout">خروج</button></form>
+  </span>
+</header>
+<!-- بدنه — مبدأ: htdocs/anbaryar/bazarin/orders.php -->
+<div class="wrap wrap-wide">
+  <h1 class="page-title">سفارش‌های من</h1>
+  <!-- شرطی: خط شمار صفحه فقط وقتی بیش از یک صفحه است -->
+  <p class="muted">صفحهٔ {{orders_page_fa}} از {{orders_pages_fa}} — مجموع {{orders_total_fa}} سفارش</p>
+  <!-- حالت شرطی: فلش نتیجه «تکرار سفارش» (موفق=سبز / خطا=قرمز) -->
+  <div class="banner green">{{flash_text}}</div>
+
+  <!-- حالت خالی: هنوز هیچ سفارشی نیست -->
+  <div class="card">
+    <p class="muted">هنوز سفارشی ثبت نکرده‌اید. <a href="{{url_catalog}}">مشاهده کاتالوگ</a></p>
+  </div>
+
+  <div class="orders-list">
+    <!-- تکرار کارت به‌ازای هر سفارش (۳۰ سفارش در هر صفحه) -->
+    <article class="card order-card">
+      <div class="order-card-head">
+        <div>
+          <strong class="order-ref"><span dir="ltr" style="unicode-bidi:isolate;">{{order_ref}}</span></strong>
+          <!-- شرطی: بج لغوشده -->
+          <span class="badge-out">لغوشده</span>
+        </div>
+        <div class="order-meta">
+          <span>{{order_date_text}}</span>
+          <strong>{{order_total_text}}</strong>
+        </div>
+      </div>
+      <!-- شرطی: اقلام سفارش (اگر خطی دارد) -->
+      <ul>
+        <!-- تکرار به‌ازای هر قلم -->
+        <li>
+          <span>{{line_label}}</span>
+          <span class="muted">تعداد: {{line_qty_text}}</span>
+          <span class="muted">{{line_total_text}}</span>
+        </li>
+      </ul>
+      <!-- خط زمان ۵ مرحله‌ای: هر گام یکی از is-done / is-current / is-pending است؛ گام «ارسال شد» حالت ویژه is-partial_pending هم دارد (ارسال جزئی) که در CSS کلاس اختصاصی ندارد. در سفارش لغوشده فقط گام ۱ is-done و بقیه is-pending‌اند. -->
+      <ol class="timeline" aria-label="خط زمان وضعیت سفارش">
+        <li class="timeline-step is-done">
+          <span class="timeline-dot" aria-hidden="true">۱</span>
+          <span class="timeline-label">ثبت شد</span>
+          <span class="timeline-date">{{step1_date}}</span>
+        </li>
+        <li class="timeline-step is-current">
+          <span class="timeline-dot" aria-hidden="true">۲</span>
+          <span class="timeline-label">تأیید شد</span>
+          <span class="timeline-date">{{step2_date}}</span>
+        </li>
+        <li class="timeline-step is-pending">
+          <span class="timeline-dot" aria-hidden="true">۳</span>
+          <span class="timeline-label">آماده</span>
+          <!-- timeline-date فقط وقتی تاریخ آن گام ثبت شده باشد -->
+        </li>
+        <li class="timeline-step is-pending">
+          <span class="timeline-dot" aria-hidden="true">۴</span>
+          <span class="timeline-label">ارسال شد</span>
+        </li>
+        <li class="timeline-step is-pending">
+          <span class="timeline-dot" aria-hidden="true">۵</span>
+          <span class="timeline-label">تحویل شد</span>
+        </li>
+      </ol>
+      <form method="POST" action="" class="reorder-form">
+        <input type="hidden" name="token" value="{{csrf_token}}">
+        <input type="hidden" name="action" value="reorder">
+        <input type="hidden" name="order_id" value="{{order_id}}">
+        <button type="submit" class="btn secondary reorder-btn">تکرار سفارش</button>
+      </form>
+      <a class="btn secondary receipt-btn" href="{{url_receipt}}?id={{order_id}}">رسید قابل چاپ</a>
+    </article>
+  </div>
+
+  <!-- صفحه‌بندی — فقط وقتی بیش از یک صفحه است -->
+  <div class="pagination">
+    <a class="btn secondary" href="?page={{orders_page_prev}}">قبلی</a>
+    <span class="muted">صفحه {{orders_page_fa}} از {{orders_pages_fa}}</span>
+    <a class="btn secondary" href="?page={{orders_page_next}}">بعدی</a>
+  </div>
+</div>
+</body>
+</html>

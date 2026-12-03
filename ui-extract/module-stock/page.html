@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  بسته استخراج UI بخش «انبار» ماژول انباریار — module-stock / page.html
+  ----------------------------------------------------------------------------
+  بازسازی ایستای ۶ صفحه بخش انبار، استخراج‌شده از سورس
+  (شاخه p1/installer، سرشاخه 07fd7fed، ریشه htdocs/anbaryar/stock/):
+    ۱) history.php   تاریخچه موجودی        (۲۹۲ خط) — مدیر فقط
+    ۲) low-stock.php فهرست کم‌موجودی‌ها     (۲۶۳ خط)
+    ۳) count.php     انبارگردانی/شمارش      (۳۲۳ خط) — مدیر فقط
+    ۴) transfer.php  انتقال بین انبار       (۲۱۷ خط) — مدیر فقط
+    ۵) labels.php    چاپ لیبل کالا          (۵۸۲ خط) — مدیر فقط
+    ۶) backorder.php سفارش‌های معوق         (۱۷۷ خط)
+  هر صفحه با کامنت بنر جدا مشخص شده است. هر ۶ صفحه داخل قاب دولیبار
+  (llxHeader/llxFooter از htdocs/main.inc.php) رندر می‌شوند؛ قاب در بسته
+  پایلوت داشبورد مستند است و اینجا تکرار نشده — فقط بدنه هر صفحه آمده.
+  ناوبری مشترک انبار: تابع anbaryar_stock_nav() در credit/_credit_head.php
+  (دکمه‌های anbaryar-btn؛ تب‌های مدیر-فقط برای غیرمدیر رندر نمی‌شوند).
+  سبک مشترک: anbaryar_credit_styles() در همان فایل (به‌جز backorder که
+  آن را صدا نمی‌زند و با کلاس‌های هسته دولیبار رندر می‌شود).
+  قرارداد: کلاس‌ها، idها، نام فیلدها، اکشن فرم‌ها و قلاب‌های JS عین سورس؛
+  هر مقدار پویا جای‌نگهدار {{...}} است؛ نقشه کامل در SPEC.md.
+  حالت تیره: همین ساختار با data-anbaryar-theme="dark" روی <html>.
+  ============================================================================
+-->
+<html lang="fa" dir="rtl" data-anbaryar-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بخش انبار — انباریار</title>
+<link rel="stylesheet" href="section.css">
+</head>
+<body>
+
+<!-- ناوبری مشترک انبار — خروجی anbaryar_stock_nav($current) در credit/_credit_head.php؛
+     دکمه صفحه جاری anbaryar-btn-primary + aria-current="page" است، بقیه secondary.
+     آیتم‌های history/count/transfer/labels مدیر-فقط‌اند (برای غیرمدیر حذف می‌شوند). -->
+<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+  <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/index.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_dashboard">پیشخوان</a>
+  <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/stock/low-stock.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_low_stock">کم‌موجودی‌ها</a>
+  <!-- شرطی: فقط مدیر -->
+  <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/stock/history.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_stocklog">تاریخچه موجودی</a>
+  <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/stock/count.php?mainmenu=anbaryar">انبارگردانی</a>
+  <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/stock/transfer.php?mainmenu=anbaryar">انتقال بین انبار</a>
+  <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/stock/labels.php?mainmenu=anbaryar&amp;leftmenu=anbaryar_labels">برچسب‌ها</a>
+</div>
+
+
+<!-- ###########################################################################
+     صفحه ۱ از ۶ — تاریخچه موجودی
+     مبدأ: htdocs/anbaryar/stock/history.php (۲۹۲ خط)
+     کلاس بدنه قاب: mod-product page-anbaryar-stocklog
+     گارد: فقط مدیر ($user->admin وگرنه accessforbidden)
+     ########################################################################### -->
+<section data-page="stock-history">
+<h2>تاریخچه موجودی</h2>
+<p class="anbaryar-muted anbaryar-noprint">دفتر رویداد تغییر موجودی: هر ورود، خروج، انتقال و شمارش با کاربر، زمان و دلیل ثبت می‌شود و ردیف‌ها قابل ویرایش یا حذف نیستند (اصل D48-7). این صفحه فقط برای مدیر است.</p>
+
+<!-- حالت الف: کالا انتخاب نشده (ورودی از منو) — انتخاب‌گر کالا -->
+<!-- شرطی: وقتی id نامعتبر داده شده باشد -->
+<div class="anbaryar-banner anbaryar-banner-danger anbaryar-noprint">کالایی با این شناسه پیدا نشد.</div>
+<div class="anbaryar-card anbaryar-noprint">
+  <form method="GET" action="{{self_url}}">
+    <label class="anbaryar-label" for="anbaryar-product-search">نام یا کد کالا را بنویسید</label>
+    <input id="anbaryar-product-search" type="text" name="q" class="anbaryar-input" value="{{search_q}}" placeholder="بخشی از نام یا کد کالا">
+    <div class="anbaryar-sticky-cta"><button type="submit" class="anbaryar-btn anbaryar-btn-primary">جست‌وجو</button></div>
+  </form>
+  <!-- حالت خالی جست‌وجو (q خالی): -->
+  <p class="anbaryar-muted">نام یا کد کالا را بنویسید تا تاریخچه موجودی آن را ببینید.</p>
+  <!-- حالت بدون نتیجه: <p>کالایی با این جست‌وجو پیدا نشد.</p> -->
+  <!-- حالت نتایج (حداکثر ۵۰ + پرچم سقف): -->
+  <ul>
+    <li><a href="{{product_history_url}}">{{found_product_ref}} — {{found_product_label}}</a></li>
+  </ul>
+  <!-- شرطی: بیش از ۵۰ نتیجه -->
+  <p class="anbaryar-muted">بیش از ۵۰ کالا پیدا شد؛ جست‌وجو را دقیق‌تر کنید.</p>
+</div>
+
+<!-- حالت ب: کالا انتخاب شده — کارت سربرگ کالا -->
+<div class="anbaryar-card" style="background:var(--anbaryar-info-bg, #f0f9ff);border-color:var(--anbaryar-info-border, #bae6fd);">
+  <div style="font-weight:700;margin-bottom:8px;">{{product_ref}} — {{product_label}}</div>
+  <div>موجودی کنونی (همه انبارها): <strong>{{total_stock}}</strong></div>
+  <div class="anbaryar-noprint" style="margin-top:8px;"><a href="{{self_url}}">تغییر کالا</a></div>
+</div>
+
+<!-- فرم فیلترها (GET) -->
+<div class="anbaryar-card anbaryar-noprint">
+  <form method="GET" action="{{self_url}}">
+    <input type="hidden" name="id" value="{{product_id}}">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:140px;"><label class="anbaryar-label" for="f-from">از تاریخ (شمسی)</label><input id="f-from" type="text" name="date_from" class="anbaryar-input" inputmode="numeric" placeholder="{{example_month_start_jalali}}" value="{{date_from_input}}"></div>
+      <div style="flex:1;min-width:140px;"><label class="anbaryar-label" for="f-to">تا تاریخ (شمسی)</label><input id="f-to" type="text" name="date_to" class="anbaryar-input" inputmode="numeric" placeholder="{{example_today_jalali}}" value="{{date_to_input}}"></div>
+      <div style="flex:1;min-width:140px;"><label class="anbaryar-label" for="f-user">کاربر</label><select id="f-user" name="fk_user" class="anbaryar-input"><option value="0">همه کاربران</option><option value="{{log_user_id}}">{{log_user_name}}</option></select></div>
+      <div style="flex:1;min-width:140px;"><label class="anbaryar-label" for="f-wh">انبار</label><select id="f-wh" name="fk_entrepot" class="anbaryar-input"><option value="0">همه انبارها</option><option value="{{warehouse_id}}">{{warehouse_label}}</option></select></div>
+    </div>
+    <div class="anbaryar-sticky-cta">
+      <button type="submit" class="anbaryar-btn anbaryar-btn-primary">نمایش</button>
+      <a class="anbaryar-btn anbaryar-btn-secondary" href="{{csv_url}}">خروجی CSV</a>
+      <button type="button" class="anbaryar-btn anbaryar-btn-secondary" onclick="window.print()">چاپ</button>
+      <a class="anbaryar-btn anbaryar-btn-secondary" href="{{self_url_with_id}}">حذف فیلترها</a>
+    </div>
+  </form>
+</div>
+
+<!-- شرطی: خطای تاریخ (نامعتبر یا بازه وارونه) — متن دقیق از سورس در {{date_error}} -->
+<div class="anbaryar-banner anbaryar-banner-danger anbaryar-noprint">{{date_error}}</div>
+
+<!-- حالت خالی جدول: -->
+<div class="anbaryar-card"><p>برای این کالا با فیلترهای کنونی رویدادی ثبت نشده است.</p></div>
+
+<!-- جدول رویدادها (حداکثر ۵۰۰ ردیف) -->
+<div class="anbaryar-card" style="padding:8px 12px;overflow-x:auto;">
+  <table class="anbaryar-table anbaryar-cards-table" id="anbaryar-stocklog-table">
+    <thead><tr><th>تاریخ</th><th>کاربر</th><th>انبار</th><th>تغییر</th><th>موجودی پس از رویداد</th><th>دلیل</th><th>مرجع</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-label="تاریخ">{{row_datetime_jalali}}</td>
+        <td data-label="کاربر">{{row_user_name}}</td>
+        <td data-label="انبار">{{row_warehouse_label}}</td>
+        <!-- رنگ تغییر درون‌خطی است: مثبت سبز var(--anbaryar-success-text,#15803d)، منفی قرمز var(--anbaryar-danger-text,#b91c1c)، هر دو font-weight:700؛ صفر بدون style -->
+        <td data-label="تغییر"><span style="{{row_qty_style}}">{{row_qty_change}}</span></td>
+        <td data-label="موجودی پس از رویداد">{{row_stock_after}}</td>
+        <td data-label="دلیل">{{row_reason}}</td>
+        <td data-label="مرجع">{{row_ref}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- شرطی: دقیقاً ۵۰۰ ردیف یا بیشتر -->
+<p class="anbaryar-muted anbaryar-noprint">فقط ۵۰۰ ردیف تازه‌تر نشان داده شده است؛ برای دیدن بقیه، بازه تاریخ را محدودتر کنید یا خروجی CSV بگیرید.</p>
+</section>
+
+
+<!-- ###########################################################################
+     صفحه ۲ از ۶ — فهرست کامل کم‌موجودی‌ها
+     مبدأ: htdocs/anbaryar/stock/low-stock.php (۲۶۳ خط)
+     کلاس بدنه قاب: mod-product page-anbaryar-low-stock
+     گارد: مدیر یا حق facture/lire یا stock/lire
+     ########################################################################### -->
+<section data-page="stock-low-stock">
+<p><a href="/anbaryar/index.php">→ بازگشت به پیشخوان</a></p>
+<h2>کم‌موجودی‌ها</h2>
+<!-- اینجا anbaryar_stock_nav('low-stock') رندر می‌شود (بنر ناوبری مشترک بالای بسته) -->
+
+<!-- بنرهای نتیجه اقدام گروهی (هرکدام شرطی، به همین ترتیب) -->
+<div class="anbaryar-banner anbaryar-banner-danger">{{bulk_error}}</div>
+<div class="anbaryar-banner anbaryar-banner-ok">پیش‌نویس سفارش خرید ساخته شد: <a href="{{po_url}}">{{po_ref}}</a> — تأمین‌کننده: {{po_supplier}} ({{po_lines_count}} قلم). سفارش در وضعیت پیش‌نویس است؛ پیش از تأیید، آن را بازبینی کنید.</div>
+<div class="anbaryar-banner anbaryar-banner-warn">این کالاها قیمت تأمین‌کننده ثبت‌شده ندارند و در هیچ سفارشی نیامدند: {{bulk_skipped_refs}} — برای هرکدام از کارت کالا یک قیمت تأمین‌کننده ثبت کنید.</div>
+
+<!-- حالت خالی: -->
+<p>کالای کم‌موجودی نیست.</p>
+
+<!-- حالت پر: -->
+<p class="anbaryar-muted">{{low_stock_count}} کالا زیر آستانه هشدار است.</p>
+<!-- شرطی: فرم اقدام گروهی فقط وقتی ماژول fournisseur فعال و کاربر حق fournisseur/commande/creer دارد؛
+     در غیر این صورت جدول بدون فرم و بدون چک‌باکس/دکمه سفارش رندر می‌شود (فهرست فقط‌خواندنی) -->
+<form method="POST" action="{{self_url}}" data-anbaryar-lock>
+  <input type="hidden" name="token" value="{{csrf_token}}">
+  <input type="hidden" name="action" value="bulkorder">
+  <div style="overflow-x:auto;">
+    <table class="anbaryar-table anbaryar-cards-table">
+      <thead><tr>
+        <th><input type="checkbox" id="anbaryar-bulk-all" aria-label="انتخاب همه سطرها"></th>
+        <th>کالا</th><th>کد کالا</th><th>موجودی فعلی</th><th>آستانه</th><th>کمبود</th><th></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td data-label="انتخاب"><input type="checkbox" class="anbaryar-bulk-sel" name="sel[]" value="{{product_id}}" aria-label="انتخاب {{product_label}}"></td>
+          <td data-label="کالا"><a href="/product/card.php?id={{product_id}}">{{product_label}}</a></td>
+          <td data-label="کد کالا"><span dir="ltr" style="unicode-bidi:isolate;">{{product_ref}}</span></td>
+          <td data-label="موجودی فعلی"><strong style="color:#66401b;">{{product_stock}}</strong></td>
+          <td data-label="آستانه">{{product_threshold}}</td>
+          <td data-label="کمبود">{{product_shortage}}</td>
+          <td data-label="" class="anbaryar-actions-cell"><a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/stock/history.php?id={{product_id}}">تاریخچه موجودی</a> <a class="anbaryar-btn anbaryar-btn-secondary" href="/fourn/commande/card.php?action=create">سفارش خرید بساز</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="anbaryar-sticky-cta">
+    <button type="submit" class="anbaryar-btn anbaryar-btn-primary">ساخت سفارش خرید گروهی</button>
+    <span class="anbaryar-muted">از سطرهای انتخاب‌شده، برای هر تأمین‌کننده یک پیش‌نویس سفارش خرید ساخته می‌شود؛ مقدار هر قلم برابر کمبود آن کالا و قیمتش از قیمت تأمین‌کننده ثبت‌شده است.</span>
+  </div>
+</form>
+<!-- اسکریپت درون‌خطی عین سورس: انتخاب همه با #anbaryar-bulk-all روی input.anbaryar-bulk-sel — قلاب‌ها دست نخورند -->
+<script>document.addEventListener("DOMContentLoaded",function(){var all=document.getElementById("anbaryar-bulk-all");if(!all)return;all.addEventListener("change",function(){var boxes=document.querySelectorAll("input.anbaryar-bulk-sel");for(var i=0;i<boxes.length;i++){boxes[i].checked=all.checked;}});});</script>
+</section>
+
+
+<!-- ###########################################################################
+     صفحه ۳ از ۶ — انبارگردانی (شمارش موجودی با CSV)
+     مبدأ: htdocs/anbaryar/stock/count.php (۳۲۳ خط)
+     کلاس بدنه قاب: mod-product page-anbaryar-count
+     گارد: فقط مدیر. جریان سه‌مرحله‌ای: بارگذاری CSV ← مغایرت ← اصلاح.
+     نکته سورس: فایل در همین سرشاخه در خط ۳۲۳ (پایان بلوک مغایرت) تمام
+     می‌شود و llxFooter ندارد — در SPEC ثبت شده است.
+     ########################################################################### -->
+<section data-page="stock-count">
+<h2>انبارگردانی (شمارش موجودی)</h2>
+<p class="anbaryar-muted">شمارش جلسه‌ای موجودی: فایل CSV دو ستونه «کد کالا,تعداد شمرده‌شده» را برای یک انبار بار کنید؛ مغایرت‌ها فهرست و با تأیید شما اصلاح می‌شوند. هر اصلاح در دفتر رویداد موجودی با نام کاربر و مرجع جلسه ثبت می‌شود. فقط برای مدیر.</p>
+
+<!-- بنرها (شرطی): هر خطا یک بنر danger؛ موفقیت یک بنر با style درون‌خطی success عین سورس -->
+<div class="anbaryar-banner anbaryar-banner-danger">{{count_error}}</div>
+<div class="anbaryar-banner" style="background:var(--anbaryar-success-bg, #e8fadf);color:var(--anbaryar-success-text, #33501f);border:1px solid var(--anbaryar-success-border, #b5dd9e);">{{applied_message}}</div>
+
+<!-- مرحله ۱: فرم بارگذاری شمارش -->
+<div class="anbaryar-card">
+  <h3 style="margin-top:0;">۱) بارگذاری شمارش</h3>
+  <form method="POST" action="{{self_url}}" enctype="multipart/form-data">
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="compare">
+    <div style="margin-bottom:12px;">
+      <label class="anbaryar-label" for="c-wh">انبار</label>
+      <select id="c-wh" name="wh" class="anbaryar-input" required>
+        <option value="0">انتخاب کنید</option>
+        <option value="{{warehouse_id}}">{{warehouse_label}}</option>
+      </select>
+    </div>
+    <div class="anbaryar-count-field">
+      <span class="anbaryar-label">فایل CSV شمارش (کد کالا،تعداد)</span>
+      <div class="anbaryar-file-picker">
+        <input type="file" id="anbaryar-csv-file" name="csvfile" accept=".csv,text/csv" class="anbaryar-file-input-sr">
+        <label for="anbaryar-csv-file" class="anbaryar-file-trigger">انتخاب فایل CSV</label>
+        <span id="anbaryar-csv-file-name" class="anbaryar-file-name">فایلی انتخاب نشده است</span>
+      </div>
+    </div>
+    <!-- اسکریپت درون‌خطی عین سورس: نمایش نام فایل انتخاب‌شده — قلاب‌ها: #anbaryar-csv-file و #anbaryar-csv-file-name -->
+    <script>(function(){var i=document.getElementById("anbaryar-csv-file"),n=document.getElementById("anbaryar-csv-file-name");if(i&&n){i.addEventListener("change",function(){n.textContent=(i.files&&i.files.length)?i.files[0].name:"فایلی انتخاب نشده است";});}})();</script>
+    <div style="margin-bottom:12px;">
+      <label class="anbaryar-label" for="c-text">یا چسباندن متن شمارش</label>
+      <textarea id="c-text" name="csvtext" class="anbaryar-input anbaryar-count-csv" dir="ltr" rows="5" placeholder="ABC-001,12&#10;ABC-002,7"></textarea>
+    </div>
+    <button type="submit" class="anbaryar-btn anbaryar-btn-primary">مقایسه با موجودی واقعی</button>
+  </form>
+</div>
+
+<!-- مرحله ۲ (شرطی: فقط وقتی action=compare و مغایرت هست): جدول مغایرت و فرم اصلاح -->
+<div class="anbaryar-card">
+  <h3 style="margin-top:0;">۲) مغایرت‌ها — تأیید و اصلاح</h3>
+  <p class="anbaryar-muted">سطرهای زیر با موجودی واقعی فرق دارند. سطرهایی که تیک نخورند اصلاح نمی‌شوند.</p>
+  <form method="POST" action="{{self_url}}">
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="apply">
+    <input type="hidden" name="wh" value="{{warehouse_id}}">
+    <div style="overflow-x:auto;">
+      <!-- جدول مغایرت کلاس هسته noborder با style درون‌خطی دارد، نه anbaryar-table -->
+      <table class="noborder" style="width:100%;border-collapse:collapse;">
+        <thead><tr>
+          <th style="text-align:right;padding:8px;">اصلاح؟</th>
+          <th style="text-align:right;padding:8px;">کالا</th>
+          <th style="text-align:right;padding:8px;">موجودی واقعی</th>
+          <th style="text-align:right;padding:8px;">شمرده‌شده</th>
+          <th style="text-align:right;padding:8px;">اختلاف</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td style="padding:8px;"><input type="checkbox" name="fixids[]" value="{{product_id}}" checked aria-label="اصلاح {{product_ref}}"></td>
+            <td style="padding:8px;"><strong>{{product_ref}}</strong> — {{product_label}}</td>
+            <td style="padding:8px;">{{real_qty}}</td>
+            <td style="padding:8px;">{{counted_qty}}</td>
+            <td style="padding:8px;">{{delta_qty}}</td>
+            <input type="hidden" name="countedqty[{{product_id}}]" value="{{counted_qty_raw}}">
+            <input type="hidden" name="deltaqty[{{product_id}}]" value="{{delta_qty_raw}}">
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <button type="submit" class="anbaryar-btn anbaryar-btn-primary" style="margin-top:12px;">ثبت اصلاحات مغایرت</button>
+  </form>
+</div>
+</section>
+
+
+<!-- ###########################################################################
+     صفحه ۴ از ۶ — انتقال بین انبار
+     مبدأ: htdocs/anbaryar/stock/transfer.php (۲۱۷ خط)
+     کلاس بدنه قاب: mod-product page-anbaryar-transfer
+     گارد: فقط مدیر
+     ########################################################################### -->
+<section data-page="stock-transfer">
+<h2>انتقال بین انبار</h2>
+<p class="anbaryar-muted">انتقال موجودی یک کالا از یک انبار به انبار دیگر. هر انتقال دو رویداد قرینه (خروج از مبدأ، ورود به مقصد) در دفتر رویداد موجودی ثبت می‌کند و مرجع مشترک دارد. فقط برای مدیر.</p>
+
+<!-- بنرها (شرطی): خطاها danger؛ موفقیت با کلاس anbaryar-banner-success در سورس آمده
+     که در anbaryar_credit_styles() تعریف نشده است (فقط anbaryar-banner-ok هست) — عین سورس نگه داشته شد -->
+<div class="anbaryar-banner anbaryar-banner-danger">{{transfer_error}}</div>
+<div class="anbaryar-banner anbaryar-banner-success">{{transfer_success}}</div>
+
+<div class="anbaryar-card">
+  <form method="POST" action="{{self_url}}">
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="transfer">
+
+    <!-- حالت الف: کالا هنوز انتخاب نشده — ورودی شناسه عددی -->
+    <label class="anbaryar-label" for="t-product">کالا — شناسه روی کارت کالا را اینجا وارد کنید</label>
+    <input id="t-product" type="text" name="productid" class="anbaryar-input" inputmode="numeric" value="{{product_id_input}}" placeholder="شناسه عددی کالا">
+    <p class="anbaryar-muted">برای پیدا کردن شناسه: کارت کالا ← زبانه «تاریخچه موجودی» یا فهرست کالاها.</p>
+
+    <!-- حالت ب: کالا انتخاب شده — نمایش + فیلد مخفی (جایگزین حالت الف می‌شود) -->
+    <div style="margin-bottom:12px;">کالا: <strong>{{product_ref}}</strong> — {{product_label}} <a href="{{self_url}}">تغییر کالا</a></div>
+    <input type="hidden" name="productid" value="{{product_id}}">
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:160px;"><label class="anbaryar-label" for="t-from">انبار مبدأ</label><select id="t-from" name="from_wh" class="anbaryar-input"><option value="0">انتخاب کنید</option><option value="{{warehouse_id}}">{{warehouse_label}}</option></select></div>
+      <div style="flex:1;min-width:160px;"><label class="anbaryar-label" for="t-to">انبار مقصد</label><select id="t-to" name="to_wh" class="anbaryar-input"><option value="0">انتخاب کنید</option><option value="{{warehouse_id}}">{{warehouse_label}}</option></select></div>
+      <div style="flex:1;min-width:120px;"><label class="anbaryar-label" for="t-qty">مقدار</label><input id="t-qty" type="text" name="qty" class="anbaryar-input" inputmode="decimal" value="{{qty_input}}" placeholder="مثلاً ۵"></div>
+    </div>
+
+    <!-- شرطی: وقتی کالا و انبار مبدأ هر دو مشخص‌اند -->
+    <p class="anbaryar-muted">موجودی کنونی در انبار مبدأ: <strong>{{stock_from}}</strong></p>
+
+    <div class="anbaryar-sticky-cta">
+      <button type="submit" class="anbaryar-btn anbaryar-btn-primary">ثبت انتقال</button>
+      <a class="anbaryar-btn anbaryar-btn-secondary" href="/anbaryar/stock/history.php?id={{product_id}}">دفتر رویداد موجودی</a>
+    </div>
+  </form>
+</div>
+</section>
+
+
+<!-- ###########################################################################
+     صفحه ۵ از ۶ — چاپ لیبل کالا
+     مبدأ: htdocs/anbaryar/stock/labels.php (۵۸۲ خط)
+     کلاس بدنه قاب: mod-product page-anbaryar-labels
+     گارد: فقط مدیر. سه خروجی: صفحه تنظیم/پیش‌نمایش (همین بخش)، سند چاپ
+     مستقل (بخش جدا در پایین همین صفحه)، و mode=barcode که تصویر PNG
+     بارکد برمی‌گرداند (HTML ندارد؛ در SPEC آمده است).
+     CSS شبکه لیبل از تابع anbaryar_labels_css() در خود فایل می‌آید و
+     در section.css این بسته با مبدأ دقیق آمده است.
+     ########################################################################### -->
+<section data-page="stock-labels">
+<h2>چاپ لیبل کالا</h2>
+<p class="anbaryar-muted anbaryar-noprint">لیبل قفسه و کارتن با نام کالا، قیمت تومان (از سطح قیمت هسته) و بارکد. این صفحه فقط برای مدیر است.</p>
+
+<!-- ===== بلوک پیش‌نمایش (شرطی: فقط بعد از POST با action=preview) ===== -->
+<!-- بنر کالاهای مشکل‌دار (از چاپ حذف شده‌اند): -->
+<div class="anbaryar-banner anbaryar-banner-warn anbaryar-noprint">{{problems_count}} کالا به‌علت مشکل چاپ نشد: {{problems_list}}</div>
+<!-- حالت هیچ کالای قابل چاپی نیست: -->
+<div class="anbaryar-banner anbaryar-banner-danger anbaryar-noprint">کالای قابل چاپی نیست؛ دست‌کم یک کالای دارای بارکد معتبر و قیمت انتخاب کنید.</div>
+<!-- هشدار حذف خودکار کد ملی/تاریخ در اندازه ۵۰×۳۰ (شرطی): -->
+<div class="anbaryar-banner anbaryar-banner-warn anbaryar-noprint">{{meta_warning}}</div>
+
+<!-- جدول خلاصه پیش‌نمایش -->
+<div class="anbaryar-card anbaryar-noprint" style="padding:8px 12px;overflow-x:auto;">
+  <table class="anbaryar-table">
+    <thead><tr><th>کالا</th><th>بارکد</th><th>قیمت (سطح مصرف‌شده)</th><th>تعداد</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>{{product_label_or_ref}}</td>
+        <td><span dir="ltr">{{product_barcode}}</span></td>
+        <td>{{product_price_formatted}} — سطح {{used_level}}</td>
+        <td>{{label_qty}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- شرطی: مجموع بیش از سقف ۱۰۰۰ — به‌جای شبکه و فرم چاپ فقط این بنر می‌آید -->
+<div class="anbaryar-banner anbaryar-banner-danger anbaryar-noprint">تعداد لیبل‌ها بیش از سقف ۱۰۰۰ است؛ تعداد هر کالا را کمتر کنید.</div>
+<!-- جمع و نمونه لیبل‌ها (فقط یک نمونه از هر قلم؛ همه نسخه‌ها در سند چاپ) -->
+<p class="anbaryar-muted anbaryar-noprint">جمعاً {{total_labels}} لیبل از {{items_count}} کالا چاپ می‌شود</p>
+<div class="anbaryar-card" style="overflow-x:auto;">
+  <div class="anb-labels-grid">
+    <!-- یک لیبل: کلاس اندازه s50x30 یا s80x50؛ ابعاد style درون‌خطی برحسب mm از ANBARYAR_LABEL_SIZES -->
+    <div class="anb-label s50x30" style="width:{{size_w}}mm;height:{{size_h}}mm">
+      <div class="anb-label-name">{{product_name}}</div>
+      <!-- شرطی: نمایش قیمت روشن -->
+      <div class="anb-label-price">{{product_price_formatted}}</div>
+      <img src="/anbaryar/stock/labels.php?mode=barcode&amp;id={{product_id}}" alt="{{product_barcode}}">
+      <div class="anb-label-code">{{product_barcode}}</div>
+      <!-- شرطی: نمایش کد ملی و کالا کد ملی داشته باشد و در اندازه جا شود -->
+      <div class="anb-label-meta">کد ملی: {{product_national_code}}</div>
+      <!-- شرطی: نمایش تاریخ چاپ و در اندازه جا شود -->
+      <div class="anb-label-meta">چاپ: {{print_date_jalali}}</div>
+    </div>
+  </div>
+  <!-- فرم چاپ: همان انتخاب با target تازه به mode=print پست می‌شود -->
+  <form method="POST" target="_blank" action="{{self_url}}">
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="mode" value="print">
+    <input type="hidden" name="size" value="{{size_key}}">
+    <input type="hidden" name="layout" value="{{layout}}">
+    <input type="hidden" name="level" value="{{level}}">
+    <input type="hidden" name="socid" value="{{customer_id}}">
+    <!-- هر سه فیلد زیر فقط وقتی روشن‌اند رندر می‌شوند: show_price / show_natcode / show_date با value=1 -->
+    <input type="hidden" name="show_price" value="1">
+    <input type="hidden" name="pid[{{row_index}}]" value="{{product_id}}">
+    <input type="hidden" name="qty[{{row_index}}]" value="{{label_qty}}">
+    <div class="anbaryar-sticky-cta"><button type="submit" class="anbaryar-btn anbaryar-btn-primary">چاپ</button></div>
+  </form>
+</div>
+
+<!-- ===== کارت تنظیم و انتخاب کالا ===== -->
+<div class="anbaryar-card anbaryar-noprint">
+  <!-- جست‌وجوی کالا (GET)؛ فیلد مخفی id فقط وقتی از زبانه کارت کالا آمده باشد -->
+  <form method="GET" action="{{self_url}}">
+    <input type="hidden" name="id" value="{{preselect_product_id}}">
+    <label class="anbaryar-label" for="anb-q">جست‌وجوی کالا (کد، نام یا بارکد)</label>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <input id="anb-q" type="text" name="q" class="anbaryar-input" style="flex:1;min-width:200px;" value="{{search_q}}">
+      <button type="submit" class="anbaryar-btn anbaryar-btn-secondary">جست‌وجو</button>
+    </div>
+  </form>
+  <!-- شرطی: بیش از ۵۰ نتیجه -->
+  <p class="anbaryar-muted">فقط ۵۰ نتیجه اول نشان داده شد؛ جست‌وجو را دقیق‌تر کنید.</p>
+
+  <!-- فرم انتخاب و تنظیم (POST، action=preview) -->
+  <form method="POST" action="{{self_url}}">
+    <input type="hidden" name="token" value="{{csrf_token}}">
+    <input type="hidden" name="action" value="preview">
+    <!-- حالت خالی فهرست: <p class="anbaryar-muted">کالایی با این جست‌وجو پیدا نشد.</p> یا بدون جست‌وجو: «برای انتخاب کالا، جست‌وجو کنید.» -->
+    <div style="overflow-x:auto;">
+      <table class="anbaryar-table">
+        <thead><tr><th>انتخاب</th><th>کالا</th><th>بارکد</th><th>تعداد لیبل</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><input type="checkbox" name="pid[{{row_index}}]" value="{{product_id}}" aria-label="انتخاب کالا"></td>
+            <td>{{product_ref}} — {{product_label}}</td>
+            <td><span dir="ltr">{{product_barcode}}</span></td>
+            <td><input type="number" name="qty[{{row_index}}]" class="anbaryar-input" style="max-width:110px;" min="1" max="200" value="{{label_qty}}" aria-label="تعداد لیبل"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+      <div style="flex:1;min-width:160px;">
+        <label class="anbaryar-label" for="anb-size">اندازه لیبل</label>
+        <select id="anb-size" name="size" class="anbaryar-input">
+          <option value="{{size_key}}">{{size_title}}</option>
+        </select>
+      </div>
+      <div style="flex:1;min-width:160px;">
+        <label class="anbaryar-label" for="anb-layout">چیدمان</label>
+        <select id="anb-layout" name="layout" class="anbaryar-input">
+          <option value="a4">برگه A4 (چندتایی)</option>
+          <option value="single">چاپگر لیبل (تکی)</option>
+        </select>
+      </div>
+      <div style="flex:1;min-width:160px;">
+        <label class="anbaryar-label" for="anb-level">سطح قیمت</label>
+        <!-- وقتی مشتری انتخاب شده، این select صفت disabled می‌گیرد و سطح مشتری اعمال می‌شود -->
+        <select id="anb-level" name="level" class="anbaryar-input">
+          <option value="{{level}}">سطح {{level_fa}}</option>
+        </select>
+        <!-- شرطی: مشتری انتخاب شده -->
+        <p class="anbaryar-muted">سطح قیمتِ مشتری انتخاب‌شده اعمال می‌شود؛ برای انتخاب دستی سطح، مشتری را روی «بدون مشتری» بگذارید.</p>
+      </div>
+      <div style="flex:1;min-width:160px;">
+        <label class="anbaryar-label" for="anb-soc">یا سطحِ این مشتری</label>
+        <select id="anb-soc" name="socid" class="anbaryar-input">
+          <option value="0">— بدون مشتری —</option>
+          <option value="{{customer_id}}">{{customer_name}}</option>
+        </select>
+      </div>
+    </div>
+    <!-- شرطی: بیش از ۵۰۰ مشتری -->
+    <p class="anbaryar-muted">فهرست مشتری‌ها کامل نیست (بیش از ۵۰۰ مشتری ثبت شده است)؛ برای مشتری‌ای که در فهرست نیست، سطح قیمت را مستقیم انتخاب کنید.</p>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;">
+      <label><input type="checkbox" name="show_price" value="1" checked> نمایش قیمت</label>
+      <label><input type="checkbox" name="show_natcode" value="1"> نمایش کد ملی کالا</label>
+      <label><input type="checkbox" name="show_date" value="1"> نمایش تاریخ چاپ</label>
+    </div>
+    <p class="anbaryar-muted">پیش از چاپ، حاشیه‌های چاپگر را روی «هیچ‌کدام/حداقل» بگذارید تا اندازه لیبل دقیق بماند.</p>
+    <div class="anbaryar-sticky-cta"><button type="submit" class="anbaryar-btn anbaryar-btn-primary">پیش‌نمایش</button></div>
+  </form>
+</div>
+</section>
+
+<!-- ===== سند چاپ مستقل لیبل (mode=print) — سند HTML جدا، بیرون قاب دولیبار =====
+     <head> آن: <link rel="stylesheet" href="/anbaryar/css/anbaryar.css"> + <style> درون‌خطی:
+     body{font-family:Vazirmatn,...} + anbaryar_labels_css() + قواعد @page:
+       layout=a4:     @page{size:A4;margin:8mm}
+       layout=single: @page{size:{{size_w}}mm {{size_h}}mm;margin:0} و .anb-label{border:none;border-radius:0;page-break-after:always} و .anb-label.last{page-break-after:auto}
+     و .anb-print-actions/.anb-print-notice/.anb-print-warn/.anb-print-danger + مخفی‌سازی در @media print.
+     بدنه سند چاپ: -->
+<div class="anb-print-actions anbaryar-noprint"><button onclick="window.print()" style="min-height:44px;padding:0.6rem 1.25rem;border-radius:0.375rem;background:#7367f0;color:#fff;border:none;font-weight:500;cursor:pointer;">چاپ</button></div>
+<!-- شرطی‌ها (هرکدام یک <p class="anbaryar-noprint anb-print-notice ...">): -->
+<p class="anbaryar-noprint anb-print-notice anb-print-warn">{{problems_count}} کالا چاپ نشد: {{problems_list}}</p>
+<p class="anbaryar-noprint anb-print-notice anb-print-warn">{{meta_warning}}</p>
+<p class="anbaryar-noprint anb-print-notice anb-print-danger">تعداد لیبل‌ها بیش از سقف ۱۰۰۰ است؛ تعداد هر کالا را کمتر کنید.</p>
+<p class="anbaryar-noprint anb-print-notice anb-print-danger">کالای قابل چاپی انتخاب نشده است.</p>
+<div class="anb-labels-grid">
+  <!-- هر نسخه چاپی یک .anb-label عین نمونه بخش پیش‌نمایش است؛ در layout=single آخرین نسخه کلاس last هم می‌گیرد -->
+</div>
+
+
+<!-- ###########################################################################
+     صفحه ۶ از ۶ — سفارش‌های معوق (Backorder)
+     مبدأ: htdocs/anbaryar/stock/backorder.php (۱۷۷ خط)
+     کلاس بدنه قاب: پیش‌فرض دولیبار (llxHeader بدون کلاس اختصاصی)
+     گارد: مدیر یا stock/lire یا commande/lire؛ لغو: مدیر یا commande/creer
+     نکته: این صفحه anbaryar_credit_styles() را صدا نمی‌زند؛ متن‌ها از
+     فایل زبان langs/fa_IR/anbaryar.lang می‌آیند ($langs->trans) و
+     کلاس‌ها هسته دولیبارند (fiche/error/ok/button/opacitymedium) به‌جز
+     کلاس‌های anbaryar-stock-* که در هیچ فایل CSS پروژه تعریف نشده‌اند.
+     ########################################################################### -->
+<section data-page="stock-backorder">
+<div class="anbaryar-stock-page" dir="rtl">
+  <!-- load_fiche_titre('سفارش‌های معوق', '', 'fa-truck') -->
+  <div class="titre">سفارش‌های معوق</div>
+
+  <!-- شرطی: پس از لغو موفق (پارامتر cancelled=1) -->
+  <div class="ok">باقی‌مانده با موفقیت لغو شد</div>
+  <!-- شرطی: هر خطا -->
+  <div class="error">{{backorder_error}}</div>
+
+  <!-- فیلتر مشتری (GET) -->
+  <form method="get" action="{{self_url}}" class="anbaryar-stock-filter">
+    <label for="customer_id">فیلتر بر اساس مشتری</label>
+    <input type="number" min="1" name="customer_id" id="customer_id" value="{{customer_id}}">
+    <button class="button" type="submit">اعمال فیلتر</button>
+  </form>
+
+  <!-- حالت خالی: -->
+  <div class="opacitymedium">سفارش معوقی یافت نشد</div>
+
+  <!-- به‌ازای هر سفارش معوق یک کارت: -->
+  <section class="anbaryar-stock-card">
+    <h2>{{customer_name}} — سفارش: <span dir="ltr">{{order_ref}}</span> — {{order_date_jalali}}</h2>
+    <!-- به‌ازای هر ردیف سفارش: -->
+    <div class="anbaryar-stock-line">
+      <strong>{{line_name}}</strong>
+      <div>مقدار سفارش: {{ordered_qty}}</div>
+      <div>مقدار ارسال‌شده: {{shipped_qty}}</div>
+      <div>مقدار باقی‌مانده: {{remaining_qty}}</div>
+      <!-- وضعیت: «ارسال ناقص؛ باقی‌مانده در انتظار ارسال» (partial_pending) یا «در انتظار ارسال» -->
+      <div>{{line_status_label}}</div>
+      <!-- شرطی: فرم لغو فقط برای مدیر/دارنده commande/creer و وقتی باقی‌مانده > ۰ -->
+      <form method="post" action="{{self_url}}" class="anbaryar-stock-cancel">
+        <input type="hidden" name="token" value="{{csrf_token}}">
+        <input type="hidden" name="order_id" value="{{order_id}}">
+        <input type="hidden" name="line_id" value="{{line_id}}">
+        <label>مقدار لغو</label>
+        <input type="number" name="quantity" min="0.00000001" step="0.00000001" required value="{{remaining_qty_raw}}">
+        <label>دلیل لغو</label>
+        <input type="text" name="reason" maxlength="512" required>
+        <button class="button" type="submit">ثبت لغو باقی‌مانده</button>
+      </form>
+    </div>
+  </section>
+</div>
+<!-- حالت در دسترس نبودن قابلیت (Backorder::isAvailable() نادرست): به‌جای همه بالا فقط
+     <div class="anbaryar-stock-page"><div class="error">این امکان در نسخه فعلی فعال نیست</div></div> رندر و صفحه تمام می‌شود -->
+</section>
+
+</body>
+</html>

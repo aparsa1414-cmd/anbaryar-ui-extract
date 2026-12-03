@@ -1,0 +1,80 @@
+<!-- صفحه جزئیات کالا — بازسازی رندرشده از apps/bazarin/src/pages/ProductDetailPage.vue
+     ZagCard این صفحه state دارد: loading (اسپینر کارت) / error (اسلات خطا) / empty (پیام «اطلاعاتی برای این کالا یافت نشد.») / data (بدنه زیر) -->
+<section class="bz-page" data-testid="page-product">
+  <article class="zag-card zag-card--data">
+    <header class="zag-card__header">
+      <div class="bz-catalog-header">
+        <div class="bz-catalog-header__title-group">
+          <h2 class="bz-catalog-header__title">{{product.name}}</h2>
+        </div>
+        <span class="zag-badge zag-badge--neutral" role="status" data-testid="product-updated-date">به‌روزرسانی: {{today_jalali}}</span>
+      </div>
+    </header>
+
+    <div class="zag-card__body">
+      <!-- حالت خطا (اسلات error کارت):
+      <div class="bz-stack">
+        <p class="bz-muted">{{error_message}}</p>
+        <div class="bz-actions">
+          <button class="zag-button zag-button--secondary">تلاش دوباره</button> (فقط اگر retryable)
+          <button class="zag-button zag-button--primary">بازگشت به کاتالوگ</button>
+        </div>
+      </div> -->
+      <div class="bz-stack">
+        <div class="bz-product-layout">
+
+          <!-- گالری محلی (بدون تصویر واقعی؛ سه نمای متنی) -->
+          <div class="bz-gallery" aria-label="گالری محلی کالا">
+            <div class="bz-gallery__stage bz-gallery__stage--main" data-view="main" data-testid="product-gallery-main">
+              <span class="bz-gallery__monogram" aria-hidden="true">{{product.initial}}</span>
+              <div class="bz-gallery__stage-meta">
+                <strong class="bz-gallery__view-title">{{gallery_view.label}}</strong>
+                <span class="bz-gallery__sku">{{product.sku}}</span>
+                <span class="bz-muted">{{gallery_view.caption}}</span>
+              </div>
+            </div>
+            <div class="bz-gallery__thumbs" role="group" aria-label="نمای‌های محلی کالا">
+              <!-- سه نما: main=«تصویر اصلی» / packaging=«بسته‌بندی» / label=«برچسب»؛ فعال کلاس bz-gallery__thumb--active و aria-pressed=true -->
+              <button type="button" class="bz-gallery__thumb bz-gallery__thumb--active" aria-pressed="true" data-testid="gallery-thumb-main">
+                <span class="bz-gallery__thumb-badge" aria-hidden="true">{{product.initial}}</span>
+                <span>تصویر اصلی</span>
+              </button>
+              <button type="button" class="bz-gallery__thumb" aria-pressed="false" data-testid="gallery-thumb-packaging">
+                <span class="bz-gallery__thumb-badge bz-gallery__thumb-badge--packaging" aria-hidden="true">{{product.initial}}</span>
+                <span>بسته‌بندی</span>
+              </button>
+              <button type="button" class="bz-gallery__thumb" aria-pressed="false" data-testid="gallery-thumb-label">
+                <span class="bz-gallery__thumb-badge bz-gallery__thumb-badge--label" aria-hidden="true">{{product.initial}}</span>
+                <span>برچسب</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- مشخصات -->
+          <div class="bz-stack">
+            <p class="bz-muted">{{product.description}}</p>
+            <dl class="bz-detail-list">
+              <div class="bz-detail-row"><dt>شناسه کالا</dt><dd>{{product.id}}</dd></div>
+              <div class="bz-detail-row"><dt>کد انبار (SKU)</dt><dd>{{product.sku}}</dd></div>
+              <div class="bz-detail-row"><dt>دسته‌بندی</dt><dd>{{product.category}}</dd></div>
+              <div class="bz-detail-row"><dt>واحد عرضه</dt><dd>{{product.unit}}</dd></div>
+              <div class="bz-detail-row"><dt>قیمت واحد</dt><dd class="bz-price">{{product.price_formatted}}</dd></div>
+              <div class="bz-detail-row">
+                <dt>وضعیت موجودی</dt>
+                <dd><span class="zag-badge zag-badge--success" role="status">{{product.stock_fa}} عدد موجود</span></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="bz-actions">
+          <!-- برچسب دکمه افزودن چهارحالته است: «افزودن به سبد خرید» / «افزودن مجدد (در سبد: ن)» / «به سقف موجودی رسید» (غیرفعال) / «ناموجود» (غیرفعال) -->
+          <button type="button" class="zag-button zag-button--primary"><span class="zag-button__content">{{add_button_label}}</span></button>
+          <button type="button" class="zag-button zag-button--ghost"><span class="zag-button__content">افزودن به علاقه‌مندی‌ها</span></button>
+          <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">رفتن به سبد خرید</span></button>
+          <button type="button" class="zag-button zag-button--ghost"><span class="zag-button__content">بازگشت به کاتالوگ</span></button>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ورود به بازارین — بازارین</title>
+  <link rel="stylesheet" href="bazarin.css">
+  <script src="../js/anbaryar-theme-toggle.js" defer></script>
+</head>
+<body>
+<!-- مبدأ: htdocs/anbaryar/bazarin/login.php — سربرگ سند از bazarin_page_head() در lib/bazarin.php -->
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">ا</div>
+    <h1>انباریار</h1>
+    <p>بازارین — پرتال سفارش مشتری</p>
+  </div>
+
+  <!-- حالت شرطی: پایان نشست ماندگار (کوکی «مرا به خاطر بسپار» منقضی/باطل) — فقط وقتی خطای دیگری نیست -->
+  <div class="banner">نشست ذخیره‌شده شما تمام شده است — دوباره وارد شوید.</div>
+  <!-- حالت شرطی: خطا (رمز اشتباه، موبایل نامعتبر، توکن نامعتبر، قفل ۱۵ دقیقه‌ای throttle، یا فلش خطای ساخت نشست) -->
+  <div class="banner red">{{error_message}}</div>
+  <!-- حالت شرطی: رمز درست ولی کاربر داخلی است (مشتری نیست) -->
+  <div class="banner red">این پرتال فقط برای مشتریان (مغازه‌دارها) است.</div>
+
+  <div class="card" id="otp-login">
+    <!-- عنوان کارت در حالت کد پیامکی: «ورود با کد پیامکی»؛ در حالت رمز: «ورود به بازارین» -->
+    <h2>ورود به بازارین</h2>
+    <!-- سوییچ روش ورود — فقط وقتی ورود پیامکی (OTP) در تنظیمات فعال است؛ بدون JS و با GET کار می‌کند -->
+    <div class="login-switch" role="group" aria-label="روش ورود">
+      <a class="login-switch-item is-active" href="{{url_login}}?mode=password#otp-login" aria-current="true">رمز عبور</a>
+      <a class="login-switch-item" href="{{url_login}}?mode=otp#otp-login">کد پیامکی</a>
+    </div>
+
+    <!-- ===== فرم ۱ از ۳: ورود با رمز عبور (حالت پیش‌فرض) — در هر رندر فقط یکی از سه فرم دیده می‌شود ===== -->
+    <p class="muted">شماره موبایل ثبت‌شده و رمز عبور خود را بنویسید.</p>
+    <form method="POST" action="">
+      <input type="hidden" name="token" value="{{csrf_token}}">
+      <label for="mobile">شماره موبایل</label>
+      <input type="tel" id="mobile" name="mobile" value="{{mobile_shown}}" placeholder="مثلاً ۰۹۱۲۳۴۵۶۷۸۹" autocomplete="tel" required>
+      <label for="password">رمز عبور</label>
+      <div class="pass-field">
+        <input type="password" id="password" name="password" placeholder="رمز عبور" autocomplete="current-password" required>
+        <button type="button" class="pass-toggle" data-target="password" aria-controls="password" aria-pressed="false" aria-label="نمایش رمز عبور" hidden>
+          <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+        </button>
+      </div>
+      <label class="remember" for="remember"><input type="checkbox" id="remember" name="remember" value="1"> مرا به خاطر بسپار (۳۰ روز)</label>
+      <button type="submit" class="btn btn-block">ورود</button>
+    </form>
+
+    <!-- ===== فرم ۲ از ۳: درخواست کد پیامکی (حالت OTP، گام اول) ===== -->
+    <!-- بنر سبز پس از ارسال موفق کد: -->
+    <div class="banner green">{{otp_notice}}</div>
+    <p class="muted">کد یک‌بارمصرف به شماره ثبت‌شده شما پیامک می‌شود.</p>
+    <form method="POST" action="{{url_login}}?mode=otp">
+      <input type="hidden" name="token" value="{{csrf_token}}">
+      <label for="otp_mobile">شماره موبایل ثبت‌شده</label>
+      <input type="tel" id="otp_mobile" name="mobile" value="{{mobile_shown}}" required placeholder="مثلاً ۰۹۱۲۳۴۵۶۷۸۹" autocomplete="tel">
+      <button type="submit" name="auth_action" value="otp_request" class="btn btn-block">ارسال کد یک‌بارمصرف</button>
+    </form>
+    <p class="muted login-alt">از قبل کد دارید؟ <a href="{{url_login}}?mode=otp&amp;step=verify#otp-login">کد را دارم</a></p>
+
+    <!-- ===== فرم ۳ از ۳: تأیید کد پیامکی (حالت OTP، گام دوم — پس از ارسال کد یا با ?step=verify) ===== -->
+    <p class="muted">کد پیامکی ارسال‌شده را بنویسید.</p>
+    <form method="POST" action="{{url_login}}?mode=otp">
+      <input type="hidden" name="token" value="{{csrf_token}}">
+      <label for="otp_mobile_v">شماره موبایل</label>
+      <input type="tel" id="otp_mobile_v" name="mobile" value="{{mobile_shown}}" required placeholder="مثلاً ۰۹۱۲۳۴۵۶۷۸۹" autocomplete="tel">
+      <label for="otp_code">کد پیامکی</label>
+      <input type="text" id="otp_code" name="otp_code" inputmode="numeric" required placeholder="کد ارسال‌شده" autocomplete="one-time-code">
+      <button type="submit" name="auth_action" value="otp_verify" class="btn btn-block">ورود با کد پیامکی</button>
+      <p class="muted login-alt">کد را دریافت نکردید؟ <button type="submit" name="auth_action" value="otp_request" formnovalidate class="login-alt-btn">ارسال دوباره</button></p>
+    </form>
+  </div>
+
+  <p class="center muted" style="margin-top:16px;">امروز {{today_jalali}}</p>
+</div>
+<p class="muted" style="text-align:center;margin:16px 0;"><a href="public-catalog.php">مشاهده فهرست عمومی کالاها بدون ورود</a></p>
+<script>
+/* اسکریپت درون‌خطی عین سورس: دکمه نمایش/پنهان‌کردن رمز (بدون JS دکمه hidden می‌ماند و فرم کامل کار می‌کند) */
+(function () {
+  var buttons = document.querySelectorAll('.pass-toggle');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].hidden = false;
+    buttons[i].addEventListener('click', function () {
+      var field = document.getElementById(this.getAttribute('data-target'));
+      if (!field) { return; }
+      var reveal = field.type === 'password';
+      field.type = reveal ? 'text' : 'password';
+      this.setAttribute('aria-pressed', reveal ? 'true' : 'false');
+      this.setAttribute('aria-label', reveal ? 'پنهان‌کردن رمز عبور' : 'نمایش رمز عبور');
+    });
+  }
+})();
+</script>
+</body>
+</html>
+
+<!--
+════════════════════════════════════════════════════════════════════
+سند دوم همین بسته: صفحه «فقط مشتریان» (HTTP 403)
+مبدأ: bazarin_render_customer_only() در lib/bazarin.php (خط‌های ۷۶۴–۷۸۵)
+وقتی کاربر واردشده داخلی باشد (socid ندارد) روی همه صفحه‌های محافظت‌شده پرتال همین سند جدا رندر می‌شود.
+════════════════════════════════════════════════════════════════════
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بازارین — انباریار</title>
+  <link rel="stylesheet" href="bazarin.css">
+  <script src="../js/anbaryar-theme-toggle.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="logo">ا</div>
+  <h1>انباریار</h1><p>بازارین — پرتال سفارش مشتری</p></div>
+  <div class="banner red">این پرتال فقط برای مشتریان (مغازه‌دارها) است. برای ورود به پنل مدیریت، از صفحه اصلی دولیبار استفاده کنید.</div>
+  <div class="center" style="margin-top:16px;">
+  <a class="btn" href="{{url_panel}}">رفتن به پنل مدیریت</a>
+  <a class="btn secondary" href="{{url_login}}">ورود با حساب مشتری</a>
+  </div>
+</div>
+</body>
+</html>
+-->

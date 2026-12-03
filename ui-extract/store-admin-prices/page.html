@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت قیمت‌ها — فروشگاه اسکایدو</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v={{css_version}}">
+</head>
+<body class="checkout-page">
+<header class="checkout-header">
+  <a class="checkout-brand" href="index.php">اسکایدو — فروشگاه نرم‌افزار ایرانی</a>
+  <nav class="checkout-nav" aria-label="ناوبری فروشگاه">
+    <a href="index.php">خانه</a>
+    <a href="support.php">پشتیبانی</a>
+    <a href="faq.php">پرسش‌های متداول</a>
+  </nav>
+</header>
+<!-- store-admin-prices — مبدأ: admin-prices.php (شاخه store). قاب: page_head.
+     ورود با رمز مدیریت پشتیبانی (support_admin_password) + قفل IP (۵ تلاش در ۱۵ دقیقه).
+     حالت‌های «مدیریت غیرفعال» و «فرم ورود» در templateهای انتهای سند؛ سند اصلی: حالت واردشده. -->
+<!-- شرطی: فقط حالت تست -->
+<div class="test-banner">⚠ حالت تست — هیچ پرداخت واقعی انجام نمی‌شود و هیچ پول واقعی جابه‌جا نمی‌شود.</div>
+
+<main class="box checkout-page">
+<h1>مدیریت قیمت‌ها</h1>
+
+<div class="admin-topbar">
+  <div class="admin-topbar-links">
+    <a class="admin-nav-pill" href="support-admin.php">مدیریت تیکت‌های پشتیبانی</a>
+    <a class="admin-nav-pill" href="admin-stats.php">آمار بازدید و فروش</a>
+  </div>
+  <form method="post" action="admin-prices.php">
+    <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+    <input type="hidden" name="logout" value="1">
+    <button type="submit" class="link-button">خروج</button>
+  </form>
+</div>
+
+<!-- شرطی: پس از ذخیره موفق -->
+<p class="success" role="status">{{action_done}}</p>
+<!-- شرطی: خطای ذخیره -->
+<p class="error" role="alert">خطا: {{action_error}}</p>
+
+<p>قیمت‌ها فقط در <span dir="ltr">prices.yaml</span> زندگی می‌کنند (منبع واحد)؛ تغییر اینجا در همه صفحه‌ها — صفحه فروش، تسویه، لایسنس و ایمیل تحویل — می‌نشیند. هر مبلغ باید عدد صحیح مثبت و مضرب ۱۰٬۰۰۰ تومان باشد؛ در غیر این صورت هیچ تغییری ذخیره نمی‌شود.</p>
+
+<form method="post" action="admin-prices.php">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <input type="hidden" name="action" value="save">
+
+  <div class="admin-section-card">
+    <h2>ویرایش‌ها و محصول‌ها (پرداخت یک‌باره)</h2>
+    <!-- برای هر ویرایش prices.yaml یک فیلد (نمونه)؛ برچسب ممکن است پسوند «(فروخته نمی‌شود — نسخه ۲؛ قیمت قفل است تا تصمیم مدیر برای عرضه)» و/یا « — پشتیبانی سالانه: {{support_amount}}» داشته باشد و فیلد ویرایش‌های غیرقابل‌فروش disabled است -->
+    <label for="price-edition-{{edition_key}}">{{edition_name}}{{support_line}}</label>
+    <input id="price-edition-{{edition_key}}" name="price[edition:{{edition_key}}]" type="text" inputmode="numeric" dir="ltr" required value="{{price_toman_raw}}">
+    <!-- × {{editions_count}} فیلد -->
+  </div>
+
+  <div class="admin-section-card">
+    <h2>ارتقاها (مابه‌التفاوت دقیق)</h2>
+    <p class="muted">مبلغ ارتقا برابر مابه‌التفاوت دقیق قیمت ویرایش مقصد منهای ویرایش مبدأ است.</p>
+    <!-- برای هر ارتقا یک فیلد (نمونه): -->
+    <label for="price-upgrade-{{upgrade_key}}">ارتقا از {{from_edition_name}} به {{to_edition_name}}</label>
+    <input id="price-upgrade-{{upgrade_key}}" name="price[upgrade:{{upgrade_key}}]" type="text" inputmode="numeric" dir="ltr" required value="{{upgrade_toman_raw}}">
+    <!-- × {{upgrades_count}} فیلد -->
+  </div>
+
+  <div class="admin-section-card">
+    <h2>خدمت نصب</h2>
+    <label for="price-service-install">خدمت نصب روی هاست مشتری — مقطوع برای هر ویرایش</label>
+    <input id="price-service-install" name="price[service:install_service]" type="text" inputmode="numeric" dir="ltr" required value="{{install_service_toman_raw}}">
+  </div>
+
+  <p>نرخ پشتیبانی سالانه: <strong>{{support_rate_percent}}٪</strong> قیمت (فقط نمایش — تغییر نرخ از این صفحه انجام نمی‌شود).</p>
+  <p><button class="btn" type="submit">ذخیره قیمت‌ها</button></p>
+</form>
+
+<!-- شرطی: اگر لاگ تغییرها وجود داشته باشد — ۱۰ تغییر آخر از data/price-changes.log -->
+<div class="admin-section-card">
+  <h2>آخرین تغییرها</h2>
+  <ul class="admin-log-list">
+    <li><strong>{{change_date_jalali}}</strong> — {{change_summary}}</li>
+    <!-- × حداکثر ۱۰ ردیف -->
+  </ul>
+</div>
+</main>
+</body>
+</html>
+
+<!-- حالت: مدیریت هنوز فعال نشده (رمز در config جای‌نگه‌دار است) -->
+<template data-state="admin-disabled">
+<main class="box checkout-page"><h1>مدیریت قیمت‌ها</h1>
+<p><strong>مدیریت هنوز فعال نشده است.</strong></p>
+<p>رمز مدیریت پشتیبانی (support_admin_password) در config.php هنوز جای‌نگه‌دار است؛ رمز واقعی را بگذارید تا ورود باز شود.</p>
+</main>
+</template>
+
+<!-- حالت: فرم ورود مدیریت -->
+<template data-state="admin-login">
+<main class="box checkout-page"><h1>مدیریت قیمت‌ها</h1>
+<!-- شرطی: خطای ورود -->
+<p class="error" role="alert">{{login_error}}</p>
+<form method="post" action="admin-prices.php">
+  <input type="hidden" name="csrf_token" value="{{csrf_token}}">
+  <label for="admin_password">رمز مدیریت</label>
+  <input id="admin_password" name="password" type="password" required dir="ltr" autocomplete="current-password">
+  <p><button class="btn" type="submit">ورود</button></p>
+</form>
+</main>
+</template>

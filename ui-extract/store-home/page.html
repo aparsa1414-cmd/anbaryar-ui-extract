@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<!-- store-home — بازسازی ساختار از index.php + includes/header.php + includes/footer.php (شاخه store)
+     قاب: عمومی سایت. مقادیر پویا با {{...}} جای‌نگهدار شده‌اند؛ نقشه‌شان در SPEC.md است. -->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page_title}}</title>
+<meta name="description" content="{{page_description}}">
+<meta name="robots" content="index, follow">
+<!-- شرطی: اگر canonical ساخته شود (store_base_url معتبر)، این بلوک هم می‌آید:
+<link rel="canonical" href="{{canonical_url}}">
+<meta property="og:title" content="{{page_title}}">
+<meta property="og:description" content="{{page_description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{canonical_url}}">
+<meta property="og:locale" content="fa_IR"> -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{css_href}}">
+<!-- صفحه خانه JSON-LD ندارد؛ فقط صفحه‌های محصول ($product_ld) و FAQ ($faq_ld) و مقاله‌ها ($article_ld) در هدر اسکیما می‌گیرند. -->
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.php" aria-label="اسکایدو — صفحه اصلی">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="38" height="38" focusable="false">
+          <path d="M20 22a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H30l-7 6v-6h-3a6 6 0 0 1-6-6V22z" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="27" cy="28" r="2.8" fill="#ffffff"/>
+          <circle cx="35" cy="28" r="2.8" fill="#ff9f43"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">اسکایدو</span><br>
+        <span class="brand-sub">فروشگاه نرم‌افزار ایرانی — شرکت زاگرس</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="ناوبری اصلی">
+      <!-- آیتم فعال صفحه جاری کلاس active و aria-current="page" می‌گیرد (تابع nav_class در هدر)؛ این صفحه: خانه -->
+      <a href="index.php" class="active" aria-current="page">خانه</a>
+      <a href="skydo.php">اسکایدو</a>
+      <a href="anbarin.php">انبارین</a>
+      <a href="pakhshin.php">پخشین</a>
+      <a href="bazargan.php">بازرگان</a>
+      <a href="compare.php">مقایسه قیمت‌ها</a>
+      <a href="faq.php">پرسش‌های متداول</a>
+      <a href="install.php">راهنمای نصب</a>
+      <a href="contact.php">تماس با ما</a>
+      <a href="search.php">جست‌وجو</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="compare.php">مشاهده قیمت‌ها</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">شرکت زاگرس · پرداخت یک‌باره روی هاست خودتان</span>
+        <h1>نرم‌افزار انبارداری و چت آنلاین برای کسب‌وکار ایرانی</h1>
+        <p class="lead">شرکت زاگرس دو نرم‌افزار ایرانی عرضه می‌کند: <strong>انباریار</strong> برای انبار و فروش عمده‌فروش‌ها، و <strong>اسکایدو</strong> برای گفت‌وگوی زنده با مشتری‌های سایت شما. اسکایدو فارسی کامل با تاریخ شمسی است؛ انباریار هم در نسخه اول کاملاً فارسی و شمسی می‌شود — قیمت به تومان، روی هاست خودتان، بدون اجاره ماهانه.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="compare.php">مشاهده قیمت‌های انباریار</a>
+          <a class="btn btn-secondary btn-lg" href="skydo.php">اسکایدو — {{price_skydo}}</a>
+        </div>
+        <div class="hero-chips">
+          <span class="chip">پرداخت یک‌باره — بدون اشتراک ماهانه</span>
+          <span class="chip">نصب روی هاست اشتراکی خودتان</span>
+          <span class="chip">فارسی و تقویم شمسی — در حال بررسی</span>
+          <span class="chip">شبکه ملی — نیازمند راستی‌آزمایی</span>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="خلاصه شفاف دو محصول فروشگاه">
+        <div class="hero-panel-head">
+          <span class="hero-panel-title">دو محصول، قیمت شفاف</span>
+          <span class="hero-panel-tag">بدون اجاره ماهانه</span>
+        </div>
+        <div class="hero-products">
+          <div class="hero-product">
+            <div class="hero-product-top">
+              <div class="hero-product-name">
+                <span class="hero-product-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M21 12a8 8 0 0 1-8 8H7l-4 2 1.4-4.2A8 8 0 1 1 21 12z"/>
+                    <path d="M9 12h.01M13 12h.01M17 12h.01"/>
+                  </svg>
+                </span>
+                <span>اسکایدو — چت آنلاین</span>
+              </div>
+              <span class="status-pill status-pill--soon">فعلاً غیرقابل خرید</span>
+            </div>
+            <p class="hero-product-price">{{price_skydo}}</p>
+            <p class="hero-product-meta">پرداخت یک‌باره · ویجت فارسی و شمسی روی هاست شما</p>
+            <div class="hero-product-foot">
+              <a class="hero-product-secondary" href="skydo.php">معرفی کامل</a>
+            </div>
+          </div>
+
+          <div class="hero-product">
+            <div class="hero-product-top">
+              <div class="hero-product-name">
+                <span class="hero-product-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M3 9.5 12 4l9 5.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+                    <path d="M8 21v-7h8v7"/>
+                    <path d="M12 14v7"/>
+                  </svg>
+                </span>
+                <span>انباریار — انبارداری</span>
+              </div>
+              <span class="status-pill status-pill--soon">پس از تست نسخه اول</span>
+            </div>
+            <p class="hero-product-price">از {{price_anbarin}}</p>
+            <p class="hero-product-meta">انبارین · پخشین {{price_pakhshin}} · بازرگان {{price_bazargan}}</p>
+            <div class="hero-product-foot">
+              <a class="hero-product-link" href="compare.php">مقایسه ویرایش‌ها</a>
+              <a class="hero-product-secondary" href="anbarin.php">جزئیات انباریار</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-panel-note">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>پشتیبانی سالانه اختیاری ({{support_rate}}) · <a href="install-service.php">خدمت نصب {{install_service_price}}</a></span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head">
+      <h2>دو محصول، یک فروشگاه</h2>
+      <p>اسکایدو و انباریار دو محصول جدا زیر برند اسکایدو هستند و شرکت زاگرس مالک و عرضه‌کننده است. فروش فعلاً متوقف است.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card card-product">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M3 9.5 12 4l9 5.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+            <path d="M8 21v-7h8v7"/>
+            <path d="M12 14v7"/>
+          </svg>
+        </div>
+        <h3>انباریار — نرم‌افزار انبارداری عمده‌فروشی</h3>
+        <p>انبار، فروش نسیه، فاکتور و سفارش‌گیری از مغازه‌دارها در یک نرم‌افزار تحت وب. پرتال سفارش آنلاین بازارین (در نسخه ۱٫۱ می‌آید) را هم خواهد داشت؛ که آماده‌بودن آن هنوز تأیید نشده است. <strong>فروش انباریار فعال نیست و زمان عرضه هنوز تأیید نشده است — از {{price_anbarin}}، پرداخت یک‌باره.</strong></p>
+        <ul class="feature-list">
+          <li>انبار چندگانه، کالا و بارکد، شمارش موجودی</li>
+          <li>سقف اعتبار مشتری با مسدودسازی خودکار سفارش (در پخشین، در نسخه اول)</li>
+          <li>پرتال سفارش آنلاین B2B برای مغازه‌دارها (بازارین، در نسخه ۱٫۱)</li>
+        </ul>
+        <div class="card-product-foot">
+          <a class="btn btn-primary" href="anbarin.php">مشاهده ویرایش‌های انباریار</a>
+          <p class="muted mt-12">انبارین {{price_anbarin_number}} · پخشین {{price_pakhshin_number}} · بازرگان {{price_bazargan_number}} تومان — <a href="install-service.php">خدمت نصب {{install_service_price}}</a></p>
+        </div>
+      </div>
+      <div class="card card-product">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M21 12a8 8 0 0 1-8 8H7l-4 2 1.4-4.2A8 8 0 1 1 21 12z"/>
+            <path d="M9 12h.01M13 12h.01M17 12h.01"/>
+          </svg>
+        </div>
+        <h3>اسکایدو — چت آنلاین برای سایت</h3>
+        <p>گفت‌وگوی زنده با بازدیدکننده‌های سایت؛ ویجت فارسی با اعداد فارسی و تاریخ شمسی، کانال‌های بله و روبیکا و افزونه اتصال وردپرس (در ویرایش حرفه‌ای). <strong>فروش فعلاً متوقف است — قیمت اعلام‌شده {{price_skydo}} است.</strong></p>
+        <ul class="feature-list">
+          <li>چت زنده روی سایت، بدون اشتراک ماهانه</li>
+          <li>کانال‌های ایرانی بله و روبیکا (در ویرایش حرفه‌ای)</li>
+          <li>افزونه سبک اتصال به وردپرس (در ویرایش حرفه‌ای)</li>
+        </ul>
+        <div class="card-product-foot">
+          <p class="muted mt-12"><a href="skydo.php">اسکایدو چیست؟ — صفحه معرفی</a> · پشتیبانی سالانه اختیاری: {{support_skydo}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>نرم‌افزار انبارداری بدون اشتراک ماهانه</h2>
+      <p>بیشتر نرم‌افزارهای انبارداری ابری، هر ماه از شما اجاره می‌گیرند و داده‌تان روی سرور آن‌هاست. مدل برنامه‌ریزی‌شده انباریار پرداخت یک‌باره و نصب روی هاست خودتان است؛ فقط اگر پشتیبانی و به‌روزرسانی سالانه خواستید، {{support_rate}} قیمت ویرایش را می‌پردازید — آن هم اختیاری است.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <rect x="3" y="6" width="18" height="13" rx="2.5"/>
+            <path d="M3 10.5h18"/>
+            <path d="M7 15h4"/>
+          </svg>
+        </div>
+        <h3>مدل پرداخت یک‌باره</h3>
+        <p>بدون هزینه ماهانه و بدون تمدید اجباری. برای مقایسه: نسخه ابری سپیدار {{competitor_sepidar_cloud_monthly}} در ماه است؛ یعنی در یک سال {{competitor_sepidar_cloud_annual}} — چون فقط هزینه ۱۰ ماه پرداخت می‌شود (۲ ماه رایگان). <a href="compare.php">جدول مقایسه قیمت‌ها</a></p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <rect x="3" y="4" width="18" height="6" rx="1.5"/>
+            <rect x="3" y="14" width="18" height="6" rx="1.5"/>
+            <path d="M7 7h.01M7 17h.01"/>
+            <path d="M11 7h6M11 17h6"/>
+          </svg>
+        </div>
+        <h3>داده روی سرور خودتان</h3>
+        <p>نصب روی هاست خودتان و استفاده در شبکه ملی هدف طراحی است؛ عملکرد نهایی باید روی هاست واقعی راستی‌آزمایی شود.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="m8 8-4 4 4 4"/>
+            <path d="m16 8 4 4-4 4"/>
+            <path d="m13.5 5-3 14"/>
+          </svg>
+        </div>
+        <h3>همراه محصول، کد منبع را هم می‌گیرید</h3>
+        <p>انباریار بر پایه Dolibarr با مجوز GPL-3.0 ساخته شده است؛ پس خریدار کد منبع را هم دریافت می‌کند. ارزش ما در پشتیبانی، به‌روزرسانی و خدمات است، نه در قفل‌کردن نرم‌افزار.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head">
+      <h2>سه کاری که انباریار برای عمده‌فروش‌ها انجام می‌دهد</h2>
+      <p>عمده‌فروش‌ها از نرم‌افزارهای قدیمی به انباریار مهاجرت می‌کنند، چون این سه کار را برایشان انجام می‌دهد:</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M6 7h12l-1 12H7L6 7z"/>
+            <path d="M9 7V6a3 3 0 0 1 6 0v1"/>
+            <path d="m10 13 1.5 1.5L14.5 11"/>
+          </svg>
+        </div>
+        <h3>مشتری‌هات خودشان سفارش می‌دهند</h3>
+        <p>با <a href="bazarin.php">پرتال سفارش آنلاین بازارین</a> (در نسخه ۱٫۱)، مغازه‌دارها با نام کاربری خودشان وارد می‌شوند، فقط قیمت مخصوص خودشان را می‌بینند و مستقیم سفارش ثبت می‌کنند. دیگر تلفن و واتساپ برای سفارش نیست؛ شما فقط تأیید می‌کنید.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <h3>نسیه‌ات زیر کنترل است</h3>
+        <p>برای هر مشتری سقف اعتبار تعیین می‌کنید؛ در نسخه اول، اگر بدهی‌اش از سقف بگذرد، سیستم جلوی سفارش جدید را می‌گیرد تا تسویه کند و یادآوری سررسید را با پیامک می‌فرستد. <a href="pakhshin.php">در پخشین</a></p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <rect x="7" y="2.5" width="10" height="19" rx="2"/>
+            <path d="M11 18h2"/>
+            <path d="M10 6.5h4"/>
+          </svg>
+        </div>
+        <h3>از هرجا، با موبایل، انبارت را ببین</h3>
+        <p>تحت وب است؛ انباردار با موبایل در انبار کار می‌کند، مدیر در جاده سفارش تأیید می‌کند و حسابدار در دفتر فاکتور می‌زند — بدون نصب روی هر کامپیوتر.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>نرم‌افزار انبار عمده‌فروشی — برای چه کسی ساخته شده؟</h2>
+      <p>انباریار برای عمده‌فروش، بنکدار، پخش‌کننده و شرکت بازرگانی است؛ نه برای مغازه خرده‌فروش تنها. اگر مشتری‌های شما مغازه‌دارهایی هستند که نسیه می‌خرند و قیمت هر کدام با دیگری فرق می‌کند، این نرم‌افزار برای شماست.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-icon card-icon--sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+            <path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/>
+          </svg>
+        </div>
+        <h3>عمده‌فروش کوچک و بنکدار</h3>
+        <p>فقط انبار مرتب می‌خواهید: چند انبار، کالا و بارکد، ورود و خروج، شمارش موجودی و قیمت چندسطحی. <a href="anbarin.php">انبارین — {{price_anbarin}}</a></p>
+      </div>
+      <div class="card">
+        <div class="card-icon card-icon--sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M3 6h11v10H3z"/>
+            <path d="M14 9h4l3 3v4h-7V9z"/>
+            <circle cx="7.5" cy="17.5" r="2"/>
+            <circle cx="17.5" cy="17.5" r="2"/>
+          </svg>
+        </div>
+        <h3>عمده‌فروش متوسط — مشتری اصلی ما</h3>
+        <p>فاکتور، پیش‌فاکتور، سفارش خرید، سقف اعتبار با مسدودسازی و پیامک کمبود موجودی — در نسخه اول. <a href="pakhshin.php">پخشین — {{price_pakhshin}}</a></p>
+      </div>
+      <div class="card">
+        <div class="card-icon card-icon--sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9z"/>
+            <path d="M3 10 5 4h14l2 6"/>
+            <path d="M9 20v-6h6v6"/>
+          </svg>
+        </div>
+        <h3>شرکت بازرگانی با شبکه مغازه‌دارها</h3>
+        <p>همه پخشین، به‌علاوه پرتال سفارش آنلاین بازارین (در نسخه ۱٫۱) که مشتری‌ها خودشان سفارش می‌دهند. <a href="bazargan.php">بازرگان — {{price_bazargan}}</a></p>
+      </div>
+    </div>
+    <div class="shot-placeholder mt-24">
+      <strong>تصویر واقعی پنل — پس از آماده‌شدن نسخه اول جایگزین می‌شود</strong>
+      <span>اینجا تصویر واقعی پنل مدیریت انباریار قرار می‌گیرد؛ تا آن زمان هیچ تصویر ساختگی نمایش داده نمی‌شود.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head">
+      <h2>قیمت نرم‌افزار انبارداری — شفاف، یک‌باره</h2>
+      <p>نصب را خودتان با نصب یک‌کلیکه انجام می‌دهید، یا <a href="install-service.php">خدمت نصب ما ({{install_service_price}}، مقطوع)</a> را می‌گیرید. پشتیبانی و به‌روزرسانی سالانه اختیاری و برابر {{support_rate}} قیمت ویرایش است.</p>
+    </div>
+    <div class="grid grid-3 pricing">
+      <div class="card price-card">
+        <p class="price-name">انبارین</p>
+        <p class="price-amount">{{price_anbarin}}</p>
+        <p class="price-note">پرداخت یک‌باره + پشتیبانی سالانه اختیاری {{support_anbarin}}</p>
+        <ul class="feature-list">
+          <li>انبار چندگانه، کالا و بارکد</li>
+          <li>ورود، خروج و انتقال بین انبارها</li>
+          <li>شمارش موجودی (انبارگردانی)</li>
+          <li>قیمت چندسطحی و قیمت ویژه هر مشتری</li>
+          <li>سقف اعتبار مشتری (ثبت)</li>
+          <li class="no">مسدودسازی خودکار سفارش — در پخشین، در نسخه اول</li>
+        </ul>
+        <p class="upgrade-note">فروش انباریار فعال نیست و زمان عرضه هنوز تأیید نشده است.</p>
+        <p class="upgrade-note">ارتقا به پخشین: {{upgrade_anbarin_to_pakhshin}}</p>
+        <p class="center"><a href="anbarin.php">جزئیات انبارین</a></p>
+      </div>
+      <div class="card price-card featured">
+        <span class="price-badge">پیشنهاد ما</span>
+        <p class="price-name">پخشین</p>
+        <p class="price-amount">{{price_pakhshin}}</p>
+        <p class="price-note">پرداخت یک‌باره + پشتیبانی سالانه اختیاری {{support_pakhshin}}</p>
+        <ul class="feature-list">
+          <li>همه امکانات انبارین</li>
+          <li>فاکتور، پیش‌فاکتور و سفارش فروش</li>
+          <li>سقف اعتبار با مسدودسازی خودکار سفارش (در نسخه اول)</li>
+          <li>سفارش خرید و رسید کالا از تأمین‌کننده</li>
+          <li>پیامک کمبود موجودی (در نسخه اول)</li>
+          <li>قالب چاپی فارسی فاکتور و پیش‌فاکتور</li>
+        </ul>
+        <p class="upgrade-note">فروش انباریار فعال نیست و زمان عرضه هنوز تأیید نشده است.</p>
+        <p class="upgrade-note">ارتقا به بازرگان (افزودن بازارین): {{upgrade_pakhshin_to_bazargan}} — فروش بازرگان تا نسخه ۱٫۱ متوقف است.</p>
+        <p class="center"><a href="pakhshin.php">جزئیات پخشین</a></p>
+      </div>
+      <div class="card price-card">
+        <p class="price-name">بازرگان</p>
+        <p class="price-amount">{{price_bazargan}}</p>
+        <p class="price-note">پرداخت یک‌باره + پشتیبانی سالانه اختیاری {{support_bazargan}}</p>
+        <ul class="feature-list">
+          <li>همه امکانات پخشین</li>
+          <li>پرتال سفارش آنلاین بازارین (B2B) — در نسخه ۱٫۱</li>
+          <li>کاتالوگ با قیمت مخصوص هر مشتری</li>
+          <li>سبد خرید و پیگیری وضعیت سفارش</li>
+          <li>سفارش مجدد با یک ضربه</li>
+          <li>ورود مشتری با موبایل (OTP اختیاری)</li>
+        </ul>
+        <a class="btn btn-secondary btn-block" href="pakhshin.php">مشاهده پخشین</a>
+        <p class="upgrade-note">فروش بازرگان تا نسخه ۱٫۱ متوقف است — بازارین برای نسخه ۱٫۱ برنامه‌ریزی شده و زمان عرضه آن تأیید نشده است.</p>
+        <p class="upgrade-note">بازارین به‌تنهایی فروخته نمی‌شود؛ ارتقا از پخشین {{upgrade_pakhshin_to_bazargan}} است.</p>
+        <p class="center"><a href="bazargan.php">جزئیات بازرگان</a> · <a href="bazarin.php">بازارین چیست؟</a></p>
+      </div>
+    </div>
+    <p class="center mt-24"><a href="compare.php">مقایسه کامل قیمت انباریار با سپیدار، هلو، محک و پارمیس</a> · <a href="faq.php">پرسش‌های متداول</a> · <a href="install.php">راهنمای نصب</a> · <a href="skydo.php">اسکایدو — چت آنلاین</a></p>
+    <p class="center"><strong>بازگشت وجه نداریم — فروش نهایی است.</strong> <a href="refund.php">سیاست بازگشت وجه</a></p>
+
+    <!-- بلوک اجباری شفافیت مودیان — مبدأ: includes/modian-notice.php (متن مصوب، بدون تغییر) -->
+    <aside class="notice-modian" aria-label="نکته مهم درباره سامانه مودیان">
+      <h2><span class="notice-mark">!</span> پیش از خرید بدانید: سامانه مودیان</h2>
+      <p><strong>نسخه اول فاکتور رسمی سامانه مودیان ندارد؛ اتصال مودیان در نسخه دوم (حداکثر ۳ ماه بعد) می‌آید.</strong></p>
+      <p>نسخه اول برای عمده‌فروشانی مناسب است که پیش‌فاکتور و فاکتور غیررسمی صادر می‌کنند. اگر فاکتور رسمی مالیاتی برای شما اجباری است، پیش از خرید با ما مشورت کنید.</p>
+    </aside>
+    <p>زمان ذکرشده برای اتصال مودیان نیازمند تأیید است؛ پیش از تصمیم‌گیری از پشتیبانی استعلام کنید.</p>
+
+    <div class="callout callout--green">
+      <p><strong>فروش انباریار فعال نیست و زمان عرضه هنوز تأیید نشده است.</strong> پیش از فروش، نسخه اول روی حداقل دو هاست اشتراکی ایرانی واقعی و دو نسخه PHP تست می‌شود. نسخه نمایشی هم با داده فرضی «پخش مواد غذایی آذین» آماده می‌شود تا پیش از خرید ببینید محصول دقیقاً چه می‌کند.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">اسکایدو</p>
+        <p>فروشگاه نرم‌افزارهای ایرانی کسب‌وکار — عرضه‌کننده: شرکت زاگرس: <a href="skydo.php">اسکایدو</a> (چت آنلاین و ارتباط با مشتری) و <a href="index.php">انباریار</a> (نرم‌افزار انبارداری عمده‌فروشی). مدل اعلام‌شده پرداخت یک‌باره است؛ فروش فعلاً متوقف است.</p>
+        <p>نسخه اول فاکتور رسمی سامانه مودیان ندارد؛ اتصال مودیان در نسخه دوم (حداکثر ۳ ماه بعد) می‌آید. زمان ذکرشده نیازمند تأیید است؛ پیش از تصمیم‌گیری از پشتیبانی استعلام کنید. اسکایدو {{price_skydo}}، پرداخت یک‌باره.</p>
+      </div>
+      <div>
+        <h4>محصول‌ها</h4>
+        <ul>
+          <li><a href="skydo.php">اسکایدو — چت آنلاین — {{price_skydo}}</a></li>
+          <li><a href="anbarin.php">انبارین — {{price_anbarin}}</a></li>
+          <li><a href="pakhshin.php">پخشین — {{price_pakhshin}}</a></li>
+          <li><a href="bazargan.php">بازرگان — {{price_bazargan}}</a></li>
+          <li><a href="bazarin.php">بازارین — پرتال سفارش B2B</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>راهنما</h4>
+        <ul>
+          <li><a href="compare.php">مقایسه قیمت انباریار با سپیدار و هلو</a></li>
+          <li><a href="install.php">راهنمای نصب روی هاست اشتراکی</a></li>
+          <li><a href="install-service.php">خدمت نصب ({{install_service_price}}، مقطوع)</a></li>
+          <li><a href="activation.php">راهنمای فعال‌سازی پس از خرید</a></li>
+          <li><a href="faq.php">پرسش‌های متداول</a></li>
+          <li><a href="customer.php">حساب مشتری و خریدهای من</a></li>
+          <li><a href="support.php">پشتیبانی و ارسال تیکت</a></li>
+          <li><a href="refund.php">سیاست بازگشت وجه</a></li>
+          <li><a href="terms.php">شرایط خرید و حریم خصوصی</a></li>
+          <li><a href="blog/behtarin-narmafzar-anbardari.php">بهترین نرم‌افزار انبارداری برای عمده‌فروش</a></li>
+          <li><a href="blog/jaygozin-sepidar.php">جایگزین سپیدار برای عمده‌فروش</a></li>
+          <li><a href="blog/moghayeseh-sepidar-va-holo.php">مقایسه سپیدار، هلو و انباریار</a></li>
+          <li><a href="blog/anbargardani-ba-narmafzar.php">آموزش انبارگردانی با نرم‌افزار</a></li>
+          <li><a href="blog/nasb-chat-online-rooye-site.php">نصب چت آنلاین روی سایت</a></li>
+          <li><a href="blog/moghayeseh-raychat-va-goftino.php">مقایسه رایچت، گفتینو و اسکایدو</a></li>
+          <li><a href="customer-addresses.php">نشانی‌های من</a></li>
+          <li><a href="index.php">صفحه اصلی</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تماس با ما</h4>
+        <ul>
+          <li>اطلاعات تماس و ساعات پاسخ‌گویی هنوز اعلام نشده‌اند.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <p>قیمت‌های انباریار به تومان و پرداخت یک‌باره است. جزئیات نصب در <a href="install.php">راهنمای نصب</a> توضیح داده شده است. جزئیات پشتیبانی هنگام عرضه اعلام می‌شود. اسکایدو {{price_skydo}}، پرداخت یک‌باره؛ پشتیبانی سالانه اختیاری آن {{support_skydo}} است. قیمت رقبا در صفحه مقایسه از منابع رسمی در آذر ۱۴۰۵ برداشته شده و ممکن است تغییر کرده باشد؛ پیش از تصمیم نهایی، پیش‌فاکتور روز را بگیرید.</p>
+      <p>© {{current_jalali_year}} اسکایدو — عرضه‌کننده: شرکت زاگرس. همه حقوق محفوظ است.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

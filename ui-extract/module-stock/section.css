@@ -1,0 +1,490 @@
+/* ============================================================================
+   بسته استخراج UI بخش «انبار» ماژول انباریار — module-stock / section.css
+   ----------------------------------------------------------------------------
+   گزیده مبدأدار از سبک‌های ۶ صفحه انبار (شاخه p1/installer، سرشاخه 07fd7fed).
+   هر بلوک سربرگ مبدأ دارد: فایل + بازه خط یا تابع سازنده.
+   ترتیب بلوک‌ها:
+     ۱) سبک مشترک anbaryar_credit_styles() — credit/_credit_head.php
+     ۲) CSS شبکه لیبل anbaryar_labels_css() — stock/labels.php
+     ۳) سبک‌های درون‌خطی سند چاپ لیبل — stock/labels.php (mode=print)
+     ۴) گزیده css/anbaryar-shell.css: صفحه تاریخچه (stocklog)
+     ۵) گزیده css/anbaryar-shell.css: فرم شمارش (count)
+     ۶) گزیده css/anbaryar-shell.css: صفحه‌های انبار (page-anbaryar-stock*)
+   توکن‌های تم (روشن خط‌های ۹–۱۰۲ و دارک ۱۰۳–۱۸۳ پوسته) در بسته پایلوت
+   داشبورد آمده‌اند و اینجا تکرار نشده‌اند؛ صفحه backorder.php از
+   anbaryar_credit_styles() استفاده نمی‌کند و کلاس‌های anbaryar-stock-*
+   آن در هیچ فایل CSS پروژه تعریفی ندارند (در SPEC ثبت شده است).
+   ============================================================================ */
+
+/* --------------------------------------------------------------------------
+   بلوک ۱ — سبک مشترک صفحه‌های اعتبار و انبار
+   مبدأ: credit/_credit_head.php، تابع anbaryar_credit_styles()
+   (رشته‌های الحاقی تابع عیناً بازسازی شده‌اند؛ در اجرا داخل <style> چاپ می‌شود
+   و پیش از آن anbaryar_theme_print_styles() توکن‌های تم را تزریق می‌کند)
+   مصرف‌کننده‌ها در این بسته: history، low-stock، count، transfer، labels
+   -------------------------------------------------------------------------- */
+<style>.anbaryar-credit-nav{display:flex;gap:8px;margin:12px 0 20px;flex-wrap:wrap}.anbaryar-credit-navlink{padding:0.6rem 1.25rem;border-radius:var(--anbaryar-radius,0.375rem);text-decoration:none;font-weight:500;background:var(--anbaryar-card-bg,#fff);color:var(--colortextlink,#5a50c4);border:1px solid var(--anbaryar-border,#dbdade);min-height:44px;display:inline-flex;align-items:center;box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease}.anbaryar-credit-navlink:hover{background:var(--anbaryar-primary-soft,#f4f3fe);border-color:var(--anbaryar-primary-border,#c7c2f9)}.anbaryar-credit-navlink.active{background:var(--anbaryar-primary-dark,#685dd8);color:var(--anb-btn-text,#fff);border-color:var(--anbaryar-primary-dark,#685dd8);box-shadow:var(--anb-menu-active-shadow,0 2px 6px rgba(115,103,240,0.48))}.anbaryar-credit-navlink:focus-visible,.anbaryar-btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--anbaryar-primary,#7367f0);outline-offset:2px}.anbaryar-card{background:var(--anbaryar-card-bg,#fff);color:var(--anbaryar-text,#6f6b7d);border:1px solid var(--anbaryar-border-soft,#ebe9f1);border-radius:var(--anbaryar-radius-lg,0.5rem);box-shadow:var(--anbaryar-shadow,0 0.25rem 1.125rem rgba(75,70,92,0.1));padding:1.5rem;margin-bottom:1.5rem}.anbaryar-card-soft{background:var(--anbaryar-primary-soft,#f4f3fe);border-color:var(--anbaryar-primary-border,#c7c2f9);color:var(--anbaryar-text-strong,#4b465c)}.anbaryar-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0.6rem 1.25rem;border-radius:var(--anbaryar-radius,0.375rem);font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;font-size:0.9375rem;box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3));transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease}a.anbaryar-btn-primary,button.anbaryar-btn-primary{background:var(--anbaryar-primary-dark,#685dd8);color:var(--anb-btn-text,#fff);border-color:var(--anbaryar-primary-dark,#685dd8)}a.anbaryar-btn-primary:hover,button.anbaryar-btn-primary:hover{background:var(--anb-btn-hover,#5a50c4);border-color:var(--anb-btn-hover,#5a50c4);color:var(--anb-btn-text,#fff)}.anbaryar-btn-secondary{background:var(--anbaryar-card-bg,#fff);color:var(--colortextlink,#5a50c4);border-color:var(--anbaryar-border,#dbdade)}.anbaryar-btn-secondary:hover{background:var(--anbaryar-primary-soft,#f4f3fe);border-color:var(--anbaryar-primary-border,#c7c2f9)}.anbaryar-btn-danger{background:var(--anbaryar-danger-aa,#c62828);color:#fff;border-color:var(--anbaryar-danger-aa,#c62828)}.anbaryar-btn[disabled]{background:var(--anbaryar-surface-subtle,#e2e1e6);color:var(--anbaryar-text-muted,#6f6b7d);cursor:not-allowed;border-color:var(--anbaryar-border,#dbdade);box-shadow:none}.anbaryar-banner{border-radius:var(--anbaryar-radius,0.375rem);padding:0.75rem 1rem;margin-bottom:16px;font-weight:500;line-height:1.8}.anbaryar-banner-danger{background:var(--anbaryar-danger-bg,#fbdddd);color:var(--anbaryar-danger-text,#5e2222);border:1px solid var(--anbaryar-danger-border,#f7bbbb)}.anbaryar-banner-warn{background:var(--anbaryar-warning-bg,#ffecd9);color:var(--anbaryar-warning-text,#66401b);border:1px solid var(--anbaryar-warning-border,#ffd9b4)}.anbaryar-banner-ok{background:var(--anbaryar-success-bg,#d4f4e2);color:var(--anbaryar-success-text,#10502c);border:1px solid var(--anbaryar-success-border,#a9e9c5)}.anbaryar-banner-info{background:var(--anbaryar-info-bg,#ccf5fa);color:var(--anbaryar-info-text,#00535d);border:1px solid var(--anbaryar-info-border,#99ecf6)}.anbaryar-banner a:link,.anbaryar-banner a:visited,.anbaryar-banner a:hover,.anbaryar-banner a:active{color:inherit;text-decoration:underline;display:inline-block;padding:1px 0}.anbaryar-pctbar{height:0.75rem;border-radius:3.125rem;background:var(--anbaryar-surface-subtle,#f1f0f2);overflow:hidden;margin:8px 0 4px}.anbaryar-pctbar>div{height:100%;border-radius:3.125rem}.anbaryar-kpi-big{font-size:1.5rem;font-weight:700;line-height:1.4;color:var(--anbaryar-text-strong,#5d596c);font-variant-numeric:tabular-nums}.anbaryar-muted{color:var(--anbaryar-text-muted,#6f6b7d);font-size:0.8125rem}.anbaryar-table{width:100%;border-collapse:collapse;background:var(--anbaryar-card-bg,#fff);color:var(--anbaryar-text,#6f6b7d);font-variant-numeric:tabular-nums}.anbaryar-table th{font-size:0.8125rem;color:var(--anbaryar-text-strong,#5d596c);background:var(--anbaryar-surface-subtle,#f3f2f7);font-weight:700;text-align:right;padding:0.65rem 1rem;border-bottom:1px solid var(--anbaryar-border,#dbdade)}.anbaryar-table td{padding:0.65rem 1rem;border-bottom:1px solid var(--anbaryar-border-soft,#ebe9f1);vertical-align:middle;color:var(--anbaryar-text,#6f6b7d)}.anbaryar-table tr:hover td{background:var(--colorbacklinepairhover,rgba(115,103,240,0.06))}.anbaryar-pill{display:inline-block;padding:0.38em 0.85em;border-radius:0.25rem;font-size:0.75rem;font-weight:600;border:1px solid transparent}.anbaryar-pill-ok{background:var(--anbaryar-success-bg,#dff7e9);color:var(--anbaryar-success-text,#10502c);border-color:var(--anbaryar-success-border,#a9e9c5)}.anbaryar-pill-warn{background:var(--anbaryar-warning-bg,#fff1e3);color:var(--anbaryar-warning-text,#66401b);border-color:var(--anbaryar-warning-border,#ffd9b4)}.anbaryar-pill-bad{background:var(--anbaryar-danger-bg,#fce5e6);color:var(--anbaryar-danger-text,#5e2222);border-color:var(--anbaryar-danger-border,#f7bbbb)}.anbaryar-pill-info{background:var(--anbaryar-info-bg,#d9f8fc);color:var(--anbaryar-info-text,#00535d);border-color:var(--anbaryar-info-border,#99ecf6)}.anbaryar-input{border:1px solid var(--anbaryar-border,#dbdade);border-radius:var(--anbaryar-radius,0.375rem);padding:0.422rem 0.875rem;font-size:16px;min-height:44px;width:100%;box-sizing:border-box;color:var(--anbaryar-text-strong,#4b465c);background:var(--anbaryar-input-bg,#fff)}.anbaryar-input:focus{outline:none;border-color:var(--anbaryar-primary,#7367f0);box-shadow:0 0 0 3px var(--anbaryar-primary-light,rgba(115,103,240,0.18))}.anbaryar-customer-picker-form{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.anbaryar-customer-picker{position:relative;flex:1 1 240px;min-width:0}.anbaryar-customer-search-wrap{position:relative;width:100%;min-width:0}.anbaryar-customer-search{direction:rtl;text-align:right}.anbaryar-customer-options{position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:30;max-height:min(16rem,45vh);overflow-y:auto;margin:0;padding:4px;list-style:none;background:var(--anbaryar-card-bg,#fff);color:var(--anbaryar-text-secondary,#5d596c);border:1px solid var(--anbaryar-border,#dbdade);border-radius:var(--anbaryar-radius,0.375rem);box-shadow:var(--anbaryar-shadow,0 0.25rem 1.125rem rgba(75,70,92,0.1))}.anbaryar-customer-option{min-height:44px;display:flex;align-items:center;padding:0.55rem 0.75rem;border-radius:var(--anbaryar-radius-sm,0.25rem);cursor:pointer;overflow-wrap:anywhere}.anbaryar-customer-option-clear{margin-bottom:4px;border-bottom:1px solid var(--anbaryar-border,#dbdade);border-radius:0;color:var(--anbaryar-text-muted,#6f6b7d)}.anbaryar-customer-option[aria-selected="true"],.anbaryar-customer-option:hover{background:var(--anbaryar-primary-soft,#f4f3fe);color:var(--anbaryar-text-strong,#4b465c)}.anbaryar-customer-option-empty{padding:0.65rem 0.75rem;color:var(--anbaryar-text-muted,#6f6b7d)}.anbaryar-customer-search-status{min-height:1.35em;margin-top:4px;color:var(--anbaryar-text-muted,#6f6b7d);font-size:0.8125rem}.anbaryar-customer-picker.has-search-enhancement select[hidden]{display:none!important}.anbaryar-label{display:block;font-weight:600;margin-bottom:6px;font-size:0.875rem;color:var(--anbaryar-text-strong,#5d596c)}.anbaryar-sticky-cta{position:sticky;bottom:0;background:var(--anbaryar-card-bg,#fff);padding:12px 0;border-top:1px solid var(--anbaryar-border,#dbdade);display:flex;gap:8px;flex-wrap:wrap;z-index:10}@media (max-width:768px){.anbaryar-cards-table thead{display:none}.anbaryar-cards-table,.anbaryar-cards-table tbody,.anbaryar-cards-table tr,.anbaryar-cards-table td{display:block;width:100%;box-sizing:border-box}.anbaryar-cards-table tr{background:var(--anbaryar-card-bg,#fff);border:1px solid var(--anbaryar-border,#dbdade);border-radius:var(--anbaryar-radius,0.375rem);margin-bottom:12px;padding:8px 12px;box-shadow:var(--anbaryar-shadow-xs,0 0.125rem 0.25rem rgba(165,163,174,0.3))}.anbaryar-cards-table tr:hover td{background:transparent}.anbaryar-cards-table td{border-bottom:1px solid var(--anbaryar-border-soft,#ebe9f1);display:flex;justify-content:space-between;gap:12px;padding:8px 0;overflow-wrap:anywhere}.anbaryar-cards-table td:last-child{border-bottom:none}.anbaryar-cards-table td::before{content:attr(data-label);font-weight:700;color:var(--anbaryar-text-muted,#6f6b7d);font-size:13px;flex-shrink:0}.anbaryar-cards-table td.anbaryar-actions-cell{justify-content:flex-start}.anbaryar-cards-table td.anbaryar-actions-cell::before{display:none}}@media print{#id-top,#id-left,#id-footer,.anbaryar-credit-nav,.anbaryar-btn,button,.anbaryar-sticky-cta,.anbaryar-noprint{display:none!important}#id-right{margin:0!important;padding:0!important;width:auto!important;float:none!important}.anbaryar-card{box-shadow:none!important;border:1px solid #dbdade;background:#fff!important;color:#111!important}}
+
+/* --------------------------------------------------------------------------
+   بلوک ۲ — CSS مشترک شبکه لیبل (پیش‌نمایش داخل پوسته + سند چاپ مستقل)
+   مبدأ: stock/labels.php، تابع anbaryar_labels_css()
+   -------------------------------------------------------------------------- */
+.anb-labels-grid{display:flex;flex-wrap:wrap;gap:2mm}.anb-label{box-sizing:border-box;border:1px solid #dbdade;border-radius:1mm;background:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5mm 2mm;page-break-inside:avoid;break-inside:avoid}.anb-label-name{font-weight:700;color:#5d596c;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.anb-label-price{font-weight:700;color:#7367f0}.anb-label img{max-width:92%;object-fit:contain}.anb-label-code{direction:ltr;font-family:monospace;letter-spacing:1px;color:#333}.anb-label-meta{color:#6f6b7d}.anb-label.s50x30{padding:1mm 1.5mm}.anb-label.s50x30 .anb-label-name{font-size:10.5px;line-height:1.3}.anb-label.s50x30 .anb-label-price{font-size:12px}.anb-label.s50x30 img{height:10mm}.anb-label.s50x30 .anb-label-code{font-size:8.5px}.anb-label.s50x30 .anb-label-meta{font-size:8.5px}.anb-label.s80x50 .anb-label-name{font-size:14px}.anb-label.s80x50 .anb-label-price{font-size:16px}.anb-label.s80x50 img{height:17mm}.anb-label.s80x50 .anb-label-code{font-size:11px}.anb-label.s80x50 .anb-label-meta{font-size:10.5px}
+
+/* --------------------------------------------------------------------------
+   بلوک ۳ — سبک‌های درون‌خطی سند چاپ لیبل (mode=print)
+   مبدأ: stock/labels.php، بخش «نمای چاپ» (رشته‌های <style> همان بخش؛
+   قواعد @page بر اساس layout در اجرا یکی از دو حالت را می‌گیرد)
+   -------------------------------------------------------------------------- */
+body{font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif;margin:0;background:#fff}
+/* layout=a4: */ @page{size:A4;margin:8mm}
+/* layout=single: @page{size:{{size_w}}mm {{size_h}}mm;margin:0}
+   .anb-label{border:none;border-radius:0;page-break-after:always}
+   .anb-label.last{page-break-after:auto} */
+.anb-print-actions{padding:12px}
+.anb-print-notice{margin:0 12px 12px;padding:10px 12px;border-radius:6px;font-size:14px;line-height:1.7}
+.anb-print-warn{background:#ffecd9;color:#66401b;border:1px solid #ffd9b4}
+.anb-print-danger{background:#fbdddd;color:#5e2222;border:1px solid #f7bbbb}
+@media print{.anb-print-actions,.anbaryar-noprint{display:none!important}}
+
+/* --------------------------------------------------------------------------
+   بلوک ۴ — صفحه تاریخچه موجودی
+   مبدأ: css/anbaryar-shell.css خط‌های ۱۱۰۵–۱۱۳۵ (بخش «۹-ب. تاریخچه انبار»، body.page-anbaryar-stocklog)
+   -------------------------------------------------------------------------- */
+/* ---------- ۹-ب. تاریخچه انبار (stock/history.php — وصله ۱٫۱، روشن و تیره) ---------- */
+body.page-anbaryar-stocklog h2 {
+    color: var(--anbaryar-text-strong);
+    font-weight: 700;
+}
+
+body.page-anbaryar-stocklog .anbaryar-card[style*="#f0f9ff"] {
+    background: var(--anbaryar-primary-light) !important;
+    border-color: var(--anbaryar-primary-border) !important;
+    color: var(--anbaryar-text-strong) !important;
+}
+
+/* مقدار تغییر موجودی: توکن‌های emphasis ویکسی با کنتراست AA در هر دو تم روشن و تیره */
+body.page-anbaryar-stocklog #anbaryar-stocklog-table tbody td span[style*="#15803d"] {
+    color: var(--anbaryar-success-text) !important;
+}
+
+body.page-anbaryar-stocklog #anbaryar-stocklog-table tbody td span[style*="#b91c1c"] {
+    color: var(--anbaryar-danger-text) !important;
+}
+
+/* راه‌راه و هاور دسکتاپ با توکن‌های تم (زیر ۷۶۹px جدول کارت می‌شود) */
+@media (min-width: 769px) {
+    body.page-anbaryar-stocklog #anbaryar-stocklog-table > tbody > tr:nth-child(even) > td {
+        background: var(--colorbacklinepair1) !important;
+    }
+
+    body.page-anbaryar-stocklog #anbaryar-stocklog-table > tbody > tr:hover > td {
+        background: var(--colorbacklinepairhover) !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   بلوک ۵ — فرم انبارگردانی/شمارش (ساختار فرم، file-picker و فیلد CSV؛ روشن، دارک و موبایل)
+   مبدأ: css/anbaryar-shell.css خط‌های ۲۶۸۰–۲۸۹۰ (.anbaryar-count-* و .anbaryar-file-*)
+   -------------------------------------------------------------------------- */
+/* ساختار و سلسله‌مراتب تمیز فرم شمارش انبار */
+.anbaryar-count-form,
+form[action*="count.php"] {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    max-width: 100%;
+}
+
+.anbaryar-count-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.anbaryar-count-form label,
+.anbaryar-count-form .anbaryar-label,
+form[action*="count.php"] .anbaryar-label {
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--anbaryar-text-strong, #4b465c);
+    margin-bottom: 0.35rem;
+}
+
+/* اصلاح تراز و ظاهر select در RTL */
+.anbaryar-count-form select,
+form[action*="count.php"] select,
+.anbaryar-card select.anbaryar-input {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.875rem 0.5rem 2.25rem;
+    border: 1px solid var(--anbaryar-border, #dbdade);
+    border-radius: var(--anbaryar-radius, 0.375rem);
+    background-color: var(--anbaryar-card-bg, #ffffff);
+    color: var(--anbaryar-text-strong, #4b465c);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    box-sizing: border-box;
+    transition: border-color var(--anbaryar-transition, 150ms ease), box-shadow var(--anbaryar-transition, 150ms ease);
+}
+
+.anbaryar-count-form select:focus,
+form[action*="count.php"] select:focus,
+.anbaryar-card select.anbaryar-input:focus {
+    outline: none;
+    border-color: var(--anbaryar-primary, #7367f0);
+    box-shadow: 0 0 0 3px rgba(115, 103, 240, 0.14);
+}
+
+/* استایل مینیمال ورودی فایل — پوشش هر دو حالت بومی و برچسب فارسی سفارشی */
+.anbaryar-card input[type="file"],
+form[action*="count.php"] input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--anbaryar-border, #dbdade);
+    border-radius: var(--anbaryar-radius, 0.375rem);
+    background-color: var(--anbaryar-card-bg, #ffffff);
+    color: var(--anbaryar-text, #6f6b7d);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.875rem;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.anbaryar-card input[type="file"]::file-selector-button,
+form[action*="count.php"] input[type="file"]::file-selector-button {
+    font-family: 'Vazirmatn', sans-serif;
+    font-weight: 500;
+    font-size: 0.875rem;
+    min-height: 34px;
+    padding: 0.35rem 0.9rem;
+    margin-inline-end: 0.75rem;
+    border: 1px solid var(--anbaryar-primary-border, #c7c2f9);
+    border-radius: var(--anbaryar-radius-sm, 0.25rem);
+    background-color: var(--anbaryar-primary-light, #eae8fd);
+    color: var(--anbaryar-primary-deep, #2e2960);
+    cursor: pointer;
+    transition: background-color var(--anbaryar-transition, 150ms ease);
+}
+
+.anbaryar-card input[type="file"]::file-selector-button:hover,
+form[action*="count.php"] input[type="file"]::file-selector-button:hover {
+    background-color: var(--anbaryar-primary-soft, #f4f3fe);
+}
+
+/* ویجت برچسب فارسی فایل (جایگزین متن انگلیسی Choose File / No file chosen) */
+.anbaryar-file-picker {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    min-height: 44px;
+    padding: 0.375rem 0.5rem;
+    border: 1px solid var(--anbaryar-border, #dbdade);
+    border-radius: var(--anbaryar-radius, 0.375rem);
+    background-color: var(--anbaryar-card-bg, #ffffff);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+}
+
+.anbaryar-file-picker:focus-within {
+    border-color: var(--anbaryar-primary, #7367f0);
+    box-shadow: 0 0 0 3px rgba(115, 103, 240, 0.14);
+}
+
+.anbaryar-file-input-sr {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.anbaryar-file-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0.375rem 0.9rem;
+    border-radius: var(--anbaryar-radius-sm, 0.25rem);
+    border: 1px solid var(--anbaryar-primary-border, #c7c2f9);
+    background-color: var(--anbaryar-primary-light, #eae8fd);
+    color: var(--anbaryar-primary-deep, #2e2960);
+    font-weight: 500;
+    font-size: 0.875rem;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.anbaryar-file-trigger:hover {
+    background-color: var(--anbaryar-primary-soft, #f4f3fe);
+}
+
+.anbaryar-file-name {
+    font-size: 0.875rem;
+    color: var(--anbaryar-text-muted, #6f6b7d);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+    flex: 1 1 140px;
+}
+
+/* خوانایی کد کالا و تعداد در textarea ورود CSV */
+.anbaryar-count-csv,
+form[action*="count.php"] textarea {
+    direction: ltr;
+    text-align: left;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Vazirmatn', monospace;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+/* حالت تاریک فرم شمارش انبار */
+html[data-anbaryar-theme="dark"] .anbaryar-count-form label,
+html[data-anbaryar-theme="dark"] .anbaryar-count-form .anbaryar-label,
+html[data-anbaryar-theme="dark"] form[action*="count.php"] .anbaryar-label {
+    color: var(--anbaryar-text-strong, #ffffff);
+}
+
+html[data-anbaryar-theme="dark"] .anbaryar-count-form select,
+html[data-anbaryar-theme="dark"] form[action*="count.php"] select,
+html[data-anbaryar-theme="dark"] .anbaryar-card select.anbaryar-input,
+html[data-anbaryar-theme="dark"] .anbaryar-card input[type="file"],
+html[data-anbaryar-theme="dark"] form[action*="count.php"] input[type="file"],
+html[data-anbaryar-theme="dark"] .anbaryar-file-picker {
+    background-color: var(--anbaryar-input-bg, #2b2b37);
+    border-color: var(--anbaryar-border, rgba(255, 255, 255, 0.14));
+    color: var(--anbaryar-text-strong, #ffffff);
+}
+
+html[data-anbaryar-theme="dark"] .anbaryar-card input[type="file"]::file-selector-button,
+html[data-anbaryar-theme="dark"] form[action*="count.php"] input[type="file"]::file-selector-button,
+html[data-anbaryar-theme="dark"] .anbaryar-file-trigger {
+    background-color: var(--anbaryar-surface-subtle, #414150);
+    border-color: var(--anbaryar-border, rgba(255, 255, 255, 0.14));
+    color: var(--anbaryar-text-strong, #ffffff);
+}
+
+html[data-anbaryar-theme="dark"] .anbaryar-file-name {
+    color: var(--anbaryar-text-muted, #c9c9d1);
+}
+
+@media (max-width: 480px) {
+    .anbaryar-count-form select,
+    form[action*="count.php"] select,
+    .anbaryar-card select.anbaryar-input {
+        font-size: 16px;
+    }
+    .anbaryar-count-form .anbaryar-btn-primary,
+    form[action*="count.php"] .anbaryar-btn-primary {
+        width: 100%;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   بلوک ۶ — صفحه‌های نمای انبار (low-stock/history/labels): تیتر، جدول کارتی، سلول اقدام، دارک کامل و موبایل ۳۹۰px
+   مبدأ: css/anbaryar-shell.css خط‌های ۴۵۸۶–۴۷۷۰ (زیربخش‌های ۳، ۴ و ۵؛ body.page-anbaryar-low-stock و body[class*="page-anbaryar-stock"])
+   -------------------------------------------------------------------------- */
+/* ۳) صفحات نمای انبار ماژول انباریار (low-stock.php، history.php، labels.php) */
+body.page-anbaryar-low-stock h2,
+body[class*="page-anbaryar-stock"] h2 {
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    color: var(--anbaryar-text-strong, #4b465c);
+    margin: 0 0 0.5rem !important;
+    line-height: 1.45;
+}
+
+body.page-anbaryar-low-stock .anbaryar-table.anbaryar-cards-table,
+body[class*="page-anbaryar-stock"] .anbaryar-table.anbaryar-cards-table {
+    background: var(--anbaryar-card-bg, #ffffff);
+    border: 1px solid var(--anbaryar-border, #dbdade);
+    border-radius: var(--anbaryar-radius-lg, 0.5rem);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(75, 70, 92, 0.04);
+}
+
+body.page-anbaryar-low-stock .anbaryar-table thead th,
+body[class*="page-anbaryar-stock"] .anbaryar-table thead th {
+    background: var(--anbaryar-surface-subtle, #f8f7fa);
+    color: var(--anbaryar-text-muted, #6f6b7d);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--anbaryar-border, #dbdade);
+}
+
+body.page-anbaryar-low-stock .anbaryar-table tbody td,
+body[class*="page-anbaryar-stock"] .anbaryar-table tbody td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--anbaryar-border, #dbdade);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+}
+
+body.page-anbaryar-low-stock .anbaryar-table tbody tr:last-child td,
+body[class*="page-anbaryar-stock"] .anbaryar-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+body.page-anbaryar-low-stock .anbaryar-actions-cell,
+body[class*="page-anbaryar-stock"] .anbaryar-actions-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+body.page-anbaryar-low-stock .anbaryar-actions-cell .anbaryar-btn,
+body[class*="page-anbaryar-stock"] .anbaryar-actions-cell .anbaryar-btn {
+    min-height: 38px;
+    padding: 0.375rem 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    box-shadow: none;
+    border-color: var(--anbaryar-border, #dbdade);
+    color: var(--anbaryar-text-strong, #4b465c);
+    background: var(--anbaryar-card-bg, #ffffff);
+}
+
+body.page-anbaryar-low-stock .anbaryar-actions-cell .anbaryar-btn:hover,
+body[class*="page-anbaryar-stock"] .anbaryar-actions-cell .anbaryar-btn:hover {
+    border-color: var(--anbaryar-primary-border, #c7c2f9);
+    background: var(--anbaryar-surface-subtle, #f8f7fa);
+    color: var(--anbaryar-primary-dark, #685dd8);
+}
+
+/* ۴) حالت تاریک کامل (فقط با html[data-anbaryar-theme="dark"]) */
+html[data-anbaryar-theme="dark"] table.table-fiche-title {
+    border-bottom-color: var(--anbaryar-border-soft, rgba(255, 255, 255, 0.06));
+}
+
+html[data-anbaryar-theme="dark"] table.table-fiche-title .titre,
+html[data-anbaryar-theme="dark"] body.page-anbaryar-low-stock h2,
+html[data-anbaryar-theme="dark"] body[class*="page-anbaryar-stock"] h2 {
+    color: var(--anbaryar-text-strong, #ffffff) !important;
+}
+
+html[data-anbaryar-theme="dark"] table.table-fiche-title .pagination select,
+html[data-anbaryar-theme="dark"] table.table-fiche-title .pagination input.pageplusone,
+html[data-anbaryar-theme="dark"] table.table-fiche-title .pagination a.page-link,
+html[data-anbaryar-theme="dark"] table.table-fiche-title .pagination li.paginationnext a,
+html[data-anbaryar-theme="dark"] table.table-fiche-title .pagination li.paginationprevious a,
+html[data-anbaryar-theme="dark"] table.table-fiche-title a.btnTitle:not(.btnTitlePlus),
+html[data-anbaryar-theme="dark"] .pagination a.btnTitle:not(.btnTitlePlus),
+html[data-anbaryar-theme="dark"] table.liste tr.liste_titre_filter .button_search,
+html[data-anbaryar-theme="dark"] table.liste tr.liste_titre_filter .button_removefilter {
+    background: var(--anbaryar-surface-subtle, #414150) !important;
+    border-color: var(--anbaryar-border, rgba(255, 255, 255, 0.14)) !important;
+    color: var(--anbaryar-text-strong, #ffffff) !important;
+}
+
+html[data-anbaryar-theme="dark"] table.liste tbody tr.oddeven td a[href*="product/card.php"],
+html[data-anbaryar-theme="dark"] table.liste tbody tr.oddeven td a[href*="stock/card.php"] {
+    color: var(--colortextlink, #5ed4f3);
+}
+
+html[data-anbaryar-theme="dark"] body.page-anbaryar-low-stock .anbaryar-table.anbaryar-cards-table,
+html[data-anbaryar-theme="dark"] body[class*="page-anbaryar-stock"] .anbaryar-table.anbaryar-cards-table {
+    background: var(--anbaryar-card-bg, #353542);
+    border-color: var(--anbaryar-border-soft, rgba(255, 255, 255, 0.06));
+    box-shadow: none;
+}
+
+html[data-anbaryar-theme="dark"] body.page-anbaryar-low-stock .anbaryar-table thead th,
+html[data-anbaryar-theme="dark"] body[class*="page-anbaryar-stock"] .anbaryar-table thead th {
+    background: var(--anbaryar-surface-subtle, #414150);
+    color: var(--anbaryar-text-muted, #c9c9d1);
+    border-bottom-color: var(--anbaryar-border, rgba(255, 255, 255, 0.14));
+}
+
+html[data-anbaryar-theme="dark"] body.page-anbaryar-low-stock .anbaryar-table tbody td,
+html[data-anbaryar-theme="dark"] body[class*="page-anbaryar-stock"] .anbaryar-table tbody td {
+    border-bottom-color: var(--anbaryar-border-soft, rgba(255, 255, 255, 0.06));
+    color: var(--anbaryar-text-strong, #ffffff);
+}
+
+html[data-anbaryar-theme="dark"] body.page-anbaryar-low-stock .anbaryar-table tbody td strong {
+    color: #ffb870 !important;
+}
+
+html[data-anbaryar-theme="dark"] body.page-anbaryar-low-stock .anbaryar-actions-cell .anbaryar-btn,
+html[data-anbaryar-theme="dark"] body[class*="page-anbaryar-stock"] .anbaryar-actions-cell .anbaryar-btn {
+    background: var(--anbaryar-surface-subtle, #414150);
+    border-color: var(--anbaryar-border, rgba(255, 255, 255, 0.14));
+    color: var(--anbaryar-text-strong, #ffffff);
+}
+
+/* ۵) موبایل ۳۹۰px — بدون اسکرول افقی، هدف لمسی ۴۴px و کارت‌های کم‌موجودی مرتب */
+@media (max-width: 768px) {
+    body.page-anbaryar-low-stock .anbaryar-table.anbaryar-cards-table,
+    body[class*="page-anbaryar-stock"] .anbaryar-table.anbaryar-cards-table {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+
+    body.page-anbaryar-low-stock .anbaryar-cards-table tr,
+    body[class*="page-anbaryar-stock"] .anbaryar-cards-table tr {
+        padding: 0.75rem 0.875rem !important;
+        margin-bottom: 0.75rem !important;
+        border: 1px solid var(--anbaryar-border, #dbdade) !important;
+        border-radius: var(--anbaryar-radius-lg, 0.5rem) !important;
+        box-shadow: none !important;
+    }
+
+    body.page-anbaryar-low-stock .anbaryar-cards-table td,
+    body[class*="page-anbaryar-stock"] .anbaryar-cards-table td {
+        padding: 0.45rem 0 !important;
+    }
+
+    body.page-anbaryar-low-stock .anbaryar-cards-table td::before,
+    body[class*="page-anbaryar-stock"] .anbaryar-cards-table td::before {
+        font-weight: 500 !important;
+        font-size: 0.8125rem !important;
+        color: var(--anbaryar-text-muted, #6f6b7d) !important;
+    }
+
+    body.page-anbaryar-low-stock .anbaryar-actions-cell,
+    body[class*="page-anbaryar-stock"] .anbaryar-actions-cell {
+        padding-top: 0.625rem !important;
+        width: 100%;
+    }
+
+    body.page-anbaryar-low-stock .anbaryar-actions-cell .anbaryar-btn,
+    body[class*="page-anbaryar-stock"] .anbaryar-actions-cell .anbaryar-btn {
+        flex: 1 1 0;
+        min-height: 44px;
+    }
+
+    html[data-anbaryar-theme="dark"] body.page-anbaryar-low-stock .anbaryar-cards-table tr,
+    html[data-anbaryar-theme="dark"] body[class*="page-anbaryar-stock"] .anbaryar-cards-table tr {
+        background: var(--anbaryar-card-bg, #353542) !important;
+        border-color: var(--anbaryar-border-soft, rgba(255, 255, 255, 0.06)) !important;
+    }
+
+    html[data-anbaryar-theme="dark"] body.page-anbaryar-low-stock .anbaryar-cards-table td::before,
+    html[data-anbaryar-theme="dark"] body[class*="page-anbaryar-stock"] .anbaryar-cards-table td::before {
+        color: var(--anbaryar-text-muted, #c9c9d1) !important;
+    }
+}

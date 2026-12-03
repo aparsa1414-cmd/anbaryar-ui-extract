@@ -1,0 +1,37 @@
+<!-- صفحه حساب کاربری — بازسازی رندرشده از apps/bazarin/src/pages/ProfilePage.vue
+     دو حالت ناسازگار: مهمان (دعوت به ورود) و واردشده (مشخصات + میان‌برها) -->
+<main class="bz-page" data-testid="page-profile">
+  <article class="zag-card zag-card--data">
+    <header class="zag-card__header"><h2 class="zag-card__title">حساب کاربری</h2></header>
+    <div class="zag-card__body">
+
+      <!-- حالت مهمان:
+      <div class="bz-stack">
+        <p class="bz-muted">برای مشاهدهٔ حساب کاربری، اول وارد شوید.</p>
+        <div class="bz-actions"><button class="zag-button zag-button--primary">ورود به حساب</button></div>
+      </div> -->
+
+      <!-- حالت واردشده -->
+      <div class="bz-stack">
+        <dl class="bz-detail-list">
+          <div class="bz-detail-row"><dt>نام</dt><dd>{{user.name}}</dd></div>
+          <div class="bz-detail-row"><dt>موبایل</dt><dd>{{user.mobile_fa}}</dd></div>
+          <!-- فقط اگر مقدار داشته باشد: -->
+          <div class="bz-detail-row"><dt>سازمان</dt><dd>{{user.organization}}</dd></div>
+          <div class="bz-detail-row"><dt>نقش</dt><dd>{{user.role}}</dd></div>
+        </dl>
+
+        <div class="bz-actions">
+          <button type="button" class="zag-button zag-button--primary"><span class="zag-button__content">مشاهده سفارش‌ها</span></button>
+          <!-- برچسب سه دکمه بعدی وقتی شمارنده > ۰ است پسوند (ن) می‌گیرد -->
+          <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">علاقه‌مندی‌ها ({{wishlist_count_fa}})</span></button>
+          <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">دفترچه آدرس ({{addresses_count_fa}})</span></button>
+          <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">اعلان‌ها ({{unread_count_fa}})</span></button>
+          <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">باشگاه مشتریان ({{club_balance_fa}})</span></button>
+          <button type="button" class="zag-button zag-button--secondary"><span class="zag-button__content">خروج از حساب</span></button>
+        </div>
+      </div>
+
+    </div>
+  </article>
+</main>

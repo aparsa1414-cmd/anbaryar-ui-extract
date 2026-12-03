@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  بسته استخراج UI — صفحه عمومی دمو انباریار («پخش مواد غذایی آذین»)
+  ----------------------------------------------------------------------------
+  مبدأ: htdocs/anbaryar/demo/index.php (۲۶۰ خط)، شاخه p1/installer، سرشاخه 07fd7fed
+  قاب: سند HTML مستقل و عمومی (بدون ورود، بدون llxHeader)؛ فقط master.inc.php
+  برای $db/$conf. سبک‌ها درون‌خطی همان فایل‌اند (در این بسته: section.css).
+  بدون جاوااسکریپت. داده‌ها از demo/demo-engine.php می‌آیند
+  (anbaryar_demo_status و anbaryar_demo_check_expiry).
+  دو اکشن هم‌خانواده صفحه ندارند و فقط در SPEC ثبت شده‌اند:
+  demo/reset.php (POST بازنشانی) و demo/check-expiry.php (اسکریپت CLI کرون).
+  حالت‌ها: بنرهای نتیجه بازنشانی (پارامتر GET به نام reset)، حالت «دمو فعال
+  نیست»، و در حالت seedشده: کارت ورود یا بنر انقضا (انحصاری). در اجرا فقط
+  شاخه‌های برقرار رندر می‌شوند؛ اینجا همه با برچسب data-state آمده‌اند.
+  نکته صداقت سورس: نام کاربری و گذرواژه کاربر نمایشی در خود صفحه چاپ
+  می‌شوند (ثابت‌های سورس‌اند، جای‌نگهدار نیستند).
+  ============================================================================
+-->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7367F0">
+<title>دموی انباریار — پخش مواد غذایی آذین</title>
+<link rel="stylesheet" href="section.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">ا</div>
+    <h1>انباریار</h1>
+    <p>نسخه نمایشی — پخش مواد غذایی آذین</p>
+  </div>
+
+  <!-- بنرهای نتیجه بازگشت از reset.php (شرطی، بر اساس ?reset=) -->
+  <section data-state="reset-banners">
+    <!-- ?reset=ok -->
+    <div class="banner green" role="status">بازنشانی دمو انجام شد — داده به حالت اول برگشت.</div>
+    <!-- ?reset=error -->
+    <div class="banner red" role="alert">بازنشانی انجام نشد — گذرواژه مدیر درست نیست.</div>
+    <!-- ?reset=failed -->
+    <div class="banner red" role="alert">بازنشانی انجام نشد؛ دوباره تلاش کنید و اگر ادامه داشت، لاگ را بررسی کنید.</div>
+  </section>
+
+  <!-- حالت «دمو فعال نیست» (شرطی: دمو روی این نصب seed نشده) -->
+  <section data-state="not-seeded">
+    <div class="banner" role="status">دمو روی این نصب فعال نیست. داده نمایشی فقط روی هاست دمو نصب می‌شود.</div>
+  </section>
+
+  <!-- حالت seedشده (شاخه else سورس) -->
+  <section data-state="seeded">
+    <div class="banner" role="status">این یک <strong>نسخه نمایشی</strong> است — داده‌ها واقعی نیستند و «پخش مواد غذایی آذین» یک شرکت خیالی نمایشی است. هیچ نظر مشتری ساختگی در دمو نیست.</div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">{{products_count_fa}}</div><div class="lbl">کالا</div></div>
+      <div class="stat"><div class="num">{{customers_count_fa}}</div><div class="lbl">مشتری</div></div>
+      <div class="stat"><div class="num">{{invoices_count_fa}}</div><div class="lbl">فاکتور (۶ ماه)</div></div>
+      <div class="stat"><div class="num">{{days_left_fa}}</div><div class="lbl">روز مانده از دمو</div></div>
+    </div>
+
+    <div class="card">
+      <h2>دمو شامل چیست؟</h2>
+      <p>
+        ۲۰۰ کالا با بارکد و قیمت چندسطحی (خرده / عمده / ویژه)، ۴۰ مشتری با سقف اعتبار و سطح قیمت،
+        ۶ ماه سابقه فروش (سفارش، ارسال، فاکتور و پرداخت)، سفارش‌های خرید در راه، و پیشخوان پخشین
+        با نوار توجه و کارت‌های KPI. تاریخ‌ها جلالی‌اند و ساعت تهران است.
+      </p>
+      <p class="muted">
+        شروع دمو: {{demo_started_jalali}}
+        &nbsp;—&nbsp; پایان دمو: {{demo_expires_jalali}}
+      </p>
+    </div>
+
+    <!-- زیرحالت منقضی (شرطی: دوره ۱۴ روزه تمام شده) -->
+    <div class="banner red" role="alert">دوره نمایشی ۱۴ روزه تمام شده است. ورود به دمو دیگر ممکن نیست؛ برای ادامه با پشتیبانی فروش تماس بگیرید.</div>
+
+    <!-- زیرحالت فعال (شرطی: منقضی نشده) — کارت ورود -->
+    <div class="card center">
+      <h2>ورود به دمو</h2>
+      <p>با کاربر نمایشی وارد پنل شوید (فقط‌خواندنی — نمی‌توانید چیزی را تغییر دهید):</p>
+      <p>نام کاربری: <code class="ltr">demo</code> &nbsp; گذرواژه: <code class="ltr">demo1234abcd</code></p>
+      <p><a class="btn" href="{{url_demo_login}}">ورود به دمو</a></p>
+    </div>
+
+    <div class="card">
+      <h2>بازنشانی دمو</h2>
+      <p>داده نمایشی را به حالت اول برمی‌گرداند (۲۰۰ کالا، ۴۰ مشتری، ۶ ماه سابقه — مثل روز اول).</p>
+      <p class="muted">بازنشانی ساعت ۱۴ روزه را تمدید نمی‌کند. فقط مدیر هاست دمو می‌تواند بازنشانی کند.</p>
+      <form method="post" action="reset.php">
+        <input type="hidden" name="csrf" value="{{csrf_token}}">
+        <label for="admin_password">گذرواژه مدیر هاست دمو</label>
+        <input type="password" id="admin_password" name="admin_password" required autocomplete="current-password">
+        <p class="mt-14"><button class="btn danger" type="submit">بازنشانی دمو</button></p>
+      </form>
+    </div>
+  </section>
+</div>
+</body>
+</html>

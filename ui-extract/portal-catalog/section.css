@@ -1,0 +1,477 @@
+/* گزیده مبدأدار از htdocs/anbaryar/bazarin/bazarin.css (۷۴۶ خط) — فقط بلوک‌های همین صفحه؛ روی هر بلوک مبدأ دقیقش نوشته شده. فایل کامل، مرجع نهایی است. */
+
+/* ===== هسته مشترک پرتال: فونت خودمیزبان وزیرمتن، توکن‌های روشن/دارک و پایه — bazarin.css خط‌های 1–141 ===== */
+/* انباریار — شیوه‌نامه پرتال B2B بازارین (فاز ۴ VUEXY-EXACT، روشن و دارک‌مود)
+ * پالت دقیق ویکسی (primary #7367F0، دکمه AA #685DD8/#5A50C4، دارک‌مود #25293C/#2F3349)
+ * فونت خودمیزبان وزیرمتن، RTL، اعداد فارسی (tabular-nums)، صفر URL خارجی (نت ملی)،
+ * موبایل ۳۹۰px بدون اسکرول افقی، ورودی 16px و هدف لمسی 48px. */
+@font-face { font-family: 'Vazirmatn'; src: url('../fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Vazirmatn'; src: url('../fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Vazirmatn'; src: url('../fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Vazirmatn'; src: url('../fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+
+:root {
+    --bz-primary: #685dd8;
+    --bz-btn-filled-bg: #685dd8;
+    --bz-price-text: #685dd8;
+    --bz-primary-brand: #7367f0;
+    --bz-primary-hover: #5a50c4;
+    --bz-primary-deep: #2e2960;
+    --bz-primary-soft: #f4f3fe;
+    --bz-btn-secondary-text: #685dd8;
+    --bz-link-text: #685dd8;
+    --bz-primary-light: #eae8fd;
+    --bz-primary-border: #c7c2f9;
+    --bz-amber: #f59e0b;
+    --bz-amber-bg: #ffecd9;
+    --bz-amber-border: #ffd9b4;
+    --bz-amber-text: #66401b;
+    --bz-bg: #f8f7fa;
+    --bz-surface: #ffffff;
+    --bz-surface-subtle: #f3f2f7;
+    --bz-input-bg: #ffffff;
+    --bz-border: #dbdade;
+    --bz-border-strong: #c9c8ce;
+    --bz-text: #4b465c;
+    --bz-text-secondary: #5d596c;
+    --bz-text-muted: #6f6b7d;
+    --bz-danger-bg: #fbdddd;
+    --bz-danger-border: #f7bbbb;
+    --bz-danger-text: #5e2222;
+    --bz-success-bg: #d4f4e2;
+    --bz-success-border: #a9e9c5;
+    --bz-success-text: #10502c;
+    --bz-shadow-sm: 0 0.125rem 0.25rem rgba(165, 163, 174, 0.3);
+    --bz-shadow: 0 0.25rem 1.125rem rgba(75, 70, 92, 0.1);
+    --bz-shadow-hover: 0 0.5rem 1.25rem rgba(115, 103, 240, 0.18);
+    --bz-transition: 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-anbaryar-theme="dark"] {
+    color-scheme: dark;
+    --bz-primary: #7367f0;
+    --bz-btn-filled-bg: #685dd8;
+    --bz-price-text: #a89ff7;
+    --bz-primary-brand: #7367f0;
+    --bz-primary-hover: #685dd8;
+    --bz-primary-deep: #dcd9fb;
+    --bz-primary-soft: rgba(115, 103, 240, 0.16);
+    --bz-btn-secondary-text: #dcd9fb;
+    --bz-link-text: #dcd9fb;
+    --bz-primary-light: rgba(115, 103, 240, 0.24);
+    --bz-primary-border: rgba(115, 103, 240, 0.45);
+    --bz-amber-bg: rgba(245, 158, 11, 0.2);
+    --bz-amber-border: rgba(245, 158, 11, 0.45);
+    --bz-amber-text: #ffd180;
+    --bz-bg: #25293c;
+    --bz-surface: #2f3349;
+    --bz-surface-subtle: #282c42;
+    --bz-input-bg: #25293c;
+    --bz-border: #434968;
+    --bz-border-strong: #535a7e;
+    --bz-text: #e4e6f4;
+    --bz-text-secondary: #cfd3ec;
+    --bz-text-muted: #939bb8;
+    --bz-danger-bg: rgba(234, 84, 85, 0.2);
+    --bz-danger-border: rgba(234, 84, 85, 0.45);
+    --bz-danger-text: #ff9c9d;
+    --bz-success-bg: rgba(40, 199, 111, 0.2);
+    --bz-success-border: rgba(40, 199, 111, 0.45);
+    --bz-success-text: #74e8a8;
+    --bz-shadow-sm: 0 0.125rem 0.25rem rgba(15, 20, 34, 0.45);
+    --bz-shadow: 0 0.25rem 1.125rem rgba(15, 20, 34, 0.48);
+    --bz-shadow-hover: 0 0.5rem 1.25rem rgba(15, 20, 34, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-anbaryar-theme="light"]) {
+        color-scheme: dark;
+        --bz-primary: #7367f0;
+    --bz-btn-filled-bg: #685dd8;
+    --bz-price-text: #a89ff7;
+        --bz-primary-brand: #7367f0;
+        --bz-primary-hover: #685dd8;
+        --bz-primary-deep: #dcd9fb;
+        --bz-primary-soft: rgba(115, 103, 240, 0.16);
+        --bz-btn-secondary-text: #dcd9fb;
+        --bz-link-text: #dcd9fb;
+        --bz-primary-light: rgba(115, 103, 240, 0.24);
+        --bz-primary-border: rgba(115, 103, 240, 0.45);
+        --bz-amber-bg: rgba(245, 158, 11, 0.2);
+        --bz-amber-border: rgba(245, 158, 11, 0.45);
+        --bz-amber-text: #ffd180;
+        --bz-bg: #25293c;
+        --bz-surface: #2f3349;
+        --bz-surface-subtle: #282c42;
+        --bz-input-bg: #25293c;
+        --bz-border: #434968;
+        --bz-border-strong: #535a7e;
+        --bz-text: #e4e6f4;
+        --bz-text-secondary: #cfd3ec;
+        --bz-text-muted: #939bb8;
+        --bz-danger-bg: rgba(234, 84, 85, 0.2);
+        --bz-danger-border: rgba(234, 84, 85, 0.45);
+        --bz-danger-text: #ff9c9d;
+        --bz-success-bg: rgba(40, 199, 111, 0.2);
+        --bz-success-border: rgba(40, 199, 111, 0.45);
+        --bz-success-text: #74e8a8;
+        --bz-shadow-sm: 0 0.125rem 0.25rem rgba(15, 20, 34, 0.45);
+        --bz-shadow: 0 0.25rem 1.125rem rgba(15, 20, 34, 0.48);
+        --bz-shadow-hover: 0 0.5rem 1.25rem rgba(15, 20, 34, 0.6);
+    }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: clip; }
+body {
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bz-bg);
+    color: var(--bz-text);
+    line-height: 1.8;
+    font-size: 15px;
+    direction: rtl;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--bz-link-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: 560px; margin: 0 auto; padding: 24px 14px 52px; }
+.wrap-wide { max-width: 1120px; }
+.center { text-align: center; }
+.muted { color: var(--bz-text-muted); font-size: 13.5px; }
+.page-title { margin: 0 0 14px; font-size: 22px; font-weight: 800; color: var(--bz-text); }
+
+/* ===== کارت‌ها و بنرها — bazarin.css خط‌های 161–181 ===== */
+/* کارت‌ها و بنرها */
+.card {
+    background: var(--bz-surface);
+    border: 1px solid var(--bz-border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--bz-shadow);
+    margin-bottom: 16px;
+}
+
+.banner {
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--bz-border);
+}
+.banner.green { background: var(--bz-success-bg); border-color: var(--bz-success-border); color: var(--bz-success-text); }
+.banner.red { background: var(--bz-danger-bg); border-color: var(--bz-danger-border); color: var(--bz-danger-text); }
+
+
+/* ===== فرم‌ها و ورودی‌ها — bazarin.css خط‌های 182–203 ===== */
+/* فرم‌ها و دکمه‌ها */
+label { display: block; font-size: 13.5px; font-weight: 600; color: var(--bz-text-secondary); margin: 12px 0 6px; }
+input[type=text], input[type=tel], input[type=password], input[type=number], input[type=search], select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--bz-text);
+    background: var(--bz-input-bg);
+    border: 1px solid var(--bz-border-strong);
+    border-radius: 8px;
+    transition: border-color var(--bz-transition), box-shadow var(--bz-transition);
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--bz-primary-brand);
+    box-shadow: 0 0 0 3px var(--bz-primary-light);
+}
+
+.remember { display: flex; align-items: center; gap: 8px; margin: 14px 0; cursor: pointer; font-weight: 500; }
+.remember input { width: 18px; height: 18px; accent-color: var(--bz-primary-brand); }
+
+/* ===== دکمه‌ها — bazarin.css خط‌های 204–233 ===== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--bz-btn-filled-bg);
+    background: var(--bz-btn-filled-bg);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(115, 103, 240, 0.36);
+    transition: background-color var(--bz-transition), border-color var(--bz-transition), transform var(--bz-transition);
+}
+.btn:hover { background: var(--bz-primary-hover); border-color: var(--bz-primary-hover); text-decoration: none; color: #ffffff; }
+.btn.secondary {
+    background: var(--bz-surface);
+    color: var(--bz-btn-secondary-text);
+    border-color: var(--bz-border-strong);
+    box-shadow: var(--bz-shadow-sm);
+}
+.btn.secondary:hover { background: var(--bz-primary-soft); border-color: var(--bz-primary-border); color: var(--bz-primary-deep); }
+.btn-block { width: 100%; }
+
+
+/* ===== هدر پرتال (قاب مشترک صفحه‌های واردشده) — bazarin.css خط‌های 234–299 ===== */
+/* هدر پرتال */
+.bazarin-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bz-surface);
+    border-bottom: 1px solid var(--bz-border);
+    box-shadow: var(--bz-shadow-sm);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.bazarin-brand { display: flex; align-items: center; gap: 10px; }
+.bazarin-brand .logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #5a50c4 0%, #685dd8 100%);
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 800;
+}
+.bazarin-brand .brand-name { font-size: 16.5px; font-weight: 800; line-height: 1.3; color: var(--bz-text); }
+.bazarin-brand .brand-name small { display: block; font-size: 12px; font-weight: 500; color: var(--bz-text-muted); }
+.bazarin-greeting { font-size: 13.5px; font-weight: 600; color: var(--bz-text-secondary); }
+.today { font-size: 12.5px; color: var(--bz-text-muted); }
+
+.bazarin-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: var(--bz-text-secondary);
+    font-weight: 600;
+    font-size: 14px;
+}
+.nav-link:hover { background: var(--bz-primary-soft); text-decoration: none; color: var(--bz-primary-deep); }
+.nav-link.active { background: var(--bz-btn-filled-bg); color: #ffffff; }
+.logout-form { margin: 0; }
+.logout { min-height: 40px; padding: 6px 12px; font-size: 13.5px; }
+
+.cart, .cart-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--bz-primary-border);
+    background: var(--bz-primary-soft);
+    color: var(--bz-primary-deep);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+}
+.cart-trigger:hover { background: var(--bz-primary-light); }
+
+
+/* ===== فیلترها و شبکه کاتالوگ و کارت کالا — bazarin.css خط‌های 300–376 ===== */
+/* فیلترها و شبکه کاتالوگ (۲ ستونه موبایل / ۳ ستونه دسکتاپ) */
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 16px;
+    background: var(--bz-surface);
+    border: 1px solid var(--bz-border);
+    border-radius: 12px;
+    padding: 12px;
+}
+.filter-search { flex: 1 1 200px; min-width: 0; }
+.filter-only { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 13.5px; cursor: pointer; }
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+@media (min-width: 768px) {
+    .catalog-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+    }
+}
+
+.product-card {
+    background: var(--bz-surface);
+    border: 1px solid var(--bz-border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--bz-shadow);
+    transition: transform var(--bz-transition), box-shadow var(--bz-transition), border-color var(--bz-transition);
+}
+.product-card:hover { transform: translateY(-2px); box-shadow: var(--bz-shadow-hover); border-color: var(--bz-primary-border); }
+.price { font-size: 16px; font-weight: 800; color: var(--bz-price-text); }
+.stock { font-size: 12.5px; color: var(--bz-text-muted); }
+.badge-out {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--bz-danger-bg);
+    color: var(--bz-danger-text);
+    border: 1px solid var(--bz-danger-border);
+}
+.badge-new-price {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--bz-amber-bg);
+    color: var(--bz-amber-text);
+    border: 1px solid #f59e0b;
+}
+
+.add-form, .inline-qty-form { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.qty-row { display: flex; align-items: center; gap: 6px; }
+.qty-btn {
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--bz-border-strong);
+    background: var(--bz-surface-subtle);
+    color: var(--bz-text);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+/* ===== صفحه‌بندی و کارت موفقیت سفارش — bazarin.css خط‌های 500–502 ===== */
+.pagination { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.credit-blocked-box { background: var(--bz-danger-bg); border: 1px solid var(--bz-danger-border); color: var(--bz-danger-text); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+.order-success-card { border-color: var(--bz-success-border); background: var(--bz-success-bg); color: var(--bz-success-text); }
+
+/* ===== فوکوس و کاهش حرکت — bazarin.css خط‌های 525–531 ===== */
+
+:focus-visible { outline: 2px solid var(--bz-primary-brand); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+
+/* ===== آرام‌سازی مینیمال GEMINI-MIN-6 — کارت‌ها و فیلترها، وزن تیترها و رنگ muted — bazarin.css خط‌های 569–604 ===== */
+.card,
+.filters,
+.product-card,
+.soon-card,
+.cart-item {
+    border: 1px solid #dbdade;
+    box-shadow: 0 1px 3px rgba(75, 70, 92, 0.05);
+}
+
+.product-card:hover {
+    border-color: #c7c2f9;
+    box-shadow: 0 2px 8px rgba(75, 70, 92, 0.08);
+    transform: none;
+}
+
+/* سبک‌سازی وزن تایپوگرافی تیترها و هدرهای جدول */
+.brand h1,
+.page-title,
+h2,
+.product-card h2,
+.cart-drawer-head h2 {
+    font-weight: 600;
+}
+
+label,
+.filters .filter-only {
+    font-weight: 500;
+}
+
+.muted,
+.brand p,
+.today,
+.product-card .stock,
+.timeline-date {
+    color: #6f6b7d;
+}
+
+/* ===== آرام‌سازی مینیمال GEMINI-MIN-6 — نشان‌های وضعیت تک‌خطی — bazarin.css خط‌های 631–643 ===== */
+.badge-new-price,
+.product-card .badge-out,
+.order-status,
+.bz-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    line-height: 1.35;
+    font-weight: 500;
+    max-width: 100%;
+}
+
+
+/* ===== آرام‌سازی مینیمال GEMINI-MIN-6 — دارک‌مود: کارت و هدر — bazarin.css خط‌های 675–690 ===== */
+html[data-anbaryar-theme="dark"] body {
+    background: #25293c;
+    color: #e4e6f4;
+}
+
+html[data-anbaryar-theme="dark"] .card,
+html[data-anbaryar-theme="dark"] .filters,
+html[data-anbaryar-theme="dark"] .product-card,
+html[data-anbaryar-theme="dark"] .soon-card,
+html[data-anbaryar-theme="dark"] .cart-drawer,
+html[data-anbaryar-theme="dark"] .cart-item,
+html[data-anbaryar-theme="dark"] .bazarin-header {
+    background: #2f3349;
+    border-color: #434968;
+    box-shadow: none;
+}
+
+/* ===== آرام‌سازی مینیمال GEMINI-MIN-6 — موبایل ۳۹۰px و فوکوس آشکار — bazarin.css خط‌های 726–745 ===== */
+/* موبایل ۳۹۰px در بازارین — بدون اسکرول افقی */
+@media (max-width: 480px) {
+    .order-card-head {
+        gap: 0.5rem;
+    }
+    .order-meta {
+        gap: 0.5rem 0.875rem;
+        font-size: 0.8125rem;
+    }
+    table.bz-table td,
+    .card table td {
+        padding: 0.625rem 0.5rem;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* فوکوس آشکار برای کنترل‌های تعاملی */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid #685dd8; outline-offset: 2px; }
+html[data-anbaryar-theme="dark"] :focus-visible { outline-color: #dcd9fb; }
+@media (prefers-color-scheme: dark) { html:not([data-anbaryar-theme="light"]) :focus-visible { outline-color: #dcd9fb; } }

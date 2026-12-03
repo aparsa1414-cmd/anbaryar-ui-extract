@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کاتالوگ — بازارین</title>
+  <link rel="stylesheet" href="bazarin.css">
+  <script src="../js/anbaryar-theme-toggle.js" defer></script>
+</head>
+<body>
+<!-- قاب مشترک پرتال — bazarin_header_html($soc, 'catalog')؛ در این صفحه دکمه سبد <button> بازکننده کشوست، نه پیوند -->
+<header class="bazarin-header">
+  <a class="bazarin-brand" href="{{url_home}}"><span class="logo">ا</span><span class="brand-name">انباریار <small>بازارین</small></span></a>
+  <span class="bazarin-greeting">سلام، {{customer_name}}</span>
+  <span class="bazarin-actions">
+    <a class="nav-link active" href="{{url_catalog}}">کاتالوگ</a>
+    <a class="nav-link" href="{{url_orders}}">سفارش‌های من</a>
+    <a class="nav-link" href="{{url_club}}">باشگاه مشتریان</a>
+    <button type="button" class="cart cart-trigger" id="bazarin-cart-open" aria-label="باز کردن سبد خرید" aria-controls="bazarin-cart-drawer">سبد ({{cart_distinct_count_fa}})</button>
+    <form method="POST" action="{{url_logout}}" class="logout-form"><input type="hidden" name="token" value="{{csrf_token}}"><button type="submit" class="logout">خروج</button></form>
+  </span>
+</header>
+<!-- بدنه — مبدأ: htdocs/anbaryar/bazarin/catalog.php (کشوی سبد انتهای همین فایل است و جداگانه در بسته portal-cart استخراج شده) -->
+<div class="wrap wrap-wide">
+  <!-- حالت شرطی: کارت موفقیت بلافاصله پس از ثبت سفارش موفق (فلش یک‌بارمصرف نشست) -->
+  <div class="card order-success-card" role="status">
+    <h2>سفارش شما ثبت شد</h2>
+    <p>شماره پیگیری سفارش: <strong class="order-ref">{{order_ref}}</strong></p>
+    <p class="muted">جمع کل: {{order_total_text}} — سفارش برای تأیید به صف عمده‌فروش ارسال شد.</p>
+  </div>
+  <h1 class="page-title">کاتالوگ</h1>
+  <p class="muted">کالاها را به سبد اضافه کنید و در ۲ مرحله سفارش خود را ثبت نمایید.</p>
+
+  <!-- حالت شرطی: فلش نتیجه عملیات سبد (افزودن/خطا) — kind=ok سبز، وگرنه قرمز -->
+  <div class="banner green">{{flash_text}}</div>
+  <!-- حالت شرطی: بنر حذف اقلام از سبد -->
+  <div class="banner red" role="alert">تعدادی از اقلام سبد خرید شما ناموجود یا غیرقابل سفارش شدند و از سبد حذف گردیدند — برای مشاهده جزئیات، سبد خرید را باز کنید.</div>
+
+  <form method="GET" action="" class="filters">
+    <label class="filter-search" for="q">جست‌وجوی کالا</label>
+    <input type="text" id="q" name="q" value="{{search_query}}" placeholder="نام، کد یا بارکد کالا…">
+    <label for="cat">دسته‌بندی</label>
+    <select id="cat" name="cat">
+      <option value="0">همه دسته‌ها</option>
+      <!-- تکرار به‌ازای هر دسته: <option value="{{category_id}}" selected?>{{category_label}}</option> -->
+      <option value="{{category_id}}">{{category_label}}</option>
+    </select>
+    <label class="filter-only">
+      <input type="checkbox" name="show_out" value="1">
+      نمایش ناموجودها
+    </label>
+    <button type="submit" class="btn">جست‌وجو</button>
+  </form>
+
+  <!-- حالت خالی ۱ از ۳: فیلتر بی‌نتیجه -->
+  <div class="card">
+    <p class="muted">با این فیلترها کالایی پیدا نشد.</p>
+    <p><a class="btn secondary" href="{{url_catalog}}">دیدن همه کالاها</a></p>
+  </div>
+  <!-- حالت خالی ۲ از ۳: کالا هست ولی همه ناموجودند و نمای پیش‌فرض ناموجودها را پنهان کرده -->
+  <div class="card">
+    <p class="muted">کالای موجودی برای نمایش نیست.</p>
+    <p><a class="btn secondary" href="{{url_catalog}}?show_out=1">نمایش ناموجودها</a></p>
+  </div>
+  <!-- حالت خالی ۳ از ۳: کاتالوگ واقعاً خالی -->
+  <div class="card">
+    <p class="muted">هنوز کالایی در کاتالوگ نیست؛ با عمده‌فروش تماس بگیرید.</p>
+  </div>
+
+  <!-- شبکه کالاها — تکرار کارت به‌ازای هر کالا (۲۴ قلم در هر صفحه) -->
+  <div class="catalog-grid">
+    <div class="product-card">
+      <!-- واریانت عکس: اگر کالا عکس دارد -->
+      <img src="{{product_photo_url}}" alt="{{product_label}}" width="160" height="160" loading="lazy" style="width:160px;height:160px;object-fit:cover;">
+      <!-- واریانت بدون عکس: جای‌نگهدار هم‌اندازه با حرف اول نام کالا -->
+      <div aria-hidden="true" style="width:160px;height:160px;display:flex;align-items:center;justify-content:center;font-size:48px;">{{product_label_first_char}}</div>
+      <h2>{{product_label}}</h2>
+      <!-- شرطی: کد کالا فقط اگر ref دارد -->
+      <p class="muted">کد: <span dir="ltr">{{product_ref}}</span></p>
+      <p class="price">قیمت تو: {{product_price_text}}</p>
+      <!-- حالت موجودی الف: موجود (واحد کارتن یا عدد) -->
+      <p class="stock">موجود: {{product_stock_count_fa}} {{product_stock_unit}}</p>
+      <!-- حالت موجودی ب: زیرکارتن (واحد دارد ولی کارتن کامل ندارد) -->
+      <p class="stock">کمتر از یک کارتن — {{product_stock_units_fa}} عدد</p>
+      <!-- حالت موجودی ج: ناموجود (فقط در نمای «نمایش ناموجودها») — فرم افزودن هم disabled می‌شود -->
+      <p class="stock"><span class="badge-out">ناموجود</span></p>
+      <form method="POST" action="{{url_catalog}}{{filter_query}}" class="add-form">
+        <input type="hidden" name="token" value="{{csrf_token}}">
+        <input type="hidden" name="product_id" value="{{product_id}}">
+        <div class="qty-row">
+          <button type="button" class="qty-btn" data-input="qty-{{product_id}}" data-dir="-1" aria-label="کم کردن">−</button>
+          <input type="number" aria-label="تعداد کالا" id="qty-{{product_id}}" name="qty" value="1" min="1" max="{{product_stock_count}}">
+          <button type="button" class="qty-btn" data-input="qty-{{product_id}}" data-dir="1" aria-label="زیاد کردن">+</button>
+        </div>
+        <button type="submit" class="btn">افزودن به سبد</button>
+      </form>
+      <!-- شرطی: یادداشت فروش کارتنی برای کالای زیرکارتن -->
+      <p class="muted">فروش بازارین فقط کارتنی است؛ این کالا به یک کارتن کامل نمی‌رسد.</p>
+    </div>
+  </div>
+
+  <!-- صفحه‌بندی — فقط وقتی بیش از یک صفحه است -->
+  <div class="pagination">
+    <a class="btn secondary" href="{{url_page_prev}}">قبلی</a>
+    <span class="muted">صفحه {{page_current_fa}} از {{page_total_fa}}</span>
+    <a class="btn secondary" href="{{url_page_next}}">بعدی</a>
+  </div>
+</div>
+
+<!-- کشوی سبد خرید در انتهای همین فایل سورس رندر می‌شود؛ استخراج کاملش در بسته portal-cart است. -->
+<script>
+/* اسکریپت درون‌خطی عین سورس (بخش دکمه‌های تعداد کارت کالا؛ بخش کشوی سبد در بسته portal-cart) */
+document.querySelectorAll('.qty-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var input = document.getElementById(btn.getAttribute('data-input'));
+    if (!input) return;
+    var v = parseInt(input.value, 10) || 1;
+    var min = parseInt(input.min, 10) || 1;
+    var max = parseInt(input.max, 10) || 9999;
+    v += parseInt(btn.getAttribute('data-dir'), 10);
+    if (v < min) v = min;
+    if (v > max) v = max;
+    input.value = v;
+  });
+});
+</script>
+</body>
+</html>

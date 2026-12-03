@@ -1,0 +1,1077 @@
+/* ============================================================================
+   گزیده مبدأدار از css/anbaryar-shell.css (شاخه p1/installer، سرشاخه 07fd7fed)
+   پوسته‌ای که روی صفحه‌های هسته دولیبار می‌نشیند. روی هر بلوک، بازه خط مبدأ آمده است.
+   توکن‌های پایه (روشن خط‌های ۹–۱۰۲ و دارک ۱۰۳–۱۸۳) در بسته پایلوت داشبورد آمده و اینجا تکرار نشده‌اند.
+   ============================================================================ */
+
+/* ----- مبدأ: css/anbaryar-shell.css خط‌های 605 تا 752 ----- */
+/* ---------- ۶. کارت‌ها، جدول‌ها، فرم‌ها، تب‌ها و دکمه‌ها (روشن و تیره) ---------- */
+.fiche,
+.box,
+.boxtable,
+.anbaryar-card,
+.tabBar {
+    background: var(--anbaryar-card-bg) !important;
+    color: var(--anbaryar-text);
+    border: 1px solid var(--anbaryar-border-soft) !important;
+    border-radius: var(--anbaryar-radius-lg) !important;
+    box-shadow: var(--anbaryar-shadow);
+}
+
+.anbaryar-card {
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.box {
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+}
+
+.box .liste_titre,
+.box .boxtitre,
+table.liste tr.liste_titre th,
+table.liste tr.liste_titre td,
+table.noborder tr.liste_titre th,
+table.noborder tr.liste_titre td {
+    background: var(--anbaryar-surface-subtle) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border-bottom: 1px solid var(--anbaryar-border) !important;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.75rem 0.875rem;
+}
+
+table.liste,
+table.noborder {
+    background: var(--anbaryar-card-bg) !important;
+    color: var(--anbaryar-text) !important;
+    border-color: var(--anbaryar-border-soft) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+table.liste tr.oddeven td,
+table.noborder tr.oddeven td {
+    border-bottom: 1px solid var(--anbaryar-border-soft) !important;
+    color: var(--anbaryar-text);
+    padding: 0.7rem 0.875rem;
+}
+
+table.liste tr.oddeven:hover td,
+table.noborder tr.oddeven:hover td {
+    background: var(--colorbacklinepairhover) !important;
+}
+
+/* دکمه‌ها و ورودی‌های فرم ویکسی */
+.button,
+.butAction,
+input[type="submit"].button,
+button.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.5rem 1.125rem !important;
+    border-radius: var(--anbaryar-radius) !important;
+    border: 1px solid var(--anbaryar-primary-dark) !important;
+    background: var(--anbaryar-primary-dark) !important;
+    color: var(--anb-btn-text, #ffffff) !important;
+    font-family: inherit;
+    font-weight: 600;
+    box-shadow: 0 2px 4px var(--anb-primary-shadow, rgba(115, 103, 240, 0.35));
+    transition: background-color var(--anbaryar-transition), transform var(--anbaryar-transition), box-shadow var(--anbaryar-transition);
+}
+
+.button:hover,
+.butAction:hover {
+    background: var(--anb-btn-hover, #5a50c4) !important;
+    border-color: var(--anb-btn-hover, #5a50c4) !important;
+    color: var(--anb-btn-text, #ffffff) !important;
+}
+
+.butActionDelete {
+    background: var(--anbaryar-danger-aa) !important;
+    border-color: var(--anbaryar-danger-aa) !important;
+    color: #ffffff !important;
+    border-radius: var(--anbaryar-radius) !important;
+}
+
+.button-cancel,
+.butActionRefused {
+    background: var(--anbaryar-surface-subtle) !important;
+    border-color: var(--anbaryar-border) !important;
+    color: var(--anbaryar-text-strong) !important;
+    box-shadow: none !important;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea,
+.select2-container--default .select2-selection--single {
+    background: var(--anbaryar-input-bg) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border: 1px solid var(--anbaryar-border) !important;
+    border-radius: var(--anbaryar-radius) !important;
+    min-height: 38px;
+    padding: 0.4rem 0.75rem;
+    font-family: inherit;
+    transition: border-color var(--anbaryar-transition), box-shadow var(--anbaryar-transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--anbaryar-primary) !important;
+    box-shadow: 0 0 0 3px var(--anbaryar-primary-light) !important;
+    outline: none;
+}
+
+/* تب‌های ویکسی */
+div.tabs {
+    border-bottom: 1px solid var(--anbaryar-border) !important;
+    margin-bottom: 1rem;
+}
+
+div.tab a.tab,
+div.tab a.tabactive {
+    border-radius: var(--anbaryar-radius) var(--anbaryar-radius) 0 0 !important;
+    padding: 0.55rem 1rem !important;
+    color: var(--anbaryar-text) !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+div.tab a.tabactive {
+    color: var(--anbaryar-primary) !important;
+    border-bottom: 2px solid var(--anbaryar-primary) !important;
+    font-weight: 700;
+}
+
+
+/* ----- مبدأ: css/anbaryar-shell.css خط‌های 1230 تا 1429 ----- */
+/* ---------- ۹-ت. کامپوننت‌های تعاملی هسته دولیبار (Select2، Dropdown، Dialog، کارت و فیلتر — فاز ۴٫۴) ---------- */
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--anbaryar-primary);
+}
+
+/* ۱) منوهای کشویی Select2 در روشن و دارک‌مود */
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: var(--anbaryar-text-strong) !important;
+    line-height: 36px;
+}
+
+.select2-container--default .select2-selection--multiple {
+    background: var(--anbaryar-input-bg) !important;
+    border: 1px solid var(--anbaryar-border) !important;
+    border-radius: var(--anbaryar-radius) !important;
+    min-height: 38px;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background: var(--anbaryar-primary-soft) !important;
+    border: 1px solid var(--anbaryar-primary-border) !important;
+    color: var(--anbaryar-primary-deep) !important;
+    border-radius: var(--anbaryar-radius-sm) !important;
+}
+
+.select2-dropdown {
+    background: var(--anbaryar-card-bg) !important;
+    border: 1px solid var(--anbaryar-border) !important;
+    border-radius: var(--anbaryar-radius) !important;
+    box-shadow: var(--anbaryar-shadow-lg) !important;
+    color: var(--anbaryar-text-strong) !important;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+    background: var(--anbaryar-input-bg) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border: 1px solid var(--anbaryar-border) !important;
+    border-radius: var(--anbaryar-radius-sm) !important;
+}
+
+.select2-container--default .select2-results__option {
+    color: var(--anbaryar-text-strong) !important;
+    padding: 0.45rem 0.75rem;
+}
+
+.select2-container--default .select2-results__option[aria-selected="true"] {
+    background: var(--anbaryar-primary-soft) !important;
+    color: var(--anbaryar-primary-deep) !important;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background: var(--anbaryar-primary-dark) !important;
+    color: #ffffff !important;
+}
+
+/* ۲) منوی کشویی پروفایل کاربر در نوبار و منوهای بازشونده دولیبار */
+.dropdown-menu,
+.login_block .dropdown-menu,
+div.dropdown-menu {
+    background: var(--anbaryar-card-bg) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border: 1px solid var(--anbaryar-border) !important;
+    border-radius: var(--anbaryar-radius-lg) !important;
+    box-shadow: var(--anbaryar-shadow-lg) !important;
+}
+
+.dropdown-menu .user-header,
+.dropdown-menu .user-footer,
+.dropdown-menu .dropdown-header {
+    background: var(--anbaryar-surface-subtle) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border-color: var(--anbaryar-border-soft) !important;
+}
+
+.dropdown-menu .dropdown-body,
+.dropdown-menu .user-body {
+    background: var(--anbaryar-card-bg) !important;
+    color: var(--anbaryar-text) !important;
+}
+
+.dropdown-menu a {
+    color: var(--anbaryar-text-strong) !important;
+}
+
+.dropdown-menu a:hover {
+    background: var(--anbaryar-primary-soft) !important;
+    color: var(--anbaryar-primary) !important;
+}
+
+/* ۳) مودال‌ها و اتوکامپلیت‌های jQuery UI در هسته دولیبار */
+.ui-widget-content,
+.ui-dialog,
+.ui-autocomplete {
+    background: var(--anbaryar-card-bg) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border: 1px solid var(--anbaryar-border) !important;
+    border-radius: var(--anbaryar-radius-lg) !important;
+    box-shadow: var(--anbaryar-shadow-lg) !important;
+    font-family: "Vazirmatn", Tahoma, sans-serif !important;
+}
+
+.ui-dialog .ui-dialog-titlebar,
+.ui-widget-header {
+    background: var(--anbaryar-surface-subtle) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--anbaryar-border) !important;
+}
+
+.ui-dialog .ui-dialog-buttonpane {
+    background: var(--anbaryar-card-bg) !important;
+    border-top: 1px solid var(--anbaryar-border-soft) !important;
+}
+
+.ui-autocomplete .ui-menu-item-wrapper.ui-state-active {
+    background: var(--anbaryar-primary-dark) !important;
+    border-color: var(--anbaryar-primary-dark) !important;
+    color: #ffffff !important;
+}
+
+/* ۴) هدر کارت‌ها (.arearef)، جدول مشخصات (table.border)، فیلتر فهرست و صفحه‌بندی */
+.arearef,
+.bannerref {
+    background: var(--anbaryar-surface-subtle) !important;
+    border: 1px solid var(--anbaryar-border-soft) !important;
+    border-radius: var(--anbaryar-radius) !important;
+    padding: 0.875rem 1rem !important;
+    margin-bottom: 1rem !important;
+    color: var(--anbaryar-text-strong) !important;
+}
+
+.arearef .refid,
+.fiche .titre,
+.titre {
+    color: var(--anbaryar-text-strong) !important;
+}
+
+table.border,
+table.border td,
+table.border th {
+    border-color: var(--anbaryar-border-soft) !important;
+    color: var(--anbaryar-text) !important;
+}
+
+table.border td.titlefield,
+table.border td.titlefieldcreate {
+    color: var(--anbaryar-text-strong) !important;
+    font-weight: 600;
+}
+
+table.liste tr.liste_titre_filter td {
+    background: var(--anbaryar-surface-subtle) !important;
+    border-bottom: 1px solid var(--anbaryar-border) !important;
+    padding: 0.5rem 0.65rem !important;
+}
+
+div.pagination li.pagination a,
+div.pagination li.pagination span {
+    background: var(--anbaryar-card-bg) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border: 1px solid var(--anbaryar-border) !important;
+    border-radius: var(--anbaryar-radius-sm) !important;
+    min-width: 34px;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+div.pagination li.pagination.active a,
+div.pagination li.pagination.active span {
+    background: var(--anbaryar-primary-dark) !important;
+    border-color: var(--anbaryar-primary-dark) !important;
+    color: #ffffff !important;
+}
+
+/* مهار عرض افقی کارت‌ها و فیلترهای هسته در موبایل ۳۹۰px */
+@media (max-width: 767.98px) {
+    .fichehalfleft,
+    .fichehalfright {
+        float: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 0 1rem !important;
+    }
+
+    .ui-dialog {
+        width: calc(100vw - 1.5rem) !important;
+        max-width: calc(100vw - 1.5rem) !important;
+    }
+}
+/* اصلاح مدیر (فاز ۴٫۴): دکمه‌های فوتر منوی پروفایل (.button-top-menu-dropdown) در دارک‌مود پس‌زمینه روشن #f4f4f4 و متن تقریباً سفید داشتند — کنتراست ~۱٫۱:۱ و خوانا نبود. */
+.dropdown-menu .user-footer a.button-top-menu-dropdown {
+    background: var(--anbaryar-primary-dark) !important;
+    color: #ffffff !important;
+    border-color: var(--anbaryar-primary-dark) !important;
+}
+
+
+/* ----- مبدأ: css/anbaryar-shell.css خط‌های 1430 تا 1602 ----- */
+/* ---------- ۹-ث. صفحه خانه دولیبار (info-box/boxstats)، اعلان‌های jnotify، تولتیپ و tabsAction (فاز ۴٫۵) ---------- */
+
+/* ۱) کاشی‌های آمار صفحه خانه دولیبار (الگوی کارت KPI ویکسی در روشن و دارک‌مود) */
+.box-flex-container {
+    gap: 1rem;
+}
+
+.info-box,
+.boxstats,
+div.box-flex-item-with-margin .info-box {
+    background: var(--anbaryar-card-bg) !important;
+    color: var(--anbaryar-text) !important;
+    border: 1px solid var(--anbaryar-border-soft) !important;
+    border-radius: var(--anbaryar-radius-lg) !important;
+    box-shadow: var(--anbaryar-shadow) !important;
+    overflow: hidden;
+    transition: transform var(--anbaryar-transition), box-shadow var(--anbaryar-transition), border-color var(--anbaryar-transition);
+}
+
+.info-box:hover,
+.boxstats:hover {
+    border-color: var(--anbaryar-primary-border) !important;
+}
+
+.info-box .info-box-content,
+.boxstats .boxstatstext {
+    color: var(--anbaryar-text-muted) !important;
+}
+
+.info-box .info-box-text,
+.info-box .info-box-title,
+.boxstats .boxstatstitle {
+    color: var(--anbaryar-text-strong) !important;
+    font-weight: 700;
+}
+
+.info-box .info-box-number,
+.boxstats .boxstatsindicator {
+    color: var(--anbaryar-text-strong) !important;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.info-box .info-box-icon {
+    border-radius: var(--anbaryar-radius) !important;
+}
+
+.info-box a,
+.boxstats a {
+    color: var(--colortextlink) !important;
+}
+
+/* ۲) توست‌های اعلان jnotify و بنرهای setEventMessages هسته دولیبار */
+.jnotify-container .jnotify-notification {
+    border-radius: var(--anbaryar-radius-lg) !important;
+    box-shadow: var(--anbaryar-shadow-lg) !important;
+    overflow: hidden;
+    font-family: "Vazirmatn", Tahoma, sans-serif !important;
+}
+
+.jnotify-container .jnotify-notification .jnotify-background {
+    opacity: 1 !important;
+    border-radius: var(--anbaryar-radius-lg) !important;
+}
+
+.jnotify-container .jnotify-notification-success .jnotify-background {
+    background: var(--anbaryar-success-bg) !important;
+    border: 1px solid var(--anbaryar-success-border) !important;
+}
+
+.jnotify-container .jnotify-notification-success .jnotify-message,
+.jnotify-container .jnotify-notification-success .jnotify-close {
+    color: var(--anbaryar-success-text) !important;
+}
+
+.jnotify-container .jnotify-notification-warning .jnotify-background {
+    background: var(--anbaryar-warning-bg) !important;
+    border: 1px solid var(--anbaryar-warning-border) !important;
+}
+
+.jnotify-container .jnotify-notification-warning .jnotify-message,
+.jnotify-container .jnotify-notification-warning .jnotify-close {
+    color: var(--anbaryar-warning-text) !important;
+}
+
+.jnotify-container .jnotify-notification-error .jnotify-background {
+    background: var(--anbaryar-danger-bg) !important;
+    border: 1px solid var(--anbaryar-danger-border) !important;
+}
+
+.jnotify-container .jnotify-notification-error .jnotify-message,
+.jnotify-container .jnotify-notification-error .jnotify-close {
+    color: var(--anbaryar-danger-text) !important;
+}
+
+#id-right div.info,
+#id-right div.warning,
+#id-right div.error,
+#id-right div.ok {
+    border-radius: var(--anbaryar-radius) !important;
+    padding: 0.75rem 1rem !important;
+    margin: 0.75rem 0 !important;
+    font-weight: 500;
+}
+
+#id-right div.info {
+    background: var(--anbaryar-info-bg) !important;
+    border: 1px solid var(--anbaryar-info-border) !important;
+    color: var(--anbaryar-info-text) !important;
+}
+
+#id-right div.warning {
+    background: var(--anbaryar-warning-bg) !important;
+    border: 1px solid var(--anbaryar-warning-border) !important;
+    color: var(--anbaryar-warning-text) !important;
+}
+
+#id-right div.error {
+    background: var(--anbaryar-danger-bg) !important;
+    border: 1px solid var(--anbaryar-danger-border) !important;
+    color: var(--anbaryar-danger-text) !important;
+}
+
+#id-right div.ok {
+    background: var(--anbaryar-success-bg) !important;
+    border: 1px solid var(--anbaryar-success-border) !important;
+    color: var(--anbaryar-success-text) !important;
+}
+
+/* ۳) تولتیپ‌های jQuery UI در روشن و دارک‌مود */
+.ui-tooltip {
+    background: var(--anbaryar-card-bg) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border: 1px solid var(--anbaryar-border) !important;
+    border-radius: var(--anbaryar-radius) !important;
+    box-shadow: var(--anbaryar-shadow-lg) !important;
+    padding: 0.5rem 0.75rem !important;
+    font-family: "Vazirmatn", Tahoma, sans-serif !important;
+    font-size: 0.825rem !important;
+}
+
+/* ۴) نوار عملیات پایین کارت‌ها (.tabsAction) در دسکتاپ و موبایل ۳۹۰px */
+#id-right .tabsAction {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    margin: 1.25rem 0 !important;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--anbaryar-border-soft);
+}
+
+#id-right .tabsAction .divButAction {
+    margin: 0 !important;
+}
+
+@media (max-width: 575.98px) {
+    #id-right .tabsAction .divButAction,
+    #id-right .tabsAction a.butAction,
+    #id-right .tabsAction a.butActionDelete,
+    #id-right .tabsAction span.butActionRefused {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .info-box,
+    .boxstats {
+        max-width: 100%;
+    }
+}
+
+
+/* ----- مبدأ: css/anbaryar-shell.css خط‌های 1743 تا 2025 ----- */
+/* ---- بازگردانی بازنویسی‌های ویکسی حذف‌شده در فاز ۳ (بستن AUD-PA-124): صفحه‌بندی، بج وضعیت، select2 فیلتر/کناربر، زبانه‌ها ---- */
+div.pagination ul {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+div.pagination li.paginationpage span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.15rem;
+    height: 2.15rem;
+    padding: 0 0.6rem;
+    background: #ffffff;
+    border: 1px solid var(--anbaryar-border);
+    border-radius: var(--anbaryar-radius);
+    color: var(--anbaryar-text);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color var(--anbaryar-transition), border-color var(--anbaryar-transition), color var(--anbaryar-transition);
+}
+div.pagination li.paginationpage a:hover {
+    background: var(--anbaryar-primary-light);
+    border-color: var(--anbaryar-primary-border);
+    color: var(--anbaryar-primary-deep);
+    text-decoration: none;
+}
+div.pagination li.paginationpage span.active {
+    background: var(--anbaryar-primary);
+    border-color: var(--anbaryar-primary);
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: var(--anbaryar-shadow-xs);
+}
+div.pagination li.paginationpage span.inactive {
+    background: var(--anbaryar-surface-subtle);
+    color: #a8aaae;
+}
+div.pagination li.paginationlastpage a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.15rem;
+    height: 2.15rem;
+    padding: 0 0.6rem;
+    background: #ffffff;
+    border: 1px solid var(--anbaryar-border);
+    border-radius: var(--anbaryar-radius);
+    color: var(--anbaryar-text);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color var(--anbaryar-transition), border-color var(--anbaryar-transition), color var(--anbaryar-transition);
+}
+div.pagination li.paginationlastpage a:hover {
+    background: var(--anbaryar-primary-light);
+    border-color: var(--anbaryar-primary-border);
+    color: var(--anbaryar-primary-deep);
+    text-decoration: none;
+}
+div.pagination li.pageplusone input[type="text"] {
+    width: 3.25rem;
+    height: 2.15rem;
+    padding: 0 0.4rem;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid var(--anbaryar-border);
+    border-radius: var(--anbaryar-radius);
+    color: var(--anbaryar-text);
+    font-weight: 500;
+}
+table.liste tr.liste_titre_filter .select2-container--default .select2-selection--single {
+    height: 2rem;
+    background: #ffffff;
+    border: 1px solid var(--anbaryar-border);
+    border-radius: var(--anbaryar-radius);
+}
+table.liste tr.liste_titre_filter .select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 1.9rem;
+}
+#id-left .blockvmenusearch .select2-container--default .select2-selection--single {
+    background: #ffffff;
+    border: 1px solid var(--anbaryar-border);
+    border-radius: var(--anbaryar-radius);
+    color: var(--anbaryar-text);
+    transition: border-color var(--anbaryar-transition), background-color var(--anbaryar-transition);
+}
+#id-left .blockvmenusearch .select2-container--default .select2-selection--single:hover {
+    background: #ffffff;
+    border-color: var(--anbaryar-primary-border);
+}
+table.liste tr.liste_titre_filter select.flat {
+    background: #ffffff;
+    border: 1px solid var(--anbaryar-border);
+    border-radius: var(--anbaryar-radius);
+    padding: 0.3rem 0.625rem;
+    height: 2rem;
+    font-size: 0.92em;
+}
+#id-right table.liste tr.liste_titre_filter select.flat {
+    border-color: var(--anbaryar-border) !important;
+}
+table.liste > tbody > tr:not(.liste_titre):not(.liste_titre_filter) > td a:not(.button):not(.butAction):not(.butActionDelete):not(.badge) {
+    color: var(--anbaryar-primary);
+}
+table.liste > tbody > tr:not(.liste_titre):not(.liste_titre_filter) > td a:not(.button):not(.butAction):not(.butActionDelete):not(.badge):hover {
+    color: var(--anbaryar-primary-dark);
+}
+table.liste .badge {
+    border-radius: var(--anbaryar-radius-sm);
+    border-width: 1px;
+    padding: 0.49em 1em;
+    font-size: 0.81em;
+    font-weight: 500 !important;
+    line-height: 1.4;
+}
+table.liste .badge-status11 {
+    background-color: #dff7e9 !important;
+    color: var(--anbaryar-success-text) !important;
+    border-color: transparent !important;
+}
+table.liste .badge-status3 {
+    background-color: #fff1e3 !important;
+    color: var(--anbaryar-warning-text) !important;
+    border-color: transparent !important;
+}
+table.liste .badge-status10 {
+    background-color: #fce5e6 !important;
+    color: var(--anbaryar-danger-text) !important;
+    border-color: transparent !important;
+}
+table.liste .badge-status5 {
+    background-color: #f2f2f3 !important;
+    color: #434446 !important;
+    border-color: transparent !important;
+}
+.badge-status9 {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: var(--anbaryar-radius-sm);
+    padding: 0.49em 1em;
+    font-weight: 500;
+    font-size: 0.85em;
+    line-height: 1.4;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+.badge-status6 {
+    background: #dff7e9;
+    border-color: transparent;
+    color: var(--anbaryar-success-text);
+}
+.badge-status2 {
+    background: #fff1e3;
+    border-color: transparent;
+    color: var(--anbaryar-warning-text);
+}
+.badge-status9 {
+    background: #fce5e6;
+    border-color: transparent;
+    color: var(--anbaryar-danger-text);
+}
+.badge-status0 {
+    background: #f2f2f3;
+    border-color: transparent;
+    color: #434446;
+}
+#id-right div.tabs .badge {
+    background-color: #f2f2f3 !important;
+    color: #434446 !important;
+    border-color: transparent !important;
+    border-radius: var(--anbaryar-radius-sm);
+    padding: 0.35em 0.8em;
+    font-size: 0.75em;
+    font-weight: 500 !important;
+    line-height: 1.4;
+}
+#id-right div.tabs .tabsElemActive .badge {
+    background-color: var(--anbaryar-primary) !important;
+    color: #ffffff !important;
+}
+#id-right .tabBar .badge {
+    border-radius: var(--anbaryar-radius-sm);
+    border-width: 1px;
+    padding: 0.49em 1em;
+    font-size: 0.81em;
+    font-weight: 500 !important;
+    line-height: 1.4;
+}
+#id-right .tabBar .badge-status11 {
+    background-color: #dff7e9 !important;
+    color: var(--anbaryar-success-text) !important;
+    border-color: transparent !important;
+}
+#id-right .tabBar .badge-status3 {
+    background-color: #fff1e3 !important;
+    color: var(--anbaryar-warning-text) !important;
+    border-color: transparent !important;
+}
+#id-right .tabBar .badge-status10 {
+    background-color: #fce5e6 !important;
+    color: var(--anbaryar-danger-text) !important;
+    border-color: transparent !important;
+}
+#id-right .tabBar .badge-status5 {
+    background-color: #f2f2f3 !important;
+    color: #434446 !important;
+    border-color: transparent !important;
+}
+#id-right table.border > tbody > tr > td a:not(.button):not(.butAction):not(.butActionDelete):not(.badge) {
+    color: var(--anbaryar-primary);
+}
+#id-right table.border > tbody > tr > td a:not(.button):not(.butAction):not(.butActionDelete):not(.badge):hover {
+    color: var(--anbaryar-primary-dark);
+}
+#id-right div.tabs {
+    border-bottom: 1px solid var(--anbaryar-border);
+}
+#id-right div.tabs a.tab {
+    color: var(--anbaryar-text);
+    font-weight: 500;
+    padding: 0.6rem 1rem;
+    border-radius: var(--anbaryar-radius) var(--anbaryar-radius) 0 0;
+    transition: color var(--anbaryar-transition), background-color var(--anbaryar-transition);
+}
+#id-right div.tabs a.tab:hover {
+    color: var(--anbaryar-primary);
+    background: var(--anbaryar-primary-soft);
+    text-decoration: none;
+}
+#id-right div.tabs .tabsElemActive {
+    box-shadow: inset 0 -2px 0 var(--anbaryar-primary);
+}
+#id-right div.tabs div.tabactive a.tab,
+#id-right div.tabs .tabsElemActive a.tab {
+  color: var(--anbaryar-primary);
+  /* eldy وزن همه لینک‌های تب را با a.tab { font-weight: 500 !important }
+   * قفل می‌کند؛ وزن تب فعال ویکسی با override هم‌سطح */
+  font-weight: 600 !important;
+}
+#id-right div.tabs .tabsElemActive a.tab:hover {
+    background: transparent;
+}
+#id-right div.tabs .badge {
+    background-color: #f2f2f3 !important;
+    color: #434446 !important;
+    border-color: transparent !important;
+    border-radius: var(--anbaryar-radius-sm);
+    padding: 0.35em 0.8em;
+    font-size: 0.75em;
+    font-weight: 500 !important;
+    line-height: 1.4;
+}
+#id-right div.tabs .tabsElemActive .badge {
+    background-color: var(--anbaryar-primary) !important;
+    color: #ffffff !important;
+}
+#id-right .tabsAction span.butActionRefused {
+    padding: 0.6rem 1.25rem;
+}
+#id-right .tabsAction span.butActionDelete {
+    background: #fce5e6 !important;
+    border: 1px solid var(--anbaryar-danger-border);
+    color: var(--anbaryar-danger-text) !important;
+    border-radius: var(--anbaryar-radius);
+    font-weight: 500;
+    box-shadow: none;
+}
+#id-right .tabsAction a.butActionDelete:hover {
+    background: var(--anbaryar-danger-bg) !important;
+    border-color: var(--anbaryar-danger-border);
+    color: var(--anbaryar-danger-text) !important;
+}
+#id-right .tabsAction span.butActionRefused {
+    background: #f2f2f3;
+    border: 1px solid #dcdddf;
+    color: #a8aaae !important;
+    border-radius: var(--anbaryar-radius);
+    font-weight: 500;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+
+/* ----- مبدأ: css/anbaryar-shell.css خط‌های 2026 تا 2127 ----- */
+/* ---------- ۹-ج. دارک‌مود نهایی قواعد بازگردانی‌شده فاز ۳-ج (بج‌ها، دکمه‌های کارت و جدول مشخصات — فاز ۴٫۶) ---------- */
+
+/* ۱) بج شمارنده داخل تب‌ها (جایگزین #f2f2f3 / #434446 هاردکد) */
+#id-right div.tabs .badge {
+    background-color: var(--anbaryar-surface-subtle) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border: 1px solid var(--anbaryar-border-soft) !important;
+    border-radius: var(--anbaryar-radius-sm);
+    padding: 0.35em 0.8em;
+    font-size: 0.75em;
+    font-weight: 600 !important;
+    line-height: 1.4;
+}
+
+#id-right div.tabs div.tabactive .badge,
+#id-right div.tabs .tabsElemActive .badge {
+    background-color: var(--anbaryar-primary-dark) !important;
+    border-color: var(--anbaryar-primary-dark) !important;
+    color: #ffffff !important;
+}
+
+/* ۲) بج‌های وضعیت کنار عنوان و داخل بدنه کارت (.tabBar .badge-status*) در روشن و دارک‌مود */
+#id-right .tabBar .badge-status4,
+#id-right .tabBar .badge-status4b,
+#id-right .tabBar .badge-status6,
+#id-right .tabBar .badge-status7,
+#id-right .tabBar .badge-status11 {
+    background-color: var(--anbaryar-success-bg) !important;
+    color: var(--anbaryar-success-text) !important;
+    border-color: var(--anbaryar-success-border) !important;
+}
+
+#id-right .tabBar .badge-status1,
+#id-right .tabBar .badge-status1b,
+#id-right .tabBar .badge-status2,
+#id-right .tabBar .badge-status3 {
+    background-color: var(--anbaryar-warning-bg) !important;
+    color: var(--anbaryar-warning-text) !important;
+    border-color: var(--anbaryar-warning-border) !important;
+}
+
+#id-right .tabBar .badge-status8,
+#id-right .tabBar .badge-status9,
+#id-right .tabBar .badge-status10 {
+    background-color: var(--anbaryar-danger-bg) !important;
+    color: var(--anbaryar-danger-text) !important;
+    border-color: var(--anbaryar-danger-border) !important;
+}
+
+#id-right .tabBar .badge-status0,
+#id-right .tabBar .badge-status5 {
+    background-color: var(--anbaryar-surface-subtle) !important;
+    color: var(--anbaryar-text-strong) !important;
+    border-color: var(--anbaryar-border) !important;
+}
+
+/* ۳) پیوندها و برچسب‌های جدول مشخصات کارت (table.border) با کنتراست AA در دارک‌مود */
+#id-right table.border > tbody > tr > td {
+    color: var(--anbaryar-text) !important;
+}
+
+#id-right table.border > tbody > tr > td:first-child,
+#id-right table.border > tbody > tr:has(> td:nth-child(4)) > td:nth-child(3) {
+    color: var(--anbaryar-text-strong) !important;
+    font-weight: 600;
+}
+
+#id-right table.border > tbody > tr > td a:not(.button):not(.butAction):not(.butActionDelete):not(.badge) {
+    color: var(--colortextlink) !important;
+}
+
+#id-right table.border > tbody > tr > td a:not(.button):not(.butAction):not(.butActionDelete):not(.badge):hover {
+    text-decoration: underline;
+}
+
+/* ۴) دکمه‌های حذف و ردشده در نوار عملیات کارت (.tabsAction) در روشن و دارک‌مود */
+#id-right .tabsAction a.butActionDelete,
+#id-right .tabsAction span.butActionDelete {
+    background: var(--anbaryar-danger-bg) !important;
+    border: 1px solid var(--anbaryar-danger-border) !important;
+    color: var(--anbaryar-danger-text) !important;
+    border-radius: var(--anbaryar-radius) !important;
+    font-weight: 600;
+    box-shadow: none !important;
+}
+
+#id-right .tabsAction a.butActionDelete:hover {
+    background: var(--anbaryar-danger-aa) !important;
+    border-color: var(--anbaryar-danger-aa) !important;
+    color: #ffffff !important;
+}
+
+#id-right .tabsAction a.butActionRefused,
+#id-right .tabsAction span.butActionRefused {
+    background: var(--anbaryar-surface-subtle) !important;
+    border: 1px solid var(--anbaryar-border) !important;
+    color: var(--anbaryar-text-muted) !important;
+    border-radius: var(--anbaryar-radius) !important;
+    font-weight: 500;
+    opacity: 0.88;
+    cursor: not-allowed;
+}
+
+/* ----- مبدأ: css/anbaryar-shell.css خط‌های 2128 تا 2210 ----- */
+/* ---------- ۱۱. فاز ۵ پایانی VUEXY-EXACT — مینیمال مدرن (کارت سفارش خرید، نوبار خلوت، ورود پنل) ---------- */
+
+/* ۱) کارت پیش‌نویس سفارش خرید و کارت‌های دو‌ستونه: رفع نشت float فوتر و بریدگی ستون «جمع کل» */
+#id-right .fichecenter {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start;
+    gap: 1.25rem !important;
+    width: 100%;
+    max-width: 100%;
+    clear: both;
+    box-sizing: border-box;
+}
+
+#id-right .fichecenter::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+#id-right .fichecenter > .clearboth {
+    display: none !important;
+}
+
+#id-right .fichecenter > .fichehalfleft,
+#id-right .fichecenter > .fichehalfright,
+#id-right .fichecenter > .ficheaddleft {
+    float: none !important;
+    flex: 1 1 380px !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+}
+
+#id-right .fichehalfleft .select2-container,
+#id-right .fichehalfright .select2-container {
+    min-width: 120px;
+    max-width: 100%;
+}
+
+/* مهار افقی جدول اقلام سفارش خرید/فاکتور تا ستون «جمع کل» هرگز بریده نشود */
+#id-right .div-table-responsive,
+#id-right .div-table-responsive-no-min {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+}
+
+#id-right table#tablelines {
+    width: 100% !important;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+#id-right table#tablelines th,
+#id-right table#tablelines td {
+    padding: 0.45rem 0.5rem !important;
+    font-size: 0.84rem;
+    vertical-align: middle;
+}
+
+/* نگه داشتن فوتر همیشه زیر تمام کارت‌ها (جلوگیری از افتادن بین دو ستون پایین) */
+#id-footer,
+footer,
+.footer {
+    clear: both !important;
+    display: block !important;
+    width: 100% !important;
+    margin-top: 1.75rem !important;
+    padding: 0.75rem 1rem !important;
+    text-align: center !important;
+    color: var(--anbaryar-text-muted) !important;
+    font-size: 0.8rem !important;
+    background: transparent !important;
+    border-top: 1px solid var(--anbaryar-border-soft) !important;
+    box-sizing: border-box;
+}
+
+/* ----- مبدأ: css/anbaryar-shell.css خط‌های 2344 تا 2412 ----- */
+/* بی‌کروم کردن .fiche سطح صفحه فقط وقتی کارت داخلی انباریار وجود دارد (صفحات هسته دولیبار دست نمی‌خورند) */
+#id-right > .fiche:has(.anbaryar-card, .anbaryar-vx-dash, .anbaryar-cards-table),
+html[data-anbaryar-theme="dark"] #id-right > .fiche:has(.anbaryar-card, .anbaryar-vx-dash, .anbaryar-cards-table) {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* تراز تمیز تیتر اصلی صفحه روی بوم بدون قاب در روشن و دارک‌مود */
+#id-right > .fiche:has(.anbaryar-card, .anbaryar-vx-dash, .anbaryar-cards-table) > h2 {
+    margin: 0 0 0.75rem !important;
+    color: var(--anbaryar-text-strong);
+    font-weight: 700;
+}
+
+/* تضمین حفظ کروم کارت‌های داخلی در هر دو تم روشن و دارک‌مود */
+#id-right > .fiche:has(.anbaryar-card, .anbaryar-vx-dash, .anbaryar-cards-table) .anbaryar-card {
+    background: var(--anbaryar-card-bg);
+    border: 1px solid var(--anbaryar-border-soft);
+    border-radius: var(--anbaryar-radius-lg);
+    box-shadow: var(--anbaryar-shadow);
+}
+
+#id-right > .fiche:has(.anbaryar-card, .anbaryar-vx-dash, .anbaryar-cards-table) .anbaryar-card.anbaryar-card-soft {
+    background: var(--anbaryar-primary-soft);
+    border-color: var(--anbaryar-primary-border);
+}
+
+/* چاپ تمیز: حفظ رفتار بدون سایه روی کارت‌های داخلی */
+@media print {
+    #id-right > .fiche:has(.anbaryar-card, .anbaryar-vx-dash, .anbaryar-cards-table) {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   13. Dark Mode - Setup Section Cards (Home page)
+   -------------------------------------------------------------------------- */
+html[data-anbaryar-theme="dark"] section.setupsection {
+    background-color: var(--anbaryar-card-bg);
+    border: 1px solid var(--anbaryar-border-soft);
+    box-shadow: var(--anbaryar-shadow);
+    color: var(--anbaryar-text-secondary);
+}
+
+html[data-anbaryar-theme="dark"] section.setupsection:hover {
+    border-color: var(--anbaryar-border);
+    box-shadow: var(--anbaryar-shadow);
+}
+
+/* --------------------------------------------------------------------------
+   14. Dark Mode - Column Selector Icon (multiselectpicto in core lists)
+   -------------------------------------------------------------------------- */
+html[data-anbaryar-theme="dark"] a.multiselectpicto,
+html[data-anbaryar-theme="dark"] a.multiselectpicto .fas,
+html[data-anbaryar-theme="dark"] a.multiselectpicto span {
+    color: var(--anbaryar-text);
+}
+
+html[data-anbaryar-theme="dark"] a.multiselectpicto:hover,
+html[data-anbaryar-theme="dark"] a.multiselectpicto:hover .fas,
+html[data-anbaryar-theme="dark"] a.multiselectpicto:hover span {
+    color: var(--anbaryar-text-strong);
+}

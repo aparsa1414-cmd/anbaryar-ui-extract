@@ -1,0 +1,73 @@
+/* بسته frontend-notifications — استایل‌های مؤثر بر صفحه اعلان‌ها
+   مبدأ همه بلوک‌ها: apps/bazarin/src/style.css (NotificationsPage.vue استایل scoped ندارد) */
+
+.bz-page {
+  display: grid;
+  gap: var(--zag-space-6);
+  font-family: var(--zag-font-sans);
+  color: var(--zag-text-primary);
+}
+
+.bz-stack {
+  display: grid;
+  gap: var(--zag-space-4);
+}
+
+.bz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zag-space-2);
+}
+
+.bz-muted {
+  margin: var(--zag-space-0);
+  color: var(--zag-text-secondary);
+  font-size: var(--zag-font-size-sm);
+  line-height: var(--zag-line-height-normal);
+}
+
+.bz-catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--zag-space-3);
+}
+
+.bz-catalog-header__title-group {
+  display: grid;
+  gap: var(--zag-space-1);
+}
+
+.bz-catalog-header__title {
+  margin: var(--zag-space-0);
+  font-size: var(--zag-font-size-lg);
+  font-weight: var(--zag-font-weight-semibold);
+  line-height: var(--zag-line-height-tight);
+  color: var(--zag-text-primary);
+}
+
+.bz-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--zag-space-3);
+  padding-inline: var(--zag-space-5);
+  padding-block: var(--zag-space-4);
+  border: 1px solid var(--zag-border);
+  border-inline-start: var(--zag-space-1) solid var(--zag-warning);
+  border-radius: var(--zag-radius-lg);
+  background-color: var(--zag-bg-surface);
+  color: var(--zag-text-primary);
+}
+
+.bz-banner--info {
+  border-inline-start-color: var(--zag-primary);
+}
+
+.bz-banner__content {
+  display: grid;
+  gap: var(--zag-space-1);
+}

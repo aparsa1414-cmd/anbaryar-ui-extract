@@ -1,0 +1,69 @@
+/* بسته frontend-addresses — استایل‌های مؤثر بر صفحه دفترچه آدرس
+   مبدأ همه بلوک‌ها: apps/bazarin/src/style.css (AddressesPage.vue استایل scoped ندارد)
+   استایل ZagTable/ZagCard/ZagInput/ZagButton/ZagBadge: بسته frontend-shell، بخش C */
+
+.bz-page {
+  display: grid;
+  gap: var(--zag-space-6);
+  font-family: var(--zag-font-sans);
+  color: var(--zag-text-primary);
+}
+
+.bz-stack {
+  display: grid;
+  gap: var(--zag-space-4);
+}
+
+.bz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zag-space-2);
+}
+
+.bz-muted {
+  margin: var(--zag-space-0);
+  color: var(--zag-text-secondary);
+  font-size: var(--zag-font-size-sm);
+  line-height: var(--zag-line-height-normal);
+}
+
+.bz-catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--zag-space-3);
+}
+
+.bz-catalog-header__title-group {
+  display: grid;
+  gap: var(--zag-space-1);
+}
+
+.bz-catalog-header__title {
+  margin: var(--zag-space-0);
+  font-size: var(--zag-font-size-lg);
+  font-weight: var(--zag-font-weight-semibold);
+  line-height: var(--zag-line-height-tight);
+  color: var(--zag-text-primary);
+}
+
+.bz-form {
+  display: grid;
+  gap: var(--zag-space-4);
+  max-inline-size: 30rem;
+}
+
+.bz-checkbox-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--zag-space-2);
+  color: var(--zag-text-primary);
+  font-size: var(--zag-font-size-sm);
+  cursor: pointer;
+}
+
+.bz-checkbox-field input[type='checkbox'] {
+  accent-color: var(--zag-primary);
+}
